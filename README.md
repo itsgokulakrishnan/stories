@@ -18,9 +18,11 @@ Open [http://localhost:3000](http://localhost:3000).
 - Work gallery: `/work-gallery/WorkGallery.html`
 - Project wizard: `/project-wizard/ProjectWizard.html`
 - Matching and proposals: `/matching-proposals/MatchingProposals.html`
+- Creator profile: `/creator-profile/CreatorProfile.html`
 
-At viewport widths below 768px, each screen switches to its matching Stitch mobile export.
-The supplied export contains these five screen types only; additional page types from the broader product brief are not invented without Stitch references.
+At viewport widths below 1024px, each screen switches to its matching mobile export.
+The homepage redirects to the marketplace screen, and screen links route to the matching desktop or mobile version.
+Shared interaction polish keeps keyboard focus, motion, and compact desktop headers consistent across the exported screens.
 
 ## Neon Postgres
 
@@ -36,6 +38,6 @@ The migration is idempotent and is stored in `db/migrations/`. Neon CLI writes c
 
 ## Backend status
 
-Neon Postgres is connected for project brief submissions. OAuth/authentication, payments, messaging, draft saving, creator matching, and booking are not configured. A saved brief does not contact creators. The wizard lets users select reference files locally, but does not upload them. Creator and proposal records in the Stitch screens are sample design data, not live marketplace results.
+Neon Postgres is connected for project brief submissions. Wizard drafts and saved creator preferences are stored in the browser. OAuth/authentication, payments, messaging, live creator matching, and booking are not configured. A saved brief does not contact creators. The wizard accepts reference URLs with the brief and lets users select reference files locally, but does not upload those files. Creator and proposal records in the supplied screens are sample design data, not live marketplace results.
 
 The exported designs currently load Tailwind, Inter, Material Symbols, and Stitch imagery from their original external URLs. The supplied ZIP does not contain the image files; the Google-hosted image URLs currently redirect to sign-in outside an authenticated Stitch session. Provide an asset export to bundle those images locally and make the visuals independent of that session.

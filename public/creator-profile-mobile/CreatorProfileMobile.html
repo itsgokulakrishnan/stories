@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="/stories-screen-routing.js"></script>
+  <title>Elena Rostova — Creator Profile | STORIES Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-charcoal': '#151619',
+        'on-deep-charcoal': '#FFFFFF',
+        'off-white': '#F6F5F1',
+        'on-off-white': '#151619',
+        'electric-blue': '#5B5CE2',
+        'electric-blue-deep': '#4647C9',
+        'on-electric-blue-deep': '#FFFFFF',
+        'electric-blue-tint': '#EFEFFE',
+        'electric-blue-light': '#C6C7FA',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#151619',
+        'muted-grey': '#E7E6E2',
+        'warm-stone': '#EEECE6',
+        'stone-border': '#E7E6E2',
+        'slate-muted': '#63636A',
+        'charcoal-surface': '#1B1C20',
+        'charcoal-elevated': '#26282E',
+        'charcoal-muted': '#85858C',
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['68px', { lineHeight: '72px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-xl-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'media-hover': '400ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'media-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'media-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="/stories-saas-polish.css">
+</head>
+<body class="bg-off-white text-deep-charcoal font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- UNIFIED MARKETPLACE HEADER -->
+    <header class="sticky top-0 z-40 border-b border-stone-border bg-off-white/95 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-page-margin-mobile lg:px-page-margin">
+        <div class="flex items-center gap-8">
+          <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-deep-charcoal font-display text-headline-sm text-pure-white">S</span>
+            <span class="font-display text-headline-md tracking-tight text-deep-charcoal">STORIES</span>
+          </a>
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+            <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Home</a>
+            <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" aria-current="page" class="rounded-sm bg-pure-white border border-stone-border px-3 py-1.5 font-label text-label-md text-electric-blue">Creators</a>
+            <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Work</a>
+            <a href="../matching-proposals-mobile/MatchingProposalsMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Matching &amp; Proposals</a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="toggleMobileNav()" aria-label="Open navigation menu" class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-sm border border-stone-border bg-pure-white text-deep-charcoal hover:border-deep-charcoal transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
+          </button>
+          <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-stone-border bg-pure-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_back</span>
+            <span>All Creators</span>
+          </a>
+          <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue transition-colors whitespace-nowrap">
+            <span>Start a Project</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-stone-border bg-pure-white px-page-margin-mobile py-4">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+          <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Marketplace Home</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Find Creators (1,420+)</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../creator-profile-mobile/CreatorProfileMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Sample Creator Profile</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Work Gallery</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../matching-proposals-mobile/MatchingProposalsMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Matching &amp; Proposals</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="mt-2 pt-2 border-t border-stone-border">
+            <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="w-full inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2.5 text-pure-white font-label text-label-md">
+              <span>Start a Project</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- EDITORIAL PROFILE HERO -->
+      <section class="border-b border-stone-border bg-pure-white py-10">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXeoXXW418CxBQ9e17Cp9jQMxvtrn5ENuxncVFMLiQb-FoTqHIHfLJNxFiLaOTNbb3A6Q26jkJkBblSkgLkiTMXqkMpX_5wh_em2YK12UQpSckwFgHWkalHjCwScNlAnCjCSY6KI3tdtSC-kEXV4RXSCvVs9wcTMIWwfCc3bg70JtCf3yus3f4J06arMDYj15kFPUiYoPOO9kE-_0BsZBEEmoSTeQpxLvlMHUUvTRm_vh6th1w" alt="Elena Rostova" class="h-28 w-28 shrink-0 rounded-full object-cover border border-stone-border">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="font-mono text-mono-sm text-electric-blue uppercase">Verified Director · Berlin / Mumbai</span>
+                  <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-success">● Available This Week</span>
+                </div>
+                <h1 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal">Elena Rostova</h1>
+                <p class="mt-1 font-body text-body-lg text-slate-muted">Filmmaker &amp; Anamorphic DP · 9 years experience · 34 completed films</p>
+                <div class="mt-3 flex flex-wrap items-center gap-4 font-mono text-mono-sm text-deep-charcoal">
+                  <span>★ 4.98 (34 reviews)</span>
+                  <span class="text-stone-border">|</span>
+                  <span>98% On-Time Delivery</span>
+                  <span class="text-stone-border">|</span>
+                  <span>~2 hrs Avg Response</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button type="button" aria-pressed="false" onclick="toggleProfileSave(this)" class="inline-flex items-center gap-1.5 rounded-sm border border-stone-border bg-off-white px-4 py-2.5 font-label text-label-md text-deep-charcoal hover:border-deep-charcoal transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">bookmark</span>
+                <span>Save Creator</span>
+              </button>
+              <p id="profile-save-status" hidden role="status" aria-live="polite" class="basis-full font-body text-body-sm text-slate-muted"></p>
+              <a href="../project-wizard-mobile/ProjectWizardMobile.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;, &#39;Request Creator: Elena Rostova&#39;)" class="inline-flex items-center gap-2 rounded-sm bg-electric-blue px-6 py-2.5 font-label text-label-lg text-pure-white hover:bg-deep-charcoal transition-colors">
+                <span>Request This Creator</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8/4 EDITORIAL HIRING DOSSIER -->
+      <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+
+          <!-- Left 8 Cols: Immersive Portfolio + Craft + Client Reviews -->
+          <div class="lg:col-span-8 flex flex-col gap-10">
+
+            <!-- Immersive Portfolio -->
+            <section class="flex flex-col gap-5">
+              <div class="flex items-end justify-between border-b border-stone-border pb-3">
+                <div>
+                  <span class="font-mono text-mono-sm text-electric-blue uppercase">Verified Portfolio</span>
+                  <h2 class="mt-0.5 font-display text-headline-lg text-deep-charcoal">Selected Productions</h2>
+                </div>
+                <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="font-label text-label-sm text-deep-charcoal hover:text-electric-blue">Open full gallery →</a>
+              </div>
+
+              <!-- Hero Production Feature -->
+              <article class="border border-stone-border bg-pure-white overflow-hidden">
+                <div class="group relative aspect-[16/9] bg-deep-charcoal overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg" alt="Polestar — Nordic Silence" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  <span class="absolute top-3 left-3 rounded-sm bg-deep-charcoal/85 px-2.5 py-1 font-mono text-mono-sm text-pure-white">FLAGSHIP · BRAND FILM</span>
+                  <span class="absolute top-3 right-3 rounded-sm bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal tabular-nums">₹12,00,000</span>
+                </div>
+                <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div>
+                    <h3 class="font-display text-headline-md text-deep-charcoal">Polestar — Nordic Silence</h3>
+                    <p class="mt-0.5 font-body text-body-sm text-slate-muted">90s Anamorphic Brand Film · 18 Days · ARRI Alexa Mini LF + Atlas Orion</p>
+                  </div>
+                  <a href="../project-wizard-mobile/ProjectWizardMobile.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;, &#39;Reference: Polestar — Nordic Silence&#39;)" class="shrink-0 rounded-sm bg-deep-charcoal px-4 py-2 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Make Something Like This</a>
+                </div>
+              </article>
+
+              <!-- Supporting 2-Column Productions -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <article class="border border-stone-border bg-pure-white overflow-hidden flex flex-col">
+                  <div class="group relative aspect-[16/10] bg-deep-charcoal overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB81aBc1y5_SX0xnQpyfzFtzTE6vRm-redZg1fCddeaSMg4SS2pDMbkwY0NRxv0zboQZFXJeDrXV2-rwsTd9LOW9C_GSR47mHLjxxwH3sdkVYPNfzt9oHo-qEKGJYKgS11-ZsbQo7Se471zMnQyNB6j1U0bZO8nes8iHGcE6azzY0V3vQTXPg3hNeWxKZj2XtPAuTnNkST6m2pDKPLj7KT1mw2vHgWQUlhYdAVf2RsZ9CgpqD9iXmTQRWE" alt="Dolomites — Dawn FPV" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                    <span class="absolute top-2.5 right-2.5 rounded-sm bg-pure-white/95 px-2 py-0.5 font-mono text-mono-sm text-deep-charcoal tabular-nums">₹3,50,000</span>
+                  </div>
+                  <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+                    <div>
+                      <h3 class="font-display text-headline-md text-deep-charcoal">Dolomites — Dawn FPV</h3>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">Cinema Drone &amp; FPV Aerials · 5 Days</p>
+                    </div>
+                    <a href="../project-wizard-mobile/ProjectWizardMobile.html" onclick="saveWizardPrefill(&#39;Events&#39;, &#39;Drone &amp; Aerial&#39;, &#39;Reference: Dolomites — Dawn FPV&#39;)" class="inline-flex items-center justify-center rounded-sm border border-stone-border bg-off-white px-3 py-2 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">Make Something Like This</a>
+                  </div>
+                </article>
+
+                <article class="border border-stone-border bg-pure-white overflow-hidden flex flex-col">
+                  <div class="group relative aspect-[16/10] bg-deep-charcoal overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrABeiet0CNhEeEbTaYHMEtNcA2DlEEyzOGB76JilazanJ_h6VaqBJ06DtXAMea5av6jktzJVZX0JHEmaDK5ofHBMRrr5JWXv1His-S_pT1g6fo2v-eABKTpZuhFwiXXQqDELvqc2itg_ATyqHfN0HH4YDnqzQ3lcbQt5uEuLrwV_g2BPx_qYxAcP5Lv8NJlZanb5q_SflTU0QFVhp1JtFVCSeEUAyIRX6WWsT0ZRbLY3ypZgavZyeFb" alt="Founder Documentary Unit" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                    <span class="absolute top-2.5 right-2.5 rounded-sm bg-pure-white/95 px-2 py-0.5 font-mono text-mono-sm text-deep-charcoal tabular-nums">₹4,80,000</span>
+                  </div>
+                  <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+                    <div>
+                      <h3 class="font-display text-headline-md text-deep-charcoal">Founders — Studio Unit</h3>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">3-Part Documentary Series · 12 Days</p>
+                    </div>
+                    <a href="../project-wizard-mobile/ProjectWizardMobile.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;, &#39;Reference: Founders Studio Unit&#39;)" class="inline-flex items-center justify-center rounded-sm border border-stone-border bg-off-white px-3 py-2 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">Make Something Like This</a>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- About & Technical Gear Stack -->
+            <section class="border border-stone-border bg-pure-white p-6">
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">Director&#39;s Statement &amp; Stack</span>
+              <h2 class="mt-1 font-display text-headline-md text-deep-charcoal">Commercial &amp; Brand Film Director</h2>
+              <p class="mt-3 font-body text-body-md text-slate-muted text-pretty">
+                I direct and shoot narrative-driven brand launch films, automotive commercials, and founder documentaries. Over the past 9 years, I have led lean 2-to-8 person cinema units across Europe and India, delivering anamorphic 4K masters alongside modular 9:16 social cutdowns.
+              </p>
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 border-t border-stone-border pt-4 gap-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Primary Camera</span>
+                  <p class="mt-0.5 font-label text-label-md text-deep-charcoal">ARRI Alexa Mini LF</p>
+                </div>
+                <div>
+                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Optics</span>
+                  <p class="mt-0.5 font-label text-label-md text-deep-charcoal">Atlas Orion Anamorphic</p>
+                </div>
+                <div>
+                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Post Pipeline</span>
+                  <p class="mt-0.5 font-label text-label-md text-deep-charcoal">DaVinci Resolve ACES</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- Client Reviews -->
+            <section class="border border-stone-border bg-pure-white p-6">
+              <div class="flex items-center justify-between border-b border-stone-border pb-4 mb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-electric-blue uppercase">Verified Client Reviews</span>
+                  <h2 class="mt-0.5 font-display text-headline-md text-deep-charcoal">4.98 ★ across 34 productions</h2>
+                </div>
+              </div>
+              <div class="divide-y divide-stone-border">
+                <div class="py-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-deep-charcoal">Arjun Mehta · VP Brand, Kinetic Mobility</span>
+                    <span class="font-mono text-mono-sm text-electric-blue">★ 5.0 · Brand Launch Film</span>
+                  </div>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">&#34;Elena delivered our 60-second launch film and 4 vertical Reels two days ahead of schedule. Her treatment and color grade elevated the entire campaign.&#34;</p>
+                </div>
+                <div class="pt-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-md text-deep-charcoal">Sanya Kapoor · Creative Lead, Atelier</span>
+                    <span class="font-mono text-mono-sm text-electric-blue">★ 4.9 · Product Documentary</span>
+                  </div>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">&#34;Super structured communication, clear milestone check-ins, and zero budget surprises.&#34;</p>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right 4 Cols: Sticky Hiring Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-24">
+            <div class="border border-deep-charcoal bg-deep-charcoal text-pure-white p-6">
+              <span class="font-mono text-mono-sm text-electric-blue-light uppercase">Services &amp; Starting Rates</span>
+              <div class="mt-4 divide-y divide-charcoal-elevated font-body text-body-sm">
+                <div class="flex items-center justify-between py-3">
+                  <span>Brand Launch Film (60s)</span>
+                  <span class="font-mono text-label-md text-pure-white tabular-nums">₹3,80,000+</span>
+                </div>
+                <div class="flex items-center justify-between py-3">
+                  <span>Social Reels Pack (5x)</span>
+                  <span class="font-mono text-label-md text-pure-white tabular-nums">₹1,40,000+</span>
+                </div>
+                <div class="flex items-center justify-between py-3">
+                  <span>Cinema Drone Unit (1 Day)</span>
+                  <span class="font-mono text-label-md text-pure-white tabular-nums">₹95,000+</span>
+                </div>
+              </div>
+              <a href="../project-wizard-mobile/ProjectWizardMobile.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;, &#39;Request Creator: Elena Rostova&#39;)" class="mt-5 w-full inline-flex items-center justify-center rounded-sm bg-electric-blue px-4 py-3 font-label text-label-md text-pure-white hover:bg-pure-white hover:text-deep-charcoal transition-colors">Request This Creator</a>
+              <p class="mt-3 font-mono text-mono-sm text-charcoal-muted text-center">100% Milestone Escrow Protected</p>
+            </div>
+
+            <div class="border border-stone-border bg-pure-white p-6">
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">Skills &amp; Specialties</span>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                <span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal">ARRI Alexa Mini LF</span>
+                <span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal">Anamorphic Cinematography</span>
+                <span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal">Brand Film Direction</span>
+                <span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal">DaVinci Resolve ACES</span>
+                <span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal">FPV Cinema Drone</span>
+              </div>
+            </div>
+
+            <div class="border border-stone-border bg-pure-white p-6">
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">Availability &amp; Performance</span>
+              <div class="mt-3 grid grid-cols-2 border-t border-l border-stone-border">
+                <div class="border-r border-b border-stone-border p-3">
+                  <p class="font-mono text-headline-sm text-deep-charcoal">~2 hrs</p>
+                  <p class="font-body text-body-sm text-slate-muted">Avg response</p>
+                </div>
+                <div class="border-r border-b border-stone-border p-3">
+                  <p class="font-mono text-headline-sm text-success">98%</p>
+                  <p class="font-body text-body-sm text-slate-muted">On-time delivery</p>
+                </div>
+                <div class="border-r border-b border-stone-border p-3">
+                  <p class="font-mono text-headline-sm text-deep-charcoal">64%</p>
+                  <p class="font-body text-body-sm text-slate-muted">Repeat clients</p>
+                </div>
+                <div class="border-r border-b border-stone-border p-3">
+                  <p class="font-mono text-headline-sm text-electric-blue">This Week</p>
+                  <p class="font-body text-body-sm text-slate-muted">Next slot</p>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const profileSavedKey = 'stories_saved_creator_elena-rostova';
+
+    function updateProfileSaveButton(btn, saved) {
+      btn.dataset.saved = saved ? '1' : '0';
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.querySelector('span:last-child').textContent = saved ? 'Saved' : 'Save Creator';
+      btn.classList.toggle('border-electric-blue', saved);
+      btn.classList.toggle('text-electric-blue', saved);
+    }
+
+    function showProfileSaveStatus(message) {
+      const status = document.getElementById('profile-save-status');
+      status.textContent = message;
+      status.hidden = false;
+    }
+
+    function toggleProfileSave(btn) {
+      const saved = btn.dataset.saved !== '1';
+      try {
+        localStorage.setItem(profileSavedKey, saved ? '1' : '0');
+      } catch (error) {
+        console.error('Could not save creator preference in browser storage:', error);
+        showProfileSaveStatus('This creator could not be saved persistently; the change is temporary.');
+      }
+      updateProfileSaveButton(btn, saved);
+    }
+
+    function saveWizardPrefill(group, service, ref) {
+      try {
+        localStorage.setItem('stories_wizard_prefill', JSON.stringify({ group, service, ref: ref || '' }));
+      } catch (error) {
+        console.error('Could not save the project brief prefill:', error);
+        showProfileSaveStatus('The request link will open without the creator prefilled.');
+      }
+    }
+
+    const profileSaveButton = document.querySelector('[onclick="toggleProfileSave(this)"]');
+    try {
+      updateProfileSaveButton(profileSaveButton, localStorage.getItem(profileSavedKey) === '1');
+    } catch (error) {
+      console.error('Could not load creator preference from browser storage:', error);
+      showProfileSaveStatus('Saved creator preferences are unavailable in this browser.');
+    }
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.hidden = !drawer.hidden;
+    }
+
+  </script>
+
+
+</body></html>

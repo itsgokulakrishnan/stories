@@ -1,27 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    (() => {
-      const pagePairs = [["/marketplace-home/MarketplaceHome.html", "/marketplace-home-mobile/MarketplaceHomeMobile.html"], ["/creator-discovery/CreatorDiscovery.html", "/creator-discovery-mobile/CreatorDiscoveryMobile.html"], ["/work-gallery/WorkGallery.html", "/work-gallery-mobile/WorkGalleryMobile.html"], ["/project-wizard/ProjectWizard.html", "/project-wizard-mobile/ProjectWizardMobile.html"], ["/matching-proposals/MatchingProposals.html", "/matching-proposals-mobile/MatchingProposalsMobile.html"]];
-      const currentPath = window.location.pathname;
-      const pair = pagePairs.find(([desktop, mobile]) => desktop === currentPath || mobile === currentPath);
-      if (!pair) return;
-      const viewport = window.matchMedia('(max-width: 767px)');
-      const syncScreen = () => {
-        const target = viewport.matches ? pair[1] : pair[0];
-        if (window.location.pathname !== target) {
-          const nextUrl = new URL(target, window.location.origin);
-          nextUrl.search = window.location.search;
-          nextUrl.hash = window.location.hash;
-          window.location.replace(nextUrl.href);
-        }
-      };
-      syncScreen();
-      viewport.addEventListener('change', syncScreen);
-    })();
-  </script>
-  <title>STORIES — Interactive Creative Booking Marketplace</title>
+  <script src="/stories-screen-routing.js"></script>
+  <title>STORIES — Curated Creative Talent Marketplace</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -30,24 +11,24 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'deep-charcoal': '#17191D',
+        'deep-charcoal': '#151619',
         'on-deep-charcoal': '#FFFFFF',
-        'off-white': '#F7F6F2',
-        'on-off-white': '#17191D',
-        'electric-blue': '#E42C2A',
-        'electric-blue-deep': '#BF0715',
+        'off-white': '#F6F5F1',
+        'on-off-white': '#151619',
+        'electric-blue': '#5B5CE2',
+        'electric-blue-deep': '#4647C9',
         'on-electric-blue-deep': '#FFFFFF',
-        'electric-blue-tint': '#FFEDEA',
-        'electric-blue-light': '#FFB4AB',
+        'electric-blue-tint': '#EFEFFE',
+        'electric-blue-light': '#C6C7FA',
         'pure-white': '#FFFFFF',
-        'on-pure-white': '#17191D',
-        'muted-grey': '#D9D9D5',
-        'warm-stone': '#F2F1ED',
-        'stone-border': '#E3E2DF',
-        'slate-muted': '#5E5F5C',
-        'charcoal-surface': '#1A1C20',
-        'charcoal-elevated': '#2F3035',
-        'charcoal-muted': '#AAABB0',
+        'on-pure-white': '#151619',
+        'muted-grey': '#E7E6E2',
+        'warm-stone': '#EEECE6',
+        'stone-border': '#E7E6E2',
+        'slate-muted': '#63636A',
+        'charcoal-surface': '#1B1C20',
+        'charcoal-elevated': '#26282E',
+        'charcoal-muted': '#85858C',
         'success': '#1B6E4A',
         'on-success': '#FFFFFF',
         'warning': '#9A5B00',
@@ -75,29 +56,29 @@ globalThis.tailwind.config = {
         'page-margin-mobile': '20px',
       },
       fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
         'label': ['"Inter"', 'sans-serif'],
-        'mono': ['"Inter"', 'monospace'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'display-xl': ['68px', { lineHeight: '72px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-xl-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
@@ -119,10 +100,10 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined {
       display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
       box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
     }
@@ -130,111 +111,102 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <link rel="stylesheet" href="/stories-saas-polish.css">
 </head>
-<body class="bg-off-white text-on-off-white font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
+<body class="bg-off-white text-deep-charcoal font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- STICKY SAAS HEADER -->
-    <header class="sticky top-0 z-40 border-b border-stone-border bg-pure-white/90 backdrop-blur-md">
+    <!-- UNIFIED MARKETPLACE HEADER -->
+    <header class="sticky top-0 z-40 border-b border-stone-border bg-off-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-page-margin-mobile lg:px-page-margin">
         <div class="flex items-center gap-8">
           <a href="MarketplaceHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-electric-blue-deep font-display text-label-lg text-pure-white">S</span>
-            <span class="font-display text-headline-sm tracking-tight text-deep-charcoal" data-design-text-token="headline-sm">STORIES</span>
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-deep-charcoal font-display text-headline-sm text-pure-white">S</span>
+            <span class="font-display text-headline-md tracking-tight text-deep-charcoal">STORIES</span>
           </a>
 
           <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
             <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;explore-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Platform</span>
+              <button type="button" onclick="toggleHeaderMenu(&#39;explore-menu&#39;)" class="inline-flex items-center gap-1 rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors whitespace-nowrap">
+                <span>Find Talent</span>
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
               </button>
-              <div id="explore-menu" hidden class="absolute left-0 top-full mt-2 w-72 rounded-lg border border-stone-border bg-pure-white p-3 shadow-elevated z-50">
-                <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase">STORIES Workspace</span>
+              <div id="explore-menu" hidden class="absolute left-0 top-full mt-2 w-72 rounded-sm border border-stone-border bg-pure-white p-3 shadow-lg z-50">
+                <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase">Hire on STORIES</span>
                 <div class="mt-2 flex flex-col gap-1">
-                  <a href="../creator-discovery/CreatorDiscovery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Creator Directory (1,420+)</span>
+                  <a href="../creator-discovery/CreatorDiscovery.html" class="flex items-center justify-between rounded-sm px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Search Creators (1,420+)</span>
                     <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
                   </a>
-                  <a href="../work-gallery/WorkGallery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Explore Creative Work</span>
+                  <a href="../creator-profile/CreatorProfile.html" class="flex items-center justify-between rounded-sm px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Sample Creator Profile</span>
                     <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
                   </a>
-                  <a href="../matching-proposals/MatchingProposals.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Live Matching &amp; Proposals</span>
+                  <a href="../matching-proposals/MatchingProposals.html" class="flex items-center justify-between rounded-sm px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Matching &amp; Proposals</span>
                     <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                  <a href="#bento-platform" onclick="closeHeaderMenus()" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Escrow &amp; Video Review</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">arrow_forward</span>
                   </a>
                 </div>
               </div>
             </div>
 
             <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;services-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Solutions</span>
+              <button type="button" onclick="toggleHeaderMenu(&#39;services-menu&#39;)" class="inline-flex items-center gap-1 rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors whitespace-nowrap">
+                <span>Services</span>
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
               </button>
-              <div id="services-menu" hidden class="absolute left-0 top-full mt-2 w-[600px] rounded-lg border border-stone-border bg-pure-white p-5 shadow-elevated z-50">
+              <div id="services-menu" hidden class="absolute left-0 top-full mt-2 w-[580px] rounded-sm border border-stone-border bg-pure-white p-5 shadow-lg z-50">
                 <div class="grid grid-cols-2 gap-6">
                   <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Video Production</span>
+                    <span class="font-mono text-mono-sm text-electric-blue uppercase">Video Editing &amp; Production</span>
                     <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;)" class="hover:text-electric-blue-deep">Brand &amp; Commercial Film</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Personal&#39;, &#39;Wedding Film&#39;)" class="hover:text-electric-blue-deep">Wedding Cinematography</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;Music Video&#39;)" class="hover:text-electric-blue-deep">Music Videos &amp; Live Sessions</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Events&#39;, &#39;Event Coverage&#39;)" class="hover:text-electric-blue-deep">Event &amp; Drone Coverage</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;)" class="hover:text-electric-blue">Brand &amp; Commercial Film</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Personal&#39;, &#39;Wedding Film&#39;)" class="hover:text-electric-blue">Wedding Cinematography</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;Instagram Reels&#39;)" class="hover:text-electric-blue">Reels &amp; Short-Form Editing</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;YouTube Video&#39;)" class="hover:text-electric-blue">YouTube &amp; Documentary Edit</a></li>
                     </ul>
                   </div>
                   <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Post &amp; Creative</span>
+                    <span class="font-mono text-mono-sm text-electric-blue uppercase">Post &amp; Creative Services</span>
                     <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;Instagram Reels&#39;)" class="hover:text-electric-blue-deep">Reels &amp; Short-Form Editing</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;YouTube Video&#39;)" class="hover:text-electric-blue-deep">YouTube &amp; Documentary Edit</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Motion Graphics&#39;)" class="hover:text-electric-blue-deep">Motion Graphics &amp; 3D Animation</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;VFX &amp; Color&#39;)" class="hover:text-electric-blue-deep">VFX, CGI &amp; Color Grading</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Motion Graphics&#39;)" class="hover:text-electric-blue">Motion Graphics &amp; 3D Animation</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;VFX &amp; CGI&#39;)" class="hover:text-electric-blue">VFX, CGI &amp; Color Grading</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Photography&#39;)" class="hover:text-electric-blue">Commercial Photography</a></li>
+                      <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Sound Design&#39;)" class="hover:text-electric-blue">Sound Design &amp; Mixing</a></li>
                     </ul>
                   </div>
                 </div>
               </div>
             </div>
 
-            <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Creators</a>
-            <a href="../work-gallery/WorkGallery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Showcase</a>
-            <a href="#how-it-works" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+            <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors whitespace-nowrap">Creators</a>
+            <a href="../work-gallery/WorkGallery.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors whitespace-nowrap">Work</a>
+            <a href="#how-matching-works" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors whitespace-nowrap">How It Works</a>
           </nav>
         </div>
 
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="toggleGlobalSearch()" aria-label="Open global search (Command+K)" class="inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-between gap-2.5 rounded-md border border-stone-border bg-off-white sm:px-3 text-slate-muted hover:border-deep-charcoal hover:text-deep-charcoal transition-colors duration-state-change">
+          <button type="button" onclick="toggleGlobalSearch()" aria-label="Open global search (Command+K)" class="inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-between gap-2.5 rounded-sm border border-stone-border bg-pure-white sm:px-3 text-slate-muted hover:border-deep-charcoal hover:text-deep-charcoal transition-colors">
             <span class="inline-flex items-center gap-2">
-              <svg class="h-3.5 w-3.5 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5"></path>
-              </svg>
-              <span class="hidden sm:inline font-body text-body-sm text-slate-muted">Search</span>
+              <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">search</span>
+              <span class="hidden sm:inline font-body text-body-sm text-slate-muted">Search talent</span>
             </span>
-            <kbd class="hidden md:inline-flex items-center rounded border border-stone-border bg-pure-white px-1.5 py-0.5 font-mono text-mono-sm text-slate-muted leading-none">⌘K</kbd>
+            <kbd class="hidden md:inline-flex items-center rounded-xs border border-stone-border bg-off-white px-1.5 py-0.5 font-mono text-mono-sm text-slate-muted leading-none">⌘K</kbd>
           </button>
-          <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="hidden md:inline-flex items-center justify-center rounded-md px-3 py-1.5 font-label text-label-md text-deep-charcoal hover:bg-off-white transition-colors duration-state-change whitespace-nowrap">Log in</button>
-          <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue-deep transition-colors duration-state-change whitespace-nowrap">
-            <span data-design-text-token="label-md">Start a Project</span>
+          <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="hidden md:inline-flex items-center justify-center rounded-sm px-3 py-1.5 font-label text-label-md text-deep-charcoal hover:bg-pure-white transition-colors whitespace-nowrap">Log in</button>
+          <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue transition-colors whitespace-nowrap">
+            <span>Start a Project</span>
             <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
       </div>
 
       <!-- Expandable Global Search Bar -->
-      <div id="global-search-bar" hidden class="border-t border-stone-border bg-off-white px-page-margin-mobile lg:px-page-margin py-3.5">
-        <div class="mx-auto flex max-w-[1440px] items-center gap-gutter-md">
-          <svg class="h-4 w-4 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5"></path>
-          </svg>
-          <input type="search" id="global-search-input" placeholder="Search creators, reels, colorists, Mumbai, wedding film..." class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
-          <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md bg-deep-charcoal px-4 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Search Creators</a>
+      <div id="global-search-bar" hidden class="border-t border-stone-border bg-pure-white px-page-margin-mobile lg:px-page-margin py-3.5">
+        <div class="mx-auto flex max-w-[1440px] items-center gap-3">
+          <span class="material-symbols-outlined text-body-lg text-electric-blue" aria-hidden="true">search</span>
+          <input type="search" id="global-search-input" placeholder="Search video editors, wedding filmmakers, colorists, Mumbai..." class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
+          <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-sm bg-electric-blue px-4 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Search Creators</a>
           <button type="button" onclick="toggleGlobalSearch()" aria-label="Close search" class="text-slate-muted hover:text-deep-charcoal">
             <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
           </button>
@@ -244,708 +216,846 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main class="flex-1">
 
-      <!-- SECTION A: FLAGSHIP SAAS HERO & FULL-WIDTH WORKSPACE STAGE -->
-      <section class="relative overflow-hidden border-b border-stone-border bg-pure-white text-deep-charcoal">
-        <!-- Subtle SaaS Architectural Grid Background -->
-        <div class="pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-60" style="background-image: linear-gradient(to right, #E3E2DF 1px, transparent 1px), linear-gradient(to bottom, #E3E2DF 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(to bottom, black 20%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 20%, transparent 100%);" aria-hidden="true"></div>
+      <!-- 1. ASYMMETRIC EDITORIAL MARKETPLACE HERO -->
+      <section class="border-b border-stone-border bg-off-white">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-10 lg:py-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-        <div class="relative mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin pt-12 lg:pt-16 pb-14">
-          <!-- Centered SaaS Hero Copy + Command Bar -->
-          <div class="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <a href="../matching-proposals/MatchingProposals.html" class="inline-flex items-center gap-2 rounded-full border border-stone-border bg-pure-white px-3.5 py-1 shadow-card hover:border-electric-blue-deep transition-colors">
-              <span class="rounded-full bg-electric-blue-tint px-2 py-0.5 font-mono text-mono-sm text-electric-blue-deep">NEW</span>
-              <span class="font-body text-body-sm text-deep-charcoal">10-creator curated matching &amp; ₹ milestone escrow</span>
-              <span class="material-symbols-outlined text-body-sm text-slate-muted" aria-hidden="true">arrow_forward</span>
-            </a>
+            <!-- Left 7 Cols: Editorial Display + Command Search + Shortcuts -->
+            <div class="lg:col-span-7 flex flex-col justify-between gap-6">
+              <div>
+                <div class="inline-flex items-center gap-2 border-b border-stone-border pb-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-electric-blue" aria-hidden="true"></span>
+                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Curated Talent Marketplace · 1,420+ Vetted Professionals</span>
+                </div>
 
-            <h1 class="mt-5 font-display text-display-lg-mobile lg:text-display-xl text-deep-charcoal text-balance" data-design-text-token="display-xl">
-              The production OS for <span class="text-electric-blue-deep">creative teams.</span>
-            </h1>
+                <h1 class="mt-5 font-display text-display-xl-mobile lg:text-display-xl text-deep-charcoal text-balance">
+                  Hire the creative minds behind culture-defining work.
+                </h1>
+                <p class="mt-4 max-w-xl font-body text-body-lg text-slate-muted text-pretty">
+                  Search vetted filmmakers, editors, motion directors, and photographers—or submit one brief to receive ~10 structured proposals in ₹.
+                </p>
+              </div>
 
-            <p class="mt-4 max-w-2xl font-body text-body-lg text-slate-muted text-pretty">
-              Scope any film, shoot, or 3D campaign in 2 minutes. Get matched with 10 vetted creators, compare fixed-price proposals in ₹, and ship milestones in one workspace.
-            </p>
-
-            <!-- Elevated SaaS Command Bar -->
-            <div class="mt-7 w-full max-w-2xl">
+              <!-- Interactive Command Search Bar -->
               <div class="relative">
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 rounded-lg border border-stone-border bg-pure-white p-1.5 shadow-elevated focus-within:border-electric-blue-deep transition-colors">
-                  <div class="flex flex-1 items-center gap-2.5 px-3">
-                    <svg class="h-4 w-4 shrink-0 text-electric-blue-deep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7"></circle>
-                      <path d="m20 20-3.5-3.5"></path>
-                    </svg>
-                    <input id="hero-create-input" type="text" autocomplete="off" oninput="filterHeroSuggestions(this.value)" onfocus="showHeroSuggestions()" placeholder="What are you creating? (e.g. Brand Film, Reels, 3D)" aria-label="What are you looking to create?" class="w-full border-0 bg-transparent px-1 py-2 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
+                <form onsubmit="submitHeroSearch(event)" class="flex flex-col sm:flex-row items-stretch sm:items-center rounded-sm border border-deep-charcoal bg-pure-white p-1.5 transition-all focus-within:ring-2 focus-within:ring-electric-blue/30">
+                  <div class="flex flex-1 items-center gap-2.5 px-3 py-2">
+                    <span class="material-symbols-outlined text-body-lg text-electric-blue" aria-hidden="true">search</span>
+                    <input id="hero-search-input" type="text" autocomplete="off" oninput="filterHeroSuggestions(this.value)" onfocus="showHeroSuggestions()" placeholder="Search Video Editor, Wedding Filmmaker, Colorist, Mumbai..." class="w-full border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
                   </div>
-                  <button id="hero-action-btn" type="button" onclick="launchWizardFromHero()" class="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-md bg-electric-blue-deep px-5 py-2.5 font-label text-label-md text-on-electric-blue-deep hover:bg-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                    <span id="hero-action-label">Match 10 Creators</span>
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-                  </button>
-                </div>
-
-                <!-- Contextual Suggestions Dropdown -->
-                <div id="hero-suggestions" hidden class="absolute left-0 right-0 top-full mt-2 z-30 rounded-lg border border-stone-border bg-pure-white p-4 text-left text-deep-charcoal shadow-elevated">
-                  <div class="flex items-center justify-between border-b border-stone-border pb-2 mb-2">
-                    <span class="font-mono text-mono-sm text-slate-muted uppercase">Select a Project Type to Prefill</span>
-                    <button type="button" onclick="hideHeroSuggestions()" class="font-label text-label-sm text-slate-muted hover:text-deep-charcoal">Close</button>
+                  <div class="flex items-center gap-1.5 border-t sm:border-t-0 sm:border-l border-stone-border pt-1.5 sm:pt-0 sm:pl-2">
+                    <select id="hero-search-mode" aria-label="Search scope" class="rounded-sm border-0 bg-off-white pl-2.5 pr-7 py-2 font-label text-label-sm text-deep-charcoal focus:ring-0">
+                      <option value="talent">Talent</option>
+                      <option value="services">Services</option>
+                      <option value="work">Work</option>
+                    </select>
+                    <button type="submit" class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-electric-blue px-5 py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors whitespace-nowrap">
+                      <span>Search</span>
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+                    </button>
                   </div>
-                  <div id="hero-suggestion-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                </form>
+
+                <!-- Autocomplete Suggestions Dropdown -->
+                <div id="hero-suggestions" hidden class="absolute left-0 right-0 top-full mt-1.5 rounded-sm border border-stone-border bg-pure-white p-2 shadow-xl z-30">
+                  <div class="px-2.5 py-1 flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-slate-muted uppercase">Instant Role &amp; Service Matches</span>
+                    <button type="button" onclick="hideHeroSuggestions()" class="font-mono text-mono-sm text-slate-muted hover:text-deep-charcoal">ESC</button>
+                  </div>
+                  <div id="hero-suggestions-list" class="mt-1 flex flex-col"></div>
                 </div>
               </div>
 
-              <!-- Quick Template Pills -->
-              <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
-                <span class="font-mono text-mono-sm text-slate-muted uppercase">Templates:</span>
-                <button type="button" onclick="selectHeroShortcut(&#39;Brand Film&#39;, &#39;Business&#39;)" class="rounded-full border border-stone-border bg-off-white px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue-deep hover:bg-pure-white transition-colors">Brand Film</button>
-                <button type="button" onclick="selectHeroShortcut(&#39;Instagram Reels&#39;, &#39;Creator&#39;)" class="rounded-full border border-stone-border bg-off-white px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue-deep hover:bg-pure-white transition-colors">Reels &amp; Shorts</button>
-                <button type="button" onclick="selectHeroShortcut(&#39;Motion Graphics&#39;, &#39;Business&#39;)" class="rounded-full border border-stone-border bg-off-white px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue-deep hover:bg-pure-white transition-colors">Motion &amp; 3D</button>
-                <button type="button" onclick="selectHeroShortcut(&#39;Wedding Film&#39;, &#39;Personal&#39;)" class="rounded-full border border-stone-border bg-off-white px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue-deep hover:bg-pure-white transition-colors">Wedding Film</button>
+              <!-- Popular Shortcuts -->
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-mono-sm text-slate-muted uppercase mr-1">Popular:</span>
+                <button type="button" onclick="pickHeroRole(&#39;Video Editor&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">Video Editor</button>
+                <button type="button" onclick="pickHeroRole(&#39;Wedding Filmmaker&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">Wedding Filmmaker</button>
+                <button type="button" onclick="pickHeroRole(&#39;Reels Creator&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">Reels Creator</button>
+                <button type="button" onclick="pickHeroRole(&#39;Photographer&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">Photographer</button>
+                <button type="button" onclick="pickHeroRole(&#39;Motion Designer&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">Motion Designer</button>
+                <button type="button" onclick="pickHeroRole(&#39;VFX Artist&#39;)" class="rounded-sm border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-electric-blue hover:text-electric-blue transition-colors">VFX Artist</button>
               </div>
-            </div>
-          </div>
 
-          <!-- FULL-WIDTH INTERACTIVE SAAS WORKSPACE STAGE -->
-          <div class="mt-10 overflow-hidden rounded-lg border border-stone-border bg-pure-white shadow-elevated">
-            <!-- Top App Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-border bg-off-white px-4 py-2.5">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-muted-grey" aria-hidden="true"></span>
-                <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-muted-grey" aria-hidden="true"></span>
-                <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-muted-grey" aria-hidden="true"></span>
-                <span class="ml-2 font-mono text-mono-sm text-slate-muted truncate">app.stories.studio / workspaces / q4-brand-launch</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-electric-blue-tint px-2.5 py-0.5 font-mono text-mono-sm text-electric-blue-deep whitespace-nowrap">
-                  <span class="h-1.5 w-1.5 rounded-full bg-electric-blue-deep" aria-hidden="true"></span>
-                  10/10 Matched · 18h avg
-                </span>
-                <a href="../matching-proposals/MatchingProposals.html" class="hidden sm:inline-flex items-center gap-1 rounded-md border border-stone-border bg-pure-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">
-                  <span>Open Live App</span>
-                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">north_east</span>
+              <!-- Primary CTAs + Marketplace Proof -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center gap-2 rounded-sm bg-deep-charcoal px-6 py-3 font-label text-label-lg text-pure-white hover:bg-electric-blue transition-colors">
+                  <span>Start a Project Brief</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                </a>
+                <a href="../creator-discovery/CreatorDiscovery.html" class="inline-flex items-center gap-2 rounded-sm border border-stone-border bg-pure-white px-5 py-3 font-label text-label-lg text-deep-charcoal hover:border-deep-charcoal transition-colors">
+                  <span>Explore Creators</span>
+                  <span class="font-mono text-mono-sm text-slate-muted">1,420+</span>
                 </a>
               </div>
             </div>
 
-            <!-- App Body: Left Sidebar + Main Workspace -->
-            <div class="grid grid-cols-1 lg:grid-cols-12">
-              <!-- Left SaaS Sidebar (3 cols) -->
-              <aside class="hidden lg:flex lg:col-span-3 flex-col justify-between border-r border-stone-border bg-off-white/60 p-4">
-                <div>
-                  <div class="flex items-center justify-between rounded-md border border-stone-border bg-pure-white px-3 py-2">
-                    <div class="min-w-0">
-                      <span class="block font-mono text-mono-sm text-slate-muted uppercase">Active Brief</span>
-                      <span class="block font-label text-label-md text-deep-charcoal truncate">Q4 Brand Launch Film</span>
-                    </div>
-                    <span class="h-2 w-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
-                  </div>
-
-                  <div class="mt-4 flex flex-col gap-1">
-                    <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase mb-1">Workflow</span>
-                    <button type="button" onclick="setHeroAppTab(&#39;proposals&#39;, document.getElementById(&#39;tab-btn-proposals&#39;))" class="flex items-center justify-between rounded-md bg-pure-white px-3 py-2 font-label text-label-sm text-deep-charcoal border border-stone-border shadow-card">
-                      <span>03 · Compare Proposals</span>
-                      <span class="rounded-full bg-electric-blue-tint px-1.5 py-0.5 font-mono text-mono-sm text-electric-blue-deep">3</span>
-                    </button>
-                    <button type="button" onclick="setHeroAppTab(&#39;matching&#39;, document.getElementById(&#39;tab-btn-matching&#39;))" class="flex items-center justify-between rounded-md px-3 py-2 font-label text-label-sm text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">
-                      <span>02 · Curated Shortlist</span>
-                      <span class="font-mono text-mono-sm text-success">10/10</span>
-                    </button>
-                    <button type="button" onclick="setHeroAppTab(&#39;escrow&#39;, document.getElementById(&#39;tab-btn-escrow&#39;))" class="flex items-center justify-between rounded-md px-3 py-2 font-label text-label-sm text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">
-                      <span>04 · Milestone Escrow</span>
-                      <span class="font-mono text-mono-sm text-slate-muted">₹4.0L</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="rounded-md border border-stone-border bg-pure-white p-3">
-                  <div class="flex items-center justify-between font-mono text-mono-sm text-slate-muted">
-                    <span>BUDGET CAP</span>
-                    <span class="text-deep-charcoal tabular-nums">₹4,50,000</span>
-                  </div>
-                  <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-off-white">
-                    <div class="h-full w-[88%] rounded-full bg-electric-blue-deep"></div>
-                  </div>
-                  <p class="mt-1.5 font-body text-body-sm text-slate-muted">Zero hidden agency fees</p>
-                </div>
-              </aside>
-
-              <!-- Main SaaS Workspace View (9 cols) -->
-              <div class="lg:col-span-9 flex flex-col">
-                <!-- Workspace Sub-Header & Tabs -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-border bg-pure-white px-5 py-3.5">
+            <!-- Right 5 Cols: Layered Production Desk & Live Rate Estimator -->
+            <div class="lg:col-span-5 rounded-sm border border-deep-charcoal bg-deep-charcoal text-pure-white overflow-hidden">
+              <div class="relative aspect-[16/10] bg-charcoal-surface overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrABeiet0CNhEeEbTaYHMEtNcA2DlEEyzOGB76JilazanJ_h6VaqBJ06DtXAMea5av6jktzJVZX0JHEmaDK5ofHBMRrr5JWXv1His-S_pT1g6fo2v-eABKTpZuhFwiXXQqDELvqc2itg_ATyqHfN0HH4YDnqzQ3lcbQt5uEuLrwV_g2BPx_qYxAcP5Lv8NJlZanb5q_SflTU0QFVhp1JtFVCSeEUAyIRX6WWsT0ZRbLY3ypZgavZyeFb" alt="On-set commercial cinema production" class="h-full w-full object-cover opacity-90">
+                <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/75 to-transparent"></div>
+                <div class="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-3">
                   <div>
-                    <div class="flex items-center gap-2">
-                      <h2 class="font-headline text-headline-sm text-deep-charcoal">Q4 Brand Launch Film · 60s Anamorphic</h2>
-                      <span class="hidden sm:inline-flex rounded-full bg-off-white border border-stone-border px-2 py-0.5 font-mono text-mono-sm text-slate-muted">BRIEF #4082</span>
-                    </div>
-                    <p class="font-body text-body-sm text-slate-muted">Compare fixed-price proposals, delivery timelines, and included revisions</p>
+                    <span class="inline-block rounded-xs bg-deep-charcoal/90 px-2 py-0.5 font-mono text-mono-sm text-electric-blue-light uppercase">Live Matching Console</span>
+                    <p class="mt-1 font-display text-headline-md text-pure-white">Instant Scope &amp; Creator Match</p>
                   </div>
-                  <div class="flex items-center gap-1 rounded-md bg-off-white p-1 border border-stone-border w-fit" role="tablist" aria-label="Workspace preview tabs">
-                    <button id="tab-btn-proposals" type="button" onclick="setHeroAppTab(&#39;proposals&#39;, this)" class="hero-app-tab whitespace-nowrap rounded bg-deep-charcoal px-3 py-1 font-label text-label-sm text-pure-white transition-colors">Proposals (3)</button>
-                    <button id="tab-btn-matching" type="button" onclick="setHeroAppTab(&#39;matching&#39;, this)" class="hero-app-tab whitespace-nowrap rounded px-3 py-1 font-label text-label-sm text-slate-muted hover:text-deep-charcoal transition-colors">Matching</button>
-                    <button id="tab-btn-escrow" type="button" onclick="setHeroAppTab(&#39;escrow&#39;, this)" class="hero-app-tab whitespace-nowrap rounded px-3 py-1 font-label text-label-sm text-slate-muted hover:text-deep-charcoal transition-colors">Escrow</button>
+                  <span class="shrink-0 rounded-sm border border-pure-white/20 bg-deep-charcoal/80 px-2.5 py-1 font-mono text-mono-sm text-pure-white">No Open Bidding</span>
+                </div>
+              </div>
+
+              <div class="p-5 flex flex-col gap-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Select Discipline</span>
+                  <div class="mt-2 grid grid-cols-2 gap-1.5">
+                    <button type="button" onclick="setHeroConsole(&#39;Video Editing&#39;, &#39;₹1,20,000 – ₹2,60,000&#39;, &#39;280+ vetted pros&#39;, this)" class="hc-btn rounded-sm bg-electric-blue px-3 py-2 text-left font-label text-label-sm text-pure-white transition-colors">Video Editing</button>
+                    <button type="button" onclick="setHeroConsole(&#39;Brand Film&#39;, &#39;₹3,80,000 – ₹9,50,000&#39;, &#39;190+ vetted pros&#39;, this)" class="hc-btn rounded-sm border border-charcoal-elevated bg-charcoal-surface px-3 py-2 text-left font-label text-label-sm text-pure-white hover:border-charcoal-muted transition-colors">Brand Film</button>
+                    <button type="button" onclick="setHeroConsole(&#39;Motion &amp; 3D&#39;, &#39;₹2,40,000 – ₹6,50,000&#39;, &#39;145+ vetted pros&#39;, this)" class="hc-btn rounded-sm border border-charcoal-elevated bg-charcoal-surface px-3 py-2 text-left font-label text-label-sm text-pure-white hover:border-charcoal-muted transition-colors">Motion &amp; 3D</button>
+                    <button type="button" onclick="setHeroConsole(&#39;Photography&#39;, &#39;₹95,000 – ₹3,50,000&#39;, &#39;310+ vetted pros&#39;, this)" class="hc-btn rounded-sm border border-charcoal-elevated bg-charcoal-surface px-3 py-2 text-left font-label text-label-sm text-pure-white hover:border-charcoal-muted transition-colors">Photography</button>
                   </div>
                 </div>
 
-                <!-- Tab Panel 1: Structured Proposals Comparison -->
-                <div id="hero-app-proposals" class="p-5 flex flex-col gap-3 bg-off-white/40">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-electric-blue-deep bg-pure-white p-3.5 shadow-card">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj" alt="Elena Rostova" class="h-11 w-11 shrink-0 rounded-full object-cover">
-                      <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                          <span class="font-label text-label-md text-deep-charcoal">Elena Rostova</span>
-                          <span class="material-symbols-outlined text-body-sm text-electric-blue-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                          <span class="rounded-full bg-electric-blue-tint px-2 py-0.5 font-mono text-mono-sm text-electric-blue-deep">99% Match</span>
-                        </div>
-                        <p class="font-body text-body-sm text-slate-muted">Anamorphic 4K · 10-day delivery · 3 revision rounds · Spatial audio</p>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                      <div class="text-right">
-                        <span class="block font-mono text-label-lg text-deep-charcoal tabular-nums">₹4,00,000</span>
-                        <span class="block font-mono text-mono-sm text-success">Fixed price</span>
-                      </div>
-                      <a href="../matching-proposals/MatchingProposals.html" class="rounded-md bg-electric-blue-deep px-3.5 py-2 font-label text-label-sm text-pure-white hover:bg-deep-charcoal transition-colors">Select</a>
-                    </div>
+                <div class="border-t border-charcoal-elevated pt-4 flex items-baseline justify-between gap-3">
+                  <div>
+                    <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Estimated Budget</span>
+                    <p id="hc-budget" class="mt-0.5 font-mono text-headline-md text-pure-white tabular-nums">₹1,20,000 – ₹2,60,000</p>
                   </div>
-
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-stone-border bg-pure-white p-3.5">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA" alt="Kenji Sato" class="h-11 w-11 shrink-0 rounded-full object-cover">
-                      <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                          <span class="font-label text-label-md text-deep-charcoal">Kenji Sato</span>
-                          <span class="material-symbols-outlined text-body-sm text-electric-blue-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                          <span class="rounded-full bg-off-white px-2 py-0.5 font-mono text-mono-sm text-deep-charcoal">96% Match</span>
-                        </div>
-                        <p class="font-body text-body-sm text-slate-muted">Cinema + 3D Titles · 12-day delivery · 2 revision rounds</p>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                      <div class="text-right">
-                        <span class="block font-mono text-label-lg text-deep-charcoal tabular-nums">₹4,50,000</span>
-                        <span class="block font-mono text-mono-sm text-slate-muted">Fixed price</span>
-                      </div>
-                      <a href="../matching-proposals/MatchingProposals.html" class="rounded-md border border-stone-border bg-pure-white px-3.5 py-2 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">Review</a>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-stone-border bg-pure-white p-3.5">
-                    <div class="flex items-center gap-3 min-w-0">
-                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDrtiXo_RMkOsUR3MUveJdyw0QLaYsMy3xy0XlGVoY1iZ-TWtIRaCeQ8PZ-SjzdDSyKDnDND3RVEuMJDPshnTZUIEp6V_w0KThoOcFsgENrKqxFv1Y1thjQV6Nl07WVl6y04pcX4O6H9-xaEea9DklUuHY-GQm9q9cB20lMrld1j34LRswFidwEgg7TIqPOQMkKuV4a67TlrdY3vzG163tRTcrFGbmQ_i1RgIAtmQK6ZqPr081e" alt="Amara Okafor" class="h-11 w-11 shrink-0 rounded-full object-cover">
-                      <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                          <span class="font-label text-label-md text-deep-charcoal">Amara Okafor</span>
-                          <span class="material-symbols-outlined text-body-sm text-electric-blue-deep" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                          <span class="rounded-full bg-off-white px-2 py-0.5 font-mono text-mono-sm text-deep-charcoal">94% Match</span>
-                        </div>
-                        <p class="font-body text-body-sm text-slate-muted">Editorial Unit + Color · 14-day delivery · 3 revision rounds</p>
-                      </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                      <div class="text-right">
-                        <span class="block font-mono text-label-lg text-deep-charcoal tabular-nums">₹3,50,000</span>
-                        <span class="block font-mono text-mono-sm text-slate-muted">Fixed price</span>
-                      </div>
-                      <a href="../matching-proposals/MatchingProposals.html" class="rounded-md border border-stone-border bg-pure-white px-3.5 py-2 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">Review</a>
-                    </div>
-                  </div>
+                  <span id="hc-pros" class="font-mono text-mono-sm text-electric-blue-light">280+ vetted pros</span>
                 </div>
 
-                <!-- Tab Panel 2: Matching Engine -->
-                <div id="hero-app-matching" hidden class="p-5 flex flex-col gap-3 bg-off-white/40">
-                  <div class="rounded-lg border border-stone-border bg-pure-white p-4">
-                    <div class="flex items-center justify-between">
-                      <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Automated Curated Shortlist</span>
-                      <span class="font-mono text-mono-sm text-success">10 / 10 Vetted</span>
-                    </div>
-                    <p class="mt-1.5 font-body text-body-sm text-slate-muted">Filtered 1,420 creators by reel quality, gear availability, and fixed budget fit.</p>
-                    <div class="mt-3 flex flex-wrap gap-1.5">
-                      <span class="rounded-full bg-off-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal">Anamorphic 4K</span>
-                      <span class="rounded-full bg-off-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal">Color Grading Included</span>
-                      <span class="rounded-full bg-off-white px-2.5 py-1 font-label text-label-sm text-deep-charcoal">Available Next Week</span>
-                    </div>
+                <div class="grid grid-cols-3 border-t border-charcoal-elevated pt-3 text-center">
+                  <div class="border-r border-charcoal-elevated pr-2">
+                    <p class="font-mono text-label-lg text-pure-white">~10</p>
+                    <p class="font-body text-body-sm text-charcoal-muted">Matches / brief</p>
                   </div>
-                  <div class="grid grid-cols-3 gap-3">
-                    <div class="rounded-lg border border-stone-border bg-pure-white p-3.5">
-                      <span class="font-mono text-headline-sm text-deep-charcoal tabular-nums">10</span>
-                      <p class="font-body text-body-sm text-slate-muted">Invited creators</p>
-                    </div>
-                    <div class="rounded-lg border border-stone-border bg-pure-white p-3.5">
-                      <span class="font-mono text-headline-sm text-deep-charcoal tabular-nums">18h</span>
-                      <p class="font-body text-body-sm text-slate-muted">Avg response</p>
-                    </div>
-                    <div class="rounded-lg border border-stone-border bg-pure-white p-3.5">
-                      <span class="font-mono text-headline-sm text-electric-blue-deep tabular-nums">0%</span>
-                      <p class="font-body text-body-sm text-slate-muted">Public spam</p>
-                    </div>
+                  <div class="border-r border-charcoal-elevated px-2">
+                    <p class="font-mono text-label-lg text-pure-white">18 hrs</p>
+                    <p class="font-body text-body-sm text-charcoal-muted">Avg response</p>
                   </div>
-                </div>
-
-                <!-- Tab Panel 3: Milestone Escrow -->
-                <div id="hero-app-escrow" hidden class="p-5 flex flex-col gap-3 bg-off-white/40">
-                  <div class="flex items-center justify-between rounded-lg border border-stone-border bg-pure-white p-3.5">
-                    <div>
-                      <span class="font-mono text-mono-sm text-success uppercase">Milestone 01 · Funded</span>
-                      <p class="font-label text-label-md text-deep-charcoal">Treatment, Shot List &amp; Casting</p>
-                    </div>
-                    <span class="font-mono text-label-lg text-deep-charcoal tabular-nums">₹1,35,000</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-lg border border-stone-border bg-pure-white p-3.5">
-                    <div>
-                      <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Milestone 02 · In Escrow</span>
-                      <p class="font-label text-label-md text-deep-charcoal">Production Shoot &amp; Timecoded Rough Cut</p>
-                    </div>
-                    <span class="font-mono text-label-lg text-deep-charcoal tabular-nums">₹1,35,000</span>
-                  </div>
-                  <div class="flex items-center justify-between rounded-lg border border-stone-border bg-pure-white p-3.5">
-                    <div>
-                      <span class="font-mono text-mono-sm text-slate-muted uppercase">Milestone 03 · On Approval</span>
-                      <p class="font-label text-label-md text-deep-charcoal">Final Color, Sound Mix &amp; 4K Masters</p>
-                    </div>
-                    <span class="font-mono text-label-lg text-deep-charcoal tabular-nums">₹1,30,000</span>
+                  <div class="pl-2">
+                    <p class="font-mono text-label-lg text-electric-blue-light">100%</p>
+                    <p class="font-body text-body-sm text-charcoal-muted">Escrow safe</p>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- Brand Trust Strip -->
-          <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-stone-border pt-6">
-            <span class="font-label text-label-sm text-slate-muted uppercase">Trusted by 2,400+ creative &amp; brand teams</span>
-            <div class="flex flex-wrap items-center justify-center gap-8 font-headline text-label-md tracking-wider text-slate-muted">
-              <span>POLESTAR</span>
-              <span>KVADRAT</span>
-              <span>NOTHING</span>
-              <span>A24 LABS</span>
-              <span>MONOCLE</span>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION A2: SAAS PLATFORM BENTO & LIVE ₹ SCOPE ESTIMATOR -->
-      <section id="bento-platform" class="border-b border-stone-border bg-off-white py-section-md">
+      <!-- 2. EXPLORE CREATIVE SERVICES: 4/8 SPLIT ARCHITECTURAL LEDGER -->
+      <section class="border-b border-stone-border bg-pure-white py-14 lg:py-20">
         <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-gutter-xl">
-            <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Platform Architecture</span>
-              <h2 class="mt-1 font-display text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal">Built for creative ops, not open bidding.</h2>
-            </div>
-            <p class="max-w-md font-body text-body-md text-slate-muted">Every step from brief scoping to milestone payout runs inside one structured SaaS workflow.</p>
-          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
-            <!-- Bento Card 1: Interactive Instant Scope Estimator (7 cols) -->
-            <div class="lg:col-span-7 flex flex-col justify-between gap-5 rounded-lg border border-stone-border bg-pure-white p-gutter-lg shadow-card">
+            <!-- Left 4 Cols: Editorial Intro + Vertical Discipline Index -->
+            <div class="lg:col-span-4 flex flex-col gap-6">
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">01 · Instant Scope &amp; ₹ Estimator</span>
-                  <span class="rounded-full bg-off-white border border-stone-border px-2.5 py-0.5 font-mono text-mono-sm text-deep-charcoal">Live Calibration</span>
-                </div>
-                <h3 class="mt-2 font-headline text-headline-md text-deep-charcoal">Know your fixed production range before you brief.</h3>
+                <span class="font-mono text-mono-sm text-electric-blue uppercase">01 · Creative Services</span>
+                <h2 class="mt-1.5 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Browse by production discipline</h2>
+                <p class="mt-2 font-body text-body-sm text-slate-muted">Select a discipline to inspect deliverables, turnaround windows, and starting ₹ rates.</p>
               </div>
 
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span class="block font-label text-label-sm text-slate-muted uppercase mb-1.5">Production Type</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="updateSaasEstimator(&#39;Brand Film&#39;, null, this)" class="est-type-btn rounded-md bg-deep-charcoal px-3 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Brand Film</button>
-                    <button type="button" onclick="updateSaasEstimator(&#39;Reels Pack&#39;, null, this)" class="est-type-btn rounded-md border border-stone-border bg-off-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">Reels Pack</button>
-                    <button type="button" onclick="updateSaasEstimator(&#39;Motion &amp; 3D&#39;, null, this)" class="est-type-btn rounded-md border border-stone-border bg-off-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">Motion &amp; 3D</button>
-                    <button type="button" onclick="updateSaasEstimator(&#39;Photography&#39;, null, this)" class="est-type-btn rounded-md border border-stone-border bg-off-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">Photo</button>
+              <div class="flex flex-col border-t border-stone-border">
+                <button type="button" onclick="selectServiceCategory(&#39;editing&#39;, this)" class="svc-tab flex items-center justify-between border-b border-stone-border py-3.5 px-2 text-left bg-off-white border-l-2 border-l-electric-blue transition-colors">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-electric-blue">01</span>
+                    <span class="font-label text-label-lg text-deep-charcoal">Video Editing</span>
                   </div>
-                </div>
-                <div>
-                  <span class="block font-label text-label-sm text-slate-muted uppercase mb-1.5">Turnaround</span>
-                  <div class="flex flex-wrap gap-1.5">
-                    <button type="button" onclick="updateSaasEstimator(null, &#39;Express&#39;, this)" class="est-time-btn rounded-md border border-stone-border bg-off-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">5d</button>
-                    <button type="button" onclick="updateSaasEstimator(null, &#39;Standard&#39;, this)" class="est-time-btn rounded-md bg-deep-charcoal px-3 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">14d</button>
-                    <button type="button" onclick="updateSaasEstimator(null, &#39;Campaign&#39;, this)" class="est-time-btn rounded-md border border-stone-border bg-off-white px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">30d</button>
+                  <span class="font-mono text-mono-sm text-slate-muted shrink-0">280 pros</span>
+                </button>
+                <button type="button" onclick="selectServiceCategory(&#39;production&#39;, this)" class="svc-tab flex items-center justify-between border-b border-stone-border py-3.5 px-2 text-left hover:bg-off-white border-l-2 border-l-transparent transition-colors">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-slate-muted">02</span>
+                    <span class="font-label text-label-lg text-deep-charcoal">Video Production</span>
                   </div>
-                </div>
+                  <span class="font-mono text-mono-sm text-slate-muted shrink-0">340 pros</span>
+                </button>
+                <button type="button" onclick="selectServiceCategory(&#39;post&#39;, this)" class="svc-tab flex items-center justify-between border-b border-stone-border py-3.5 px-2 text-left hover:bg-off-white border-l-2 border-l-transparent transition-colors">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-slate-muted">03</span>
+                    <span class="font-label text-label-lg text-deep-charcoal">Post Production</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-slate-muted shrink-0">245 pros</span>
+                </button>
+                <button type="button" onclick="selectServiceCategory(&#39;creative&#39;, this)" class="svc-tab flex items-center justify-between border-b border-stone-border py-3.5 px-2 text-left hover:bg-off-white border-l-2 border-l-transparent transition-colors">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="font-mono text-mono-sm text-slate-muted">04</span>
+                    <span class="font-label text-label-lg text-deep-charcoal">Creative Services</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-slate-muted shrink-0">310 pros</span>
+                </button>
               </div>
+            </div>
 
-              <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-md border border-stone-border bg-off-white px-4 py-3.5">
+            <!-- Right 8 Cols: Active Discipline Ledger -->
+            <div class="lg:col-span-8 rounded-sm border border-stone-border bg-off-white p-6 lg:p-8">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-border pb-5">
                 <div>
-                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Estimated Fixed Range</span>
-                  <p id="est-budget" class="font-display text-headline-md text-deep-charcoal tabular-nums">₹3,80,000 – ₹6,10,000</p>
-                  <p id="est-meta" class="font-body text-body-sm text-electric-blue-deep">10 of 142 vetted matches · 18h first proposal</p>
+                  <span id="svc-panel-eyebrow" class="font-mono text-mono-sm text-electric-blue uppercase">Video Editing · Subcategories</span>
+                  <p id="svc-panel-desc" class="mt-1 font-body text-body-md text-deep-charcoal">Send raw footage to vetted editors for rhythmic storytelling, retention pacing, and social cutdowns.</p>
                 </div>
-                <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, estState.type)" class="shrink-0 inline-flex items-center gap-1.5 rounded-md bg-electric-blue-deep px-4 py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors whitespace-nowrap">
-                  <span>Start Brief</span>
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+                <a id="svc-panel-cta" href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;Video Editing&#39;)" class="shrink-0 inline-flex items-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors whitespace-nowrap">
+                  <span>Request Quotes</span>
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
                 </a>
               </div>
+              <div id="svc-subcategories" class="divide-y divide-stone-border"></div>
             </div>
 
-            <!-- Bento Card 2: SaaS SLA & Escrow Guarantees (5 cols) -->
-            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-md">
-              <div class="flex flex-col justify-between rounded-lg border border-stone-border bg-pure-white p-gutter-lg shadow-card">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">02 · Curated Shortlist</span>
-                  <span class="font-mono text-label-md text-deep-charcoal tabular-nums">★ 4.97</span>
-                </div>
-                <h3 class="mt-2 font-headline text-headline-sm text-deep-charcoal">10 vetted matches, zero bid spam.</h3>
-                <p class="mt-1 font-body text-body-sm text-slate-muted">Your brief routes only to 10 specialists matched by reel style, gear, and availability.</p>
-              </div>
-
-              <div class="flex flex-col justify-between rounded-lg border border-stone-border bg-pure-white p-gutter-lg shadow-card">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">03 · Milestone Escrow</span>
-                  <span class="font-mono text-label-md text-success tabular-nums">100% Protected</span>
-                </div>
-                <h3 class="mt-2 font-headline text-headline-sm text-deep-charcoal">Approve cuts before funds release.</h3>
-                <p class="mt-1 font-body text-body-sm text-slate-muted">3-stage escrow holds payment safely until you sign off on rough cuts and 4K masters.</p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION B: WHAT ARE YOU LOOKING TO CREATE? (INTERACTIVE SERVICE DISCOVERY) -->
-      <section id="services" class="border-b border-muted-grey bg-pure-white py-section-md lg:py-section-lg">
+      <!-- 3. FIND YOUR CREATOR: EDITORIAL TALENT DOSSIERS -->
+      <section class="border-b border-stone-border bg-off-white py-14 lg:py-20">
         <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-border pb-5 mb-8">
             <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Interactive Service Discovery</span>
-              <h2 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal" data-design-text-token="display-lg">What are you looking to create?</h2>
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">02 · Vetted Talent</span>
+              <h2 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Featured creative professionals</h2>
             </div>
-            <div class="flex flex-wrap lg:flex-nowrap gap-1.5 rounded-full border border-stone-border bg-off-white p-1.5 w-fit" role="tablist" aria-label="Service categories">
-              <button type="button" onclick="selectServiceCat(&#39;Video Production&#39;, this)" aria-pressed="true" class="svc-cat-btn shrink-0 whitespace-nowrap rounded-full bg-deep-charcoal px-4 py-2 font-label text-label-md text-pure-white">Video Production</button>
-              <button type="button" onclick="selectServiceCat(&#39;Video Editing&#39;, this)" aria-pressed="false" class="svc-cat-btn shrink-0 whitespace-nowrap rounded-full bg-transparent px-4 py-2 font-label text-label-md text-deep-charcoal hover:bg-pure-white">Video Editing</button>
-              <button type="button" onclick="selectServiceCat(&#39;Post Production&#39;, this)" aria-pressed="false" class="svc-cat-btn shrink-0 whitespace-nowrap rounded-full bg-transparent px-4 py-2 font-label text-label-md text-deep-charcoal hover:bg-pure-white">Post Production</button>
-              <button type="button" onclick="selectServiceCat(&#39;Creative Services&#39;, this)" aria-pressed="false" class="svc-cat-btn shrink-0 whitespace-nowrap rounded-full bg-transparent px-4 py-2 font-label text-label-md text-deep-charcoal hover:bg-pure-white">Creative Services</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl rounded-lg border border-stone-border bg-off-white p-gutter-lg lg:p-gutter-xl shadow-card">
-            <div class="lg:col-span-5 flex flex-col justify-between gap-gutter-lg">
-              <div>
-                <span id="svc-kicker" class="inline-flex items-center rounded-full bg-pure-white px-3 py-1 font-mono text-mono-sm text-electric-blue-deep uppercase border border-stone-border">Category 01 · Full Crew &amp; Camera</span>
-                <h3 id="svc-title" class="mt-3 font-headline text-headline-lg-mobile lg:text-headline-lg text-deep-charcoal">Video Production</h3>
-                <p id="svc-desc" class="mt-2 font-body text-body-md text-slate-muted text-pretty">
-                  Commission directors, cinematographers, drone operators, and full production units for commercial films, weddings, events, and brand launches.
-                </p>
-                <div class="mt-gutter-lg">
-                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Included Deliverables</span>
-                  <div id="svc-subcats" class="mt-2.5 flex flex-wrap gap-2"></div>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center gap-3 border-t border-stone-border pt-gutter-md">
-                <button type="button" id="svc-start-btn" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;); window.location.href=&#39;../project-wizard/ProjectWizard.html&#39;;" class="inline-flex items-center gap-2 rounded-full bg-electric-blue-deep px-gutter-lg py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors duration-state-change">
-                  <span>Start Project</span>
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-                </button>
-                <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-full border border-stone-border bg-pure-white px-gutter-lg py-2.5 font-label text-label-md text-deep-charcoal hover:border-deep-charcoal transition-colors duration-state-change">Explore Roster</a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md" id="svc-examples">
-              <!-- Populated dynamically by JS -->
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION C: DISCOVER CREATORS (ON-PAGE FUNCTIONAL DISCOVERY) -->
-      <section id="creators" class="border-b border-muted-grey py-section-md lg:py-section-lg">
-        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg mb-gutter-lg">
-            <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Discover Creators</span>
-              <h2 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal">Search, save &amp; request talent.</h2>
-            </div>
-            <a href="../creator-discovery/CreatorDiscovery.html" class="inline-flex items-center gap-1 font-label text-label-lg text-deep-charcoal underline underline-offset-4 hover:text-electric-blue-deep">
-              <span>Open full directory (1,420+)</span>
-              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">north_east</span>
+            <a href="../creator-discovery/CreatorDiscovery.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-deep-charcoal hover:text-electric-blue transition-colors">
+              <span>Search all 1,420+ creators</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
             </a>
           </div>
 
-          <!-- Sleek SaaS Pill Filter Bar -->
-          <div class="mb-gutter-lg flex flex-col lg:flex-row lg:items-center gap-2 rounded-lg lg:rounded-full border border-stone-border bg-pure-white p-2 shadow-card">
-            <div class="flex flex-1 items-center gap-2.5 rounded-full bg-off-white lg:bg-transparent px-4 py-2">
-              <svg class="h-4 w-4 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5"></path>
-              </svg>
-              <input id="home-creator-search" type="search" oninput="filterHomeCreators()" placeholder="Search name, skill, or specialty..." class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
-            </div>
-            <span class="hidden lg:block h-6 w-px bg-stone-border" aria-hidden="true"></span>
-            <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex items-center gap-2">
-              <select id="home-creator-cat" onchange="filterHomeCreators()" aria-label="Filter by category" class="rounded-full border border-stone-border lg:border-0 bg-off-white lg:bg-transparent px-4 py-2 font-label text-label-md text-deep-charcoal focus:ring-0">
-                <option value="all">All Categories</option>
-                <option value="Filmmaker">Filmmaker &amp; Director</option>
-                <option value="Motion">Motion &amp; 3D</option>
-                <option value="Photography">Photography</option>
-                <option value="Colorist">Colorist</option>
-                <option value="VFX">VFX &amp; CGI</option>
-              </select>
-              <span class="hidden lg:block h-6 w-px bg-stone-border" aria-hidden="true"></span>
-              <select id="home-creator-loc" onchange="filterHomeCreators()" aria-label="Filter by location" class="rounded-full border border-stone-border lg:border-0 bg-off-white lg:bg-transparent px-4 py-2 font-label text-label-md text-deep-charcoal focus:ring-0">
-                <option value="all">All Locations</option>
-                <option value="Berlin">Berlin</option>
-                <option value="Tokyo">Tokyo</option>
-                <option value="London">London</option>
-                <option value="Mexico City">Mexico City</option>
-                <option value="Los Angeles">Los Angeles</option>
-              </select>
-              <label class="inline-flex items-center justify-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep cursor-pointer whitespace-nowrap">
-                <input id="home-creator-avail" type="checkbox" onchange="filterHomeCreators()" class="rounded border-muted-grey text-electric-blue-deep focus:ring-electric-blue">
-                <span>Available now</span>
-              </label>
-            </div>
-          </div>
-
-          <!-- Creator Cards Grid -->
-          <div id="home-creator-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION E & G: HOW STORIES MATCHES YOU + WHY STORIES (DARK CHARCOAL INTERACTIVE BAND) -->
-      <section id="how-it-works" class="bg-deep-charcoal text-on-deep-charcoal py-section-md lg:py-section-lg">
-        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-            <!-- 3-Step Interactive Process -->
-            <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-              <span class="font-mono text-mono-sm text-electric-blue-light uppercase">How STORIES Matches You</span>
-              <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Three steps from brief to booked.</h2>
-
-              <div class="flex flex-col gap-gutter-sm">
-                <button type="button" onclick="selectMatchStep(0, this)" class="match-step-btn flex items-start gap-gutter-md rounded-md border border-electric-blue bg-charcoal-surface p-gutter-md text-left transition-colors duration-state-change">
-                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-charcoal-elevated bg-deep-charcoal text-electric-blue-light">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <path d="M14 2v6h6"></path>
-                      <path d="M8 13h8"></path>
-                      <path d="M8 17h5"></path>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-mono text-mono-sm text-electric-blue-light tabular-nums">01</span>
-                      <h3 class="font-headline text-headline-sm text-pure-white">Tell us about your project.</h3>
+          <!-- Flush Hairline 2-Column Editorial Dossiers -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 border border-stone-border bg-pure-white divide-y lg:divide-y-0 lg:divide-x divide-stone-border">
+            <!-- Left Column Stack -->
+            <div class="divide-y divide-stone-border">
+              <!-- Creator 1: Elena Rostova -->
+              <article class="p-6 flex flex-col gap-5 hover:bg-off-white/40 transition-colors">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXeoXXW418CxBQ9e17Cp9jQMxvtrn5ENuxncVFMLiQb-FoTqHIHfLJNxFiLaOTNbb3A6Q26jkJkBblSkgLkiTMXqkMpX_5wh_em2YK12UQpSckwFgHWkalHjCwScNlAnCjCSY6KI3tdtSC-kEXV4RXSCvVs9wcTMIWwfCc3bg70JtCf3yus3f4J06arMDYj15kFPUiYoPOO9kE-_0BsZBEEmoSTeQpxLvlMHUUvTRm_vh6th1w" alt="Elena Rostova" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-display text-headline-md text-deep-charcoal">Elena Rostova</h3>
+                        <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      </div>
+                      <p class="font-label text-label-md text-electric-blue">Filmmaker &amp; Anamorphic DP</p>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">Berlin / Mumbai · 9 yrs exp · 34 films</p>
                     </div>
-                    <p class="mt-1 font-body text-body-sm text-charcoal-muted">Use the 7-step guided wizard to set your occasion, deliverables, style references, and target budget.</p>
                   </div>
-                </button>
-                <button type="button" onclick="selectMatchStep(1, this)" class="match-step-btn flex items-start gap-gutter-md rounded-md border border-charcoal-elevated bg-charcoal-surface p-gutter-md text-left hover:border-charcoal-muted transition-colors duration-state-change">
-                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-charcoal-elevated bg-deep-charcoal text-electric-blue-light">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="9" cy="7" r="4"></circle>
-                      <path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
-                      <path d="m16 11 2 2 4-4"></path>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-mono text-mono-sm text-electric-blue-light tabular-nums">02</span>
-                      <h3 class="font-headline text-headline-sm text-pure-white">STORIES identifies suitable creators.</h3>
-                    </div>
-                    <p class="mt-1 font-body text-body-sm text-charcoal-muted">No open bidding noise. We match and invite 10 vetted specialists aligned with your style and timeline.</p>
-                  </div>
-                </button>
-                <button type="button" onclick="selectMatchStep(2, this)" class="match-step-btn flex items-start gap-gutter-md rounded-md border border-charcoal-elevated bg-charcoal-surface p-gutter-md text-left hover:border-charcoal-muted transition-colors duration-state-change">
-                  <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-charcoal-elevated bg-deep-charcoal text-electric-blue-light">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-                      <path d="M9 4v16"></path>
-                      <path d="M13 9h4"></path>
-                      <path d="M13 13h4"></path>
-                    </svg>
-                  </span>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                      <span class="font-mono text-mono-sm text-electric-blue-light tabular-nums">03</span>
-                      <h3 class="font-headline text-headline-sm text-pure-white">Compare proposals and choose your creator.</h3>
-                    </div>
-                    <p class="mt-1 font-body text-body-sm text-charcoal-muted">Compare fixed prices, revision rounds, and response metrics side-by-side, ask questions, and book.</p>
-                  </div>
-                </button>
-              </div>
-            </div>
-
-            <!-- Section G: Interactive Why STORIES Feature Demonstrator -->
-            <div class="lg:col-span-6 rounded-lg border border-charcoal-elevated bg-charcoal-surface p-gutter-lg lg:p-gutter-xl">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-mono-sm text-electric-blue-light uppercase">Why STORIES · Product Architecture</span>
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-charcoal-elevated bg-deep-charcoal px-2.5 py-0.5 font-mono text-mono-sm text-pure-white whitespace-nowrap">
-                  <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-                  Live Escrow
-                </span>
-              </div>
-              <div class="mt-gutter-md flex flex-wrap gap-2">
-                <button type="button" onclick="selectWhyFeature(0, this)" class="why-btn rounded-full bg-pure-white px-3.5 py-1.5 font-label text-label-md text-deep-charcoal">Curated Matching</button>
-                <button type="button" onclick="selectWhyFeature(1, this)" class="why-btn rounded-full border border-charcoal-elevated px-3.5 py-1.5 font-label text-label-md text-pure-white">Structured Proposals</button>
-                <button type="button" onclick="selectWhyFeature(2, this)" class="why-btn rounded-full border border-charcoal-elevated px-3.5 py-1.5 font-label text-label-md text-pure-white">Transparent Pricing</button>
-                <button type="button" onclick="selectWhyFeature(3, this)" class="why-btn rounded-full border border-charcoal-elevated px-3.5 py-1.5 font-label text-label-md text-pure-white">Staged Video Reviews</button>
-                <button type="button" onclick="selectWhyFeature(4, this)" class="why-btn rounded-full border border-charcoal-elevated px-3.5 py-1.5 font-label text-label-md text-pure-white">Secure Escrow</button>
-              </div>
-
-              <div class="mt-gutter-lg rounded-md border border-charcoal-elevated bg-deep-charcoal p-gutter-lg">
-                <h3 id="why-title" class="font-headline text-headline-md text-pure-white">Curated Creator Matching</h3>
-                <p id="why-desc" class="mt-2 font-body text-body-md text-charcoal-muted text-pretty">
-                  Every brief is routed to 10 verified creators whose past work, equipment, and city availability match your production—never dumped into a public bid board.
-                </p>
-                <!-- Linear-style Live Signal Meter -->
-                <div class="mt-gutter-md rounded-md border border-charcoal-elevated bg-charcoal-surface p-3">
-                  <div class="flex items-center justify-between font-mono text-mono-sm text-charcoal-muted mb-1.5">
-                    <span>MATCH CONFIDENCE</span>
-                    <span class="text-pure-white tabular-nums">94% FIT</span>
-                  </div>
-                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-deep-charcoal">
-                    <div class="h-full w-[94%] rounded-full bg-electric-blue"></div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-success">● Available</span>
+                    <p class="mt-1 font-mono text-label-lg text-deep-charcoal tabular-nums">From ₹3,80,000</p>
                   </div>
                 </div>
-                <div id="why-metric" class="mt-gutter-md border-t border-charcoal-elevated pt-gutter-md font-mono text-mono-sm text-electric-blue-light">
-                  SIGNAL: 94% SHORTLIST-TO-BOOKING FIT · 18H AVG RESPONSE
-                </div>
-                <div class="mt-gutter-md">
-                  <a href="../matching-proposals/MatchingProposals.html" class="inline-flex items-center gap-1 font-label text-label-lg text-pure-white underline underline-offset-4 hover:text-electric-blue-light">
-                    <span>Open live matching &amp; proposal workspace</span>
-                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg" alt="Polestar Nordic Silence" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB81aBc1y5_SX0xnQpyfzFtzTE6vRm-redZg1fCddeaSMg4SS2pDMbkwY0NRxv0zboQZFXJeDrXV2-rwsTd9LOW9C_GSR47mHLjxxwH3sdkVYPNfzt9oHo-qEKGJYKgS11-ZsbQo7Se471zMnQyNB6j1U0bZO8nes8iHGcE6azzY0V3vQTXPg3hNeWxKZj2XtPAuTnNkST6m2pDKPLj7KT1mw2vHgWQUlhYdAVf2RsZ9CgpqD9iXmTQRWE" alt="Dolomites Dawn FPV" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
                   </a>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- SECTION H & I: UPWORK-STYLE 50/50 SPLIT BANNER + ENTERPRISE -->
-      <section id="become-creator" class="border-b border-stone-border bg-pure-white py-section-md lg:py-section-lg">
-        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-lg">
-          <!-- Upwork-Inspired 50/50 Split Banner for Creators -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-lg border border-stone-border shadow-elevated">
-            <div class="lg:col-span-6 relative min-h-[320px] bg-warm-stone">
-              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAx3JnsUSV65Ge4Fo_4Pp0jo25M8EivqMEGEvYYJ3_7HRauYxIvPTs60mzo52-JuBZyyPc4aR025-HisBQoSuqok-SR6mXSRUt52vVNkhZjIMHPXg-i3QmKNIYzXPemPr8x4zgVfXz6v8-TEBaHF2KcffwbNg36vvDxrynx4HlLI4R0TMh4dPCKDa9wT6cXvuEZdA8zTB3gFVqAj7XeWEGZFInZ81oC09slYHpVTMYjjKCOBzO13MWj" alt="Cinema production crew on set" class="h-full w-full object-cover">
-            </div>
-            <div class="lg:col-span-6 bg-electric-blue-deep text-pure-white p-gutter-xl lg:p-section-md flex flex-col justify-between gap-gutter-lg">
-              <div>
-                <span class="font-mono text-mono-sm text-pure-white/95 uppercase">For Creative Professionals</span>
-                <h2 class="mt-2 font-display text-display-lg-mobile lg:text-headline-lg text-pure-white">Find great productions, not bid wars.</h2>
-                <p class="mt-3 font-body text-body-md text-pure-white/95 text-pretty">
-                  Join 1,420+ vetted filmmakers, editors, and motion designers. Receive curated invitations matched to your craft and get paid via milestone escrow.
-                </p>
-                <div class="mt-gutter-lg grid grid-cols-3 gap-gutter-md border-t border-pure-white/25 pt-gutter-md">
-                  <div>
-                    <span class="font-mono text-headline-sm text-pure-white">₹0</span>
-                    <p class="font-body text-body-sm text-pure-white/95">Monthly fee</p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-slate-muted">
+                    <span class="text-deep-charcoal">★ 4.98</span>
+                    <span>·</span>
+                    <span>ARRI Alexa</span>
+                    <span>·</span>
+                    <span>Anamorphic</span>
                   </div>
-                  <div>
-                    <span class="font-mono text-headline-sm text-pure-white">10x</span>
-                    <p class="font-body text-body-sm text-pure-white/95">Curated briefs</p>
-                  </div>
-                  <div>
-                    <span class="font-mono text-headline-sm text-pure-white">100%</span>
-                    <p class="font-body text-body-sm text-pure-white/95">Escrow pay</p>
+                  <div class="flex items-center gap-2">
+                    <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">View Profile</a>
+                    <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;, &#39;Request Creator: Elena Rostova&#39;)" class="rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Request</a>
                   </div>
                 </div>
-              </div>
-              <div>
-                <button type="button" onclick="openAuthModal(&#39;creator&#39;)" class="rounded-full bg-pure-white px-gutter-xl py-3 font-label text-label-lg text-electric-blue-deep hover:bg-electric-blue-tint transition-colors duration-state-change">Join STORIES as a Creator</button>
-              </div>
-            </div>
-          </div>
+              </article>
 
-          <!-- Enterprise Band -->
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-lg rounded-lg border border-stone-border bg-off-white p-gutter-xl">
-            <div class="max-w-2xl">
-              <div class="flex items-center gap-3">
-                <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Large Projects &amp; Enterprise</span>
-                <span class="rounded-full bg-pure-white px-3 py-0.5 font-mono text-mono-sm text-deep-charcoal border border-stone-border">Dedicated EP</span>
-              </div>
-              <h2 class="mt-2 font-headline text-headline-md text-deep-charcoal">Custom multi-market productions &amp; brand retainers.</h2>
-              <p class="mt-1 font-body text-body-md text-slate-muted">
-                Planning a global campaign or multi-city shoot? Our executive producers assemble dedicated creator pods with consolidated invoicing and NDA coverage.
-              </p>
+              <!-- Creator 2: Amara Okafor -->
+              <article class="p-6 flex flex-col gap-5 hover:bg-off-white/40 transition-colors">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBOSTTBL5kvhJ8f4EIzYZ5XuaVv3kKE92R-gNA6OWeo5aBuZuoxl_l5rF71gjZJX39v8PQRM8qhG7fafkxDjO8Jbe_CjGutPKb8v7O7tVMcBi6cnrl9bFVuc-AQWU-I27TBahQcWQjeO3iFyZqhdivKaUontPSHVYif9CG0gnrPGaoU4_AOd7balDf8_51CH8CJ3OR1HmBuKsVERxiJL5dxGfcNPE4f3wytuP5u5RHXhsLRypz" alt="Amara Okafor" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-display text-headline-md text-deep-charcoal">Amara Okafor</h3>
+                        <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      </div>
+                      <p class="font-label text-label-md text-electric-blue">Commercial Photographer &amp; Director</p>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">London / Remote · 8 yrs exp · 52 campaigns</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-success">● Available</span>
+                    <p class="mt-1 font-mono text-label-lg text-deep-charcoal tabular-nums">From ₹2,45,000</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAi3dLmiO40xZoBRftBJlJZjYLdxxfVLRSw39fiDYJkH7TUW2Whulb7Adusva1oFwy0OyHkVLPFyDUNH8RtIRGIemKEnBFsIDDyvXnBLg_tkmWS1_Q4p-j3jJDaGdwq47RpUueqIl5OZZqUbHSGEPVbekl_UQOBRTHzYrSQS0Kq3_HWa4KhCsBwlxNzgbPU0tzvGxvIdGRkoXZHzIwXGnkuTdRNYA4iTym4oH_iBi2s9mxt3nFdIjjoHXtXxbLQevg" alt="Kvadrat Concrete &amp; Wool" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrABeiet0CNhEeEbTaYHMEtNcA2DlEEyzOGB76JilazanJ_h6VaqBJ06DtXAMea5av6jktzJVZX0JHEmaDK5ofHBMRrr5JWXv1His-S_pT1g6fo2v-eABKTpZuhFwiXXQqDELvqc2itg_ATyqHfN0HH4YDnqzQ3lcbQt5uEuLrwV_g2BPx_qYxAcP5Lv8NJlZanb5q_SflTU0QFVhp1JtFVCSeEUAyIRX6WWsT0ZRbLY3ypZgavZyeFb" alt="Studio Editorial Set" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-slate-muted">
+                    <span class="text-deep-charcoal">★ 4.99</span>
+                    <span>·</span>
+                    <span>Medium Format</span>
+                    <span>·</span>
+                    <span>Editorial</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">View Profile</a>
+                    <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Photography&#39;, &#39;Request Creator: Amara Okafor&#39;)" class="rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Request</a>
+                  </div>
+                </div>
+              </article>
             </div>
-            <button type="button" onclick="openAuthModal(&#39;enterprise&#39;)" class="shrink-0 rounded-full bg-deep-charcoal px-gutter-xl py-3 font-label text-label-lg text-pure-white hover:bg-electric-blue-deep transition-colors duration-state-change">Talk to STORIES</button>
+
+            <!-- Right Column Stack -->
+            <div class="divide-y divide-stone-border">
+              <!-- Creator 3: Kenji Sato -->
+              <article class="p-6 flex flex-col gap-5 hover:bg-off-white/40 transition-colors">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZxUkL1YPJDhgnWZZaKZnCCXtLkmg5EQsczARnPr8Puou3EOw9aT_Bxlx202KMkdGKNcY9PUx5lHK7DQZm5JLpc-UvoDuvBTADKgguuvb-TuA_ujqICmVC9jJCsBSdzl7yfc7pvlgDyQkuBucse6ZqTicMdFXNuzIJcf8OWYLml_LD84FEFykc2rlYheJGCLpdwMvJZV4elBOwjkkeJ5rfEmiQNtIMYvfUBwO5u_7f4qxuExGe1w" alt="Kenji Sato" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-display text-headline-md text-deep-charcoal">Kenji Sato</h3>
+                        <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      </div>
+                      <p class="font-label text-label-md text-electric-blue">Motion &amp; 3D Creative Director</p>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">Tokyo / Remote · 7 yrs exp · 41 productions</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-success">● Available</span>
+                    <p class="mt-1 font-mono text-label-lg text-deep-charcoal tabular-nums">From ₹3,20,000</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvSAyaeaV1mkIEfZtbUEPRC4dwbOoAN5MxzEAVE8XcAsXpdcdxLC_q9DfJgzzcsCnmpQiBt2LF3UBytwH_UJQt6T2D-8AZQTJSlZd9cA5OTCPL6B5XuUMmvPBxQEBCd6IrNHj0J3uNaL5sFhLt68jquQIvK83DQ5usA4OOW3uCM2UGrxtb9t3AoC-W61oGbPMDiNxrDuKdiWLDsHihPPbCB8rekTE-RwgTnb7zwfW8M4_RTXkI4LzExA" alt="Atelier Acoustic Kinetic Glass" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrClnD9j7uiCPirvXLxoOSlqc5wup2L_w32VOP-eD7d7hSxFM90PTsfwPe-pZv7DlFlR4K9A1EdAx5GVWu2VfeWgjrQcbXNXQ1QnbBwqEVL9aeUL-8EvrpyJKpfZWkJNWYMKgaGWBwefSxO4Z0ew6sJqD296Yb78q9jBkKVa8GHrblaBjowP6zsqg5pZw8RJkS9_ABBPl7WjrmFBnufqMT_HRlhJifeOqC6FASef_4GXKlUY-ebVlIkbsDc" alt="Solstice Monoliths" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-slate-muted">
+                    <span class="text-deep-charcoal">★ 4.96</span>
+                    <span>·</span>
+                    <span>Cinema 4D</span>
+                    <span>·</span>
+                    <span>Houdini</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">View Profile</a>
+                    <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Motion Graphics&#39;, &#39;Request Creator: Kenji Sato&#39;)" class="rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Request</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Creator 4: Mateo Silva -->
+              <article class="p-6 flex flex-col gap-5 hover:bg-off-white/40 transition-colors">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex items-start gap-3.5 min-w-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuZQ3FQP42f3Ch9BtLwA_-_ROkPpVCAAYt_qaqz79is-4Q-XCY2WhG-vLfEbQRUCqEXBTDn-G-MJWoRJfyFesKdev-_gZ-f0yfEBzwHcOZ2nj_6ltJUv0r7D4nXbN6DFLcH9VI0Mj7d0V2mSQJe3u_TSoVd3Z4ZapAMZmgR3Tbpa4AzpI7jbSi6qA2Ddiziu5pC7zQtE-Hdk0HnDM4ywm4CqiIdAzPwqBjhbUxAee-eWI1oV_p" alt="Mateo Silva" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <h3 class="font-display text-headline-md text-deep-charcoal">Mateo Silva</h3>
+                        <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                      </div>
+                      <p class="font-label text-label-md text-electric-blue">Senior Colorist &amp; Wedding Filmmaker</p>
+                      <p class="mt-0.5 font-body text-body-sm text-slate-muted">Mexico City / Global · 11 yrs exp · 68 films</p>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="inline-flex items-center gap-1 font-mono text-mono-sm text-warning">● Booked Jan 12</span>
+                    <p class="mt-1 font-mono text-label-lg text-deep-charcoal tabular-nums">From ₹2,05,000</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7Jp5K6RoAWDAaxeNbfDNftzlOxkzppU8xA_BOImDQN2EQRsq2C1cAwRSkwnZCY55-g18-mVNzkad95SBdLW6vM0d2T2aGJ231bjKDcCGp_ldl4vj92Z8eslkA405Uodrq4YazmS71fe2luhRG52clEDvZjoqcQqV_swVUHVlW9-Qie5F_lg6FT9FuQEHHgO7y6fgdeEaA3Cc1YICY-XUrdq3qAoqeLyx1OspeqLukbOqF1xY6_55ZLNXOUA" alt="Amalfi Golden Hour" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                  <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg" alt="ACES Color Pipeline" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+                  </a>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-slate-muted">
+                    <span class="text-deep-charcoal">★ 4.95</span>
+                    <span>·</span>
+                    <span>DaVinci Resolve</span>
+                    <span>·</span>
+                    <span>35mm Film</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">View Profile</a>
+                    <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Personal&#39;, &#39;Wedding Film&#39;, &#39;Request Creator: Mateo Silva&#39;)" class="rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Request</a>
+                  </div>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION J: SEARCHABLE ACCORDION FAQ -->
-      <section class="bg-pure-white py-section-md lg:py-section-lg">
-        <div class="mx-auto max-w-4xl px-page-margin-mobile lg:px-page-margin">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-lg">
+      <!-- 4. FEATURED CREATIVE WORK: ASYMMETRIC EDITORIAL LOOKBOOK -->
+      <section class="border-b border-stone-border bg-pure-white py-14 lg:py-20">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
             <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Help Centre</span>
-              <h2 class="mt-1 font-headline text-headline-lg text-deep-charcoal">Frequently asked questions</h2>
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">03 · Selected Productions</span>
+              <h2 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Explore real work &amp; launch a brief</h2>
             </div>
-            <input type="search" oninput="filterFaq(this.value)" placeholder="Search help..." class="rounded-full border border-muted-grey bg-off-white px-4 py-2 font-body text-body-sm text-deep-charcoal focus:border-electric-blue focus:ring-0">
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="filterHomeWork(&#39;all&#39;, this)" class="hw-cat rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white">All Work</button>
+              <button type="button" onclick="filterHomeWork(&#39;Film&#39;, this)" class="hw-cat rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Film</button>
+              <button type="button" onclick="filterHomeWork(&#39;Motion&#39;, this)" class="hw-cat rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Motion &amp; 3D</button>
+              <button type="button" onclick="filterHomeWork(&#39;Photography&#39;, this)" class="hw-cat rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Photography</button>
+              <button type="button" onclick="filterHomeWork(&#39;VFX&#39;, this)" class="hw-cat rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">VFX &amp; Aerial</button>
+            </div>
           </div>
-          <div id="faq-list" class="divide-y divide-muted-grey border-y border-muted-grey"></div>
+
+          <div id="home-work-grid" class="grid grid-cols-1 md:grid-cols-12 gap-5"></div>
         </div>
       </section>
+
+      <!-- 5. HOW CURATED MATCHING WORKS: ARCHITECTURAL TIMELINE -->
+      <section id="how-matching-works" class="border-b border-stone-border bg-off-white py-14 lg:py-20">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">04 · Curated Matching</span>
+              <h2 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Ten matched specialists. Zero open-bidding noise.</h2>
+            </div>
+            <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-electric-blue hover:underline">
+              <span>Start 7-step project brief</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 border-t border-deep-charcoal pt-6 gap-8">
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-md text-electric-blue">01 / BRIEF</span>
+              <h3 class="font-display text-headline-md text-deep-charcoal">Submit your project scope</h3>
+              <p class="font-body text-body-sm text-slate-muted">Share occasion, deliverables, visual references, deadline, and target ₹ budget in a guided 7-step brief.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-md text-electric-blue">02 / MATCH</span>
+              <h3 class="font-display text-headline-md text-deep-charcoal">STORIES routes to ~10 pros</h3>
+              <p class="font-body text-body-sm text-slate-muted">We filter 1,420+ vetted creators by portfolio fit, gear stack, location, and real-time availability.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-md text-electric-blue">03 / PROPOSE</span>
+              <h3 class="font-display text-headline-md text-deep-charcoal">Receive structured proposals</h3>
+              <p class="font-body text-body-sm text-slate-muted">Creators submit fixed-price ₹ proposals with clear delivery timelines, revision rounds, and treatment notes.</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <span class="font-mono text-mono-md text-electric-blue">04 / HIRE</span>
+              <h3 class="font-display text-headline-md text-deep-charcoal">Compare &amp; fund escrow</h3>
+              <p class="font-body text-body-sm text-slate-muted">Compare proposals side-by-side, message shortlisted talent, and fund milestone escrow to begin production.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. DARK INK CONTRAST BAND: PLATFORM CRAFT & ESCROW -->
+      <section class="bg-deep-charcoal text-pure-white py-16 lg:py-24">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <div class="lg:col-span-5">
+              <span class="font-mono text-mono-sm text-electric-blue-light uppercase">05 · Platform Architecture</span>
+              <h2 class="mt-2 font-display text-display-lg-mobile lg:text-display-lg text-pure-white">Built for teams who hire on craft, not bid wars.</h2>
+              <p class="mt-4 font-body text-body-md text-charcoal-muted">Every brief, proposal, milestone, and final master lives in one structured workspace—protecting both client budgets and creator time.</p>
+              <a href="../matching-proposals/MatchingProposals.html" class="mt-6 inline-flex items-center gap-2 rounded-sm bg-electric-blue px-5 py-2.5 font-label text-label-md text-pure-white hover:bg-pure-white hover:text-deep-charcoal transition-colors">
+                <span>Inspect Live Proposal Workspace</span>
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 border-t border-charcoal-elevated">
+              <div class="border-b sm:border-r border-charcoal-elevated py-5 sm:pr-6">
+                <span class="font-mono text-mono-sm text-electric-blue-light">01</span>
+                <h3 class="mt-1.5 font-body text-headline-sm font-semibold text-pure-white">Curated creator matching</h3>
+                <p class="mt-1 font-body text-body-sm text-charcoal-muted">Briefs route only to ~10 qualified specialists—never broadcast to unvetted bid boards.</p>
+              </div>
+              <div class="border-b border-charcoal-elevated py-5 sm:pl-6">
+                <span class="font-mono text-mono-sm text-electric-blue-light">02</span>
+                <h3 class="mt-1.5 font-body text-headline-sm font-semibold text-pure-white">Transparent ₹ proposals</h3>
+                <p class="mt-1 font-body text-body-sm text-charcoal-muted">Standardized fixed pricing in INR, delivery dates, and included revision rounds.</p>
+              </div>
+              <div class="border-b sm:border-r border-charcoal-elevated py-5 sm:pr-6">
+                <span class="font-mono text-mono-sm text-electric-blue-light">03</span>
+                <h3 class="mt-1.5 font-body text-headline-sm font-semibold text-pure-white">Verified technical portfolios</h3>
+                <p class="mt-1 font-body text-body-sm text-charcoal-muted">Inspect real client films, camera &amp; post-production gear, and verified completion rates.</p>
+              </div>
+              <div class="border-b border-charcoal-elevated py-5 sm:pl-6">
+                <span class="font-mono text-mono-sm text-electric-blue-light">04</span>
+                <h3 class="mt-1.5 font-body text-headline-sm font-semibold text-pure-white">Milestone escrow protection</h3>
+                <p class="mt-1 font-body text-body-sm text-charcoal-muted">Funds stay protected in escrow and release only when you sign off on deliverables.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CREATOR REGISTRATION CTA + SEARCHABLE FAQ -->
+      <section class="border-b border-stone-border bg-pure-white py-14 lg:py-20">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <!-- Left 5 Cols: Creator Onboarding -->
+            <div class="lg:col-span-5 rounded-sm border border-stone-border bg-off-white p-7 flex flex-col justify-between gap-6">
+              <div>
+                <span class="font-mono text-mono-sm text-electric-blue uppercase">For Creative Professionals</span>
+                <h2 class="mt-2 font-display text-headline-lg text-deep-charcoal">Receive curated client briefs—not bid wars.</h2>
+                <p class="mt-2 font-body text-body-sm text-slate-muted">Apply to join 1,420+ vetted editors, filmmakers, motion directors, and photographers. ₹0 monthly fee and 100% milestone escrow.</p>
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" onclick="openAuthModal(&#39;creator&#39;)" class="rounded-sm bg-electric-blue px-5 py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors">Apply as a Creator</button>
+                <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-5 py-2.5 font-label text-label-md text-deep-charcoal hover:border-deep-charcoal transition-colors">View Sample Profile</a>
+              </div>
+            </div>
+
+            <!-- Right 7 Cols: Searchable FAQ -->
+            <div class="lg:col-span-7">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-border pb-4">
+                <div>
+                  <span class="font-mono text-mono-sm text-electric-blue uppercase">Help Centre</span>
+                  <h2 class="mt-0.5 font-display text-headline-lg text-deep-charcoal">Frequently asked questions</h2>
+                </div>
+                <input id="faq-search" type="search" oninput="filterFaq(this.value)" placeholder="Filter questions..." class="rounded-sm border border-stone-border bg-off-white px-3.5 py-2 font-body text-body-sm text-deep-charcoal placeholder:text-slate-muted focus:border-electric-blue focus:ring-0 sm:w-56">
+              </div>
+
+              <div id="faq-list" class="divide-y divide-stone-border">
+                <details class="faq-item group py-4" open>
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-body text-headline-sm font-semibold text-deep-charcoal">
+                    <span>How is STORIES different from an open bidding marketplace?</span>
+                    <span class="material-symbols-outlined text-body-lg text-slate-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                  </summary>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">We never broadcast your brief to hundreds of unvetted freelancers. STORIES matches your requirements to ~10 curated creators who submit structured fixed-price proposals in ₹.</p>
+                </details>
+                <details class="faq-item group py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-body text-headline-sm font-semibold text-deep-charcoal">
+                    <span>How long does it take to receive proposals?</span>
+                    <span class="material-symbols-outlined text-body-lg text-slate-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                  </summary>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">First matched proposals typically arrive within 12–18 hours, with full comparison sets ready within 24–48 hours.</p>
+                </details>
+                <details class="faq-item group py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-body text-headline-sm font-semibold text-deep-charcoal">
+                    <span>Can I request a specific creator I found in the directory?</span>
+                    <span class="material-symbols-outlined text-body-lg text-slate-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                  </summary>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">Yes. Click &#34;Request&#34; on any creator card or profile to prefill your brief with that creator prioritized alongside vetted backups.</p>
+                </details>
+                <details class="faq-item group py-4">
+                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-body text-headline-sm font-semibold text-deep-charcoal">
+                    <span>How do milestone payments and revisions work?</span>
+                    <span class="material-symbols-outlined text-body-lg text-slate-muted transition-transform group-open:rotate-45" aria-hidden="true">add</span>
+                  </summary>
+                  <p class="mt-2 font-body text-body-sm text-slate-muted">Every fixed-price proposal breaks into milestone stages (Kickoff, Rough Cut, Final Master) with clear revision rounds and escrow protection.</p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- COMPLETE FOOTER -->
-    <footer class="bg-deep-charcoal text-on-deep-charcoal py-section-md">
+    <!-- FOOTER -->
+    <footer class="bg-deep-charcoal text-pure-white py-12">
       <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-        <div class="grid grid-cols-2 md:grid-cols-5 gap-gutter-xl border-b border-charcoal-elevated pb-gutter-xl">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-8 border-b border-charcoal-elevated pb-10">
           <div class="col-span-2">
-            <span class="font-display text-headline-md text-pure-white">STORIES.</span>
-            <p class="mt-2 max-w-xs font-body text-body-sm text-charcoal-muted">Every great idea deserves a STORY. Curated creative booking marketplace.</p>
+            <span class="font-display text-headline-md text-pure-white">STORIES</span>
+            <p class="mt-2 max-w-xs font-body text-body-sm text-charcoal-muted">Curated creative talent marketplace for hiring filmmakers, editors, motion designers, and photographers.</p>
           </div>
-          <div class="flex flex-col gap-2 font-body text-body-sm">
-            <span class="font-label text-label-sm text-charcoal-muted uppercase">Platform</span>
-            <a href="../creator-discovery/CreatorDiscovery.html" class="hover:text-electric-blue-light">Discover Creators</a>
-            <a href="../work-gallery/WorkGallery.html" class="hover:text-electric-blue-light">Explore Work</a>
-            <a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-light">Start a Project</a>
-            <a href="../matching-proposals/MatchingProposals.html" class="hover:text-electric-blue-light">Matching &amp; Proposals</a>
+          <div>
+            <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Marketplace</span>
+            <ul class="mt-3 flex flex-col gap-2 font-body text-body-sm text-pure-white">
+              <li><a href="../creator-discovery/CreatorDiscovery.html" class="hover:text-electric-blue-light">Search Creators</a></li>
+              <li><a href="../work-gallery/WorkGallery.html" class="hover:text-electric-blue-light">Featured Work</a></li>
+              <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-light">Start a Project</a></li>
+              <li><a href="../matching-proposals/MatchingProposals.html" class="hover:text-electric-blue-light">Matching &amp; Proposals</a></li>
+            </ul>
           </div>
-          <div class="flex flex-col gap-2 font-body text-body-sm">
-            <span class="font-label text-label-sm text-charcoal-muted uppercase">Services</span>
-            <a href="#services" class="hover:text-electric-blue-light">Video Production</a>
-            <a href="#services" class="hover:text-electric-blue-light">Video Editing</a>
-            <a href="#services" class="hover:text-electric-blue-light">Post Production</a>
-            <a href="#services" class="hover:text-electric-blue-light">Creative Services</a>
+          <div>
+            <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Services</span>
+            <ul class="mt-3 flex flex-col gap-2 font-body text-body-sm text-pure-white">
+              <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Creator&#39;, &#39;Video Editing&#39;)" class="hover:text-electric-blue-light">Video Editing</a></li>
+              <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Brand Film&#39;)" class="hover:text-electric-blue-light">Video Production</a></li>
+              <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Motion Graphics&#39;)" class="hover:text-electric-blue-light">Post Production</a></li>
+              <li><a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill(&#39;Business&#39;, &#39;Photography&#39;)" class="hover:text-electric-blue-light">Creative Services</a></li>
+            </ul>
           </div>
-          <div class="flex flex-col gap-2 font-body text-body-sm">
-            <span class="font-label text-label-sm text-charcoal-muted uppercase">Connect</span>
-            <button type="button" onclick="openAuthModal(&#39;creator&#39;)" class="text-left hover:text-electric-blue-light">Become a Creator</button>
-            <button type="button" onclick="openAuthModal(&#39;enterprise&#39;)" class="text-left hover:text-electric-blue-light">Large Project Enquiry</button>
-            <button type="button" onclick="openAuthModal(&#39;login&#39;)" class="text-left text-electric-blue-light hover:underline">Client Login</button>
+          <div>
+            <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Account</span>
+            <ul class="mt-3 flex flex-col gap-2 font-body text-body-sm text-pure-white">
+              <li><button type="button" onclick="openAuthModal(&#39;creator&#39;)" class="hover:text-electric-blue-light">Join as Creator</button></li>
+              <li><button type="button" onclick="openAuthModal(&#39;login&#39;)" class="hover:text-electric-blue-light">Client Login</button></li>
+            </ul>
           </div>
         </div>
-        <div class="mt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-md font-mono text-mono-sm text-charcoal-muted">
+        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-mono-sm text-charcoal-muted">
           <span>© 2026 STORIES Marketplace Inc.</span>
-          <span>Instagram · Vimeo · LinkedIn · YouTube</span>
+          <span>All prices in INR (₹) · Milestone Escrow Protected</span>
         </div>
       </div>
     </footer>
+
   </div>
 
-  <!-- AUTH / CREATOR / ENTERPRISE MODAL -->
-  <div id="auth-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/75 p-4">
-    <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-sm border border-muted-grey bg-off-white p-gutter-xl">
-      <div class="flex items-start justify-between border-b border-muted-grey pb-gutter-md">
-        <div>
-          <span id="auth-kicker" class="font-mono text-mono-sm text-electric-blue-deep uppercase">Account</span>
-          <h2 id="auth-title" class="font-headline text-headline-md text-deep-charcoal mt-1">Sign in to STORIES</h2>
-        </div>
-        <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).hidden=true" aria-label="Close modal" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-muted-grey bg-pure-white">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+  <!-- WORK DETAIL MODAL -->
+  <div id="home-work-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/80 p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-3xl rounded-sm border border-stone-border bg-pure-white shadow-2xl overflow-hidden">
+      <div class="relative aspect-[16/9] bg-deep-charcoal">
+        <img id="hwm-img" src="https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg" alt="Work preview" class="h-full w-full object-cover">
+        <button type="button" onclick="document.getElementById(&#39;home-work-modal&#39;).hidden=true" aria-label="Close modal" class="absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-sm bg-deep-charcoal text-pure-white">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
         </button>
       </div>
-      <form onsubmit="event.preventDefault(); const status = document.getElementById(&#39;auth-status&#39;); status.hidden = false; status.textContent = &#39;Account service is not configured. Nothing was submitted.&#39;;" class="mt-gutter-lg flex flex-col gap-gutter-md">
-        <input type="text" id="auth-extra" hidden placeholder="Company / Portfolio URL" class="rounded-sm border border-muted-grey bg-pure-white px-3 py-2.5 font-body text-body-md">
-        <input type="email" required placeholder="you@studio.com" class="rounded-sm border border-muted-grey bg-pure-white px-3 py-2.5 font-body text-body-md">
-        <input type="password" required placeholder="Password" class="rounded-sm border border-muted-grey bg-pure-white px-3 py-2.5 font-body text-body-md">
-        <button type="submit" class="rounded-full bg-deep-charcoal px-gutter-lg py-3 font-label text-label-lg text-pure-white hover:bg-electric-blue-deep">Continue</button>
-      </form>
-        <p id="auth-status" hidden role="status" class="font-body text-body-sm text-slate-muted"></p>
+      <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span id="hwm-meta" class="font-mono text-mono-sm text-electric-blue uppercase">Film · 18 Days</span>
+          <h3 id="hwm-title" class="mt-1 font-display text-headline-lg text-deep-charcoal">Polestar — Nordic Silence</h3>
+          <p id="hwm-creator" class="mt-1 font-body text-body-sm text-slate-muted">By Elena Rostova · Budget ₹12,00,000</p>
+        </div>
+        <a id="hwm-cta" href="../project-wizard/ProjectWizard.html" class="shrink-0 rounded-sm bg-electric-blue px-5 py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors">Make Something Like This</a>
+      </div>
     </div>
   </div>
 
-  <script data-stitch-original-script="07aa8af8c7ac2cfe===../../images/work_polestar_film.jpg|||cb3704fabdc35974===../../images/work_wedding_cinema.jpg|||e36f04a2dcf1fba6===../../images/hero_cinema_set.jpg|||26b8cc06cbe59639===../../images/work_drone_aerial.jpg|||3ec97afe641e3e85===../../images/work_kinetic_3d.jpg|||937419d4ceb98011===../../images/work_vfx_horizon.jpg|||3c14c25a7759f5ef===../../images/work_editorial_fashion.jpg|||793856a1852c42f6===../../images/creator_amara.jpg|||d47ab014bb6c9c6a===../../images/creator_elena.jpg|||07aa8af8c7ac2cfe===../../images/work_polestar_film.jpg|||a04143fa0772473c===../../images/creator_kenji.jpg|||3ec97afe641e3e85===../../images/work_kinetic_3d.jpg|||793856a1852c42f6===../../images/creator_amara.jpg|||3c14c25a7759f5ef===../../images/work_editorial_fashion.jpg|||9a5bb581fdf68cb2===../../images/creator_mateo.jpg|||cb3704fabdc35974===../../images/work_wedding_cinema.jpg">
-    function saveWizardPrefill(group, service, refTitle) {
-      try {
-        sessionStorage.setItem('stories_wizard_prefill', JSON.stringify({ group, service, refTitle: refTitle || '' }));
-      } catch (e) {}
+  <!-- AUTH / CREATOR APPLICATION MODAL -->
+  <div id="auth-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/80 p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-sm border border-stone-border bg-pure-white p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-stone-border pb-3">
+        <h3 id="auth-title" class="font-display text-headline-md text-deep-charcoal">Sign in to STORIES</h3>
+        <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).hidden=true" aria-label="Close" class="text-slate-muted hover:text-deep-charcoal">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); document.getElementById(&#39;auth-status&#39;).hidden=false;" class="mt-4 flex flex-col gap-3">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-deep-charcoal">Work Email</span>
+          <input type="email" required placeholder="you@studio.com" class="rounded-sm border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+        </label>
+        <label id="auth-role-row" hidden class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-deep-charcoal">Primary Craft</span>
+          <select class="rounded-sm border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm">
+            <option>Filmmaker / Director</option>
+            <option>Video Editor</option>
+            <option>Motion &amp; 3D Designer</option>
+            <option>Photographer</option>
+            <option>VFX / Colorist</option>
+          </select>
+        </label>
+        <button type="submit" class="mt-2 rounded-sm bg-electric-blue px-4 py-2.5 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors">Continue</button>
+        <p id="auth-status" hidden role="status" aria-live="polite" class="border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm text-deep-charcoal">Sign-in and creator applications are not connected in this preview. No account was created.</p>
+      </form>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="996b4f2fa3815b73===../../images/work_polestar_film.jpg|||d787460e3374c73a===../../images/work_kinetic_3d.jpg|||d75956602b210538===../../images/work_editorial_fashion.jpg|||b6b65ae86f5ddd2a===../../images/work_wedding_cinema.jpg|||8e52a59591cdcd28===../../images/work_vfx_horizon.jpg">
+    const heroCatalog = [
+      { title: 'Video Editor', sub: 'Reels, YouTube, Brand Cutdowns · From ₹35,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'Wedding Filmmaker', sub: '35mm & Digital Cinema · From ₹1,75,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'Reels Creator', sub: '9:16 Vertical & Retention Edits · From ₹28,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'Photographer', sub: 'Editorial, Product & Campaign Stills · From ₹95,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'Motion Designer', sub: 'Cinema 4D, Houdini & Kinetic Type · From ₹2,40,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'VFX Artist', sub: 'CGI Environments, Compositing & Clean-up · From ₹3,50,000', url: '../creator-discovery/CreatorDiscovery.html' },
+      { title: 'Sound Designer', sub: 'Spatial Mix, Foley & Mastering · From ₹45,000', url: '../creator-discovery/CreatorDiscovery.html' }
+    ];
+
+    function renderHeroSuggestions(items) {
+      const box = document.getElementById('hero-suggestions-list');
+      box.innerHTML = items.map(item => `
+        <a href="${item.url}" onclick="localStorage.setItem('stories_search', '${item.title}')" class="flex items-center justify-between rounded-sm px-3 py-2 hover:bg-off-white transition-colors">
+          <div>
+            <p class="font-label text-label-md text-deep-charcoal">${item.title}</p>
+            <p class="font-body text-body-sm text-slate-muted">${item.sub}</p>
+          </div>
+          <span class="material-symbols-outlined text-body-md text-electric-blue" aria-hidden="true">north_east</span>
+        </a>
+      `).join('');
+    }
+    function showHeroSuggestions() {
+      filterHeroSuggestions(document.getElementById('hero-search-input').value);
+      document.getElementById('hero-suggestions').hidden = false;
+    }
+    function hideHeroSuggestions() { document.getElementById('hero-suggestions').hidden = true; }
+    function filterHeroSuggestions(q) {
+      const term = q.trim().toLowerCase();
+      const filtered = term ? heroCatalog.filter(i => i.title.toLowerCase().includes(term) || i.sub.toLowerCase().includes(term)) : heroCatalog.slice(0, 5);
+      renderHeroSuggestions(filtered.length ? filtered : heroCatalog.slice(0, 3));
+    }
+    function pickHeroRole(role) {
+      document.getElementById('hero-search-input').value = role;
+      showHeroSuggestions();
+    }
+    function submitHeroSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('hero-search-input').value.trim();
+      const mode = document.getElementById('hero-search-mode').value;
+      localStorage.setItem('stories_search', q);
+      if (mode === 'work') window.location.href = '../work-gallery/WorkGallery.html';
+      else if (mode === 'services') window.location.href = '../project-wizard/ProjectWizard.html';
+      else window.location.href = '../creator-discovery/CreatorDiscovery.html';
+    }
+
+    function setHeroConsole(label, budget, pros, btn) {
+      document.querySelectorAll('.hc-btn').forEach(b => {
+        b.classList.remove('bg-electric-blue');
+        b.classList.add('border', 'border-charcoal-elevated', 'bg-charcoal-surface');
+      });
+      btn.classList.remove('border', 'border-charcoal-elevated', 'bg-charcoal-surface');
+      btn.classList.add('bg-electric-blue');
+      document.getElementById('hc-budget').textContent = budget;
+      document.getElementById('hc-pros').textContent = pros;
+    }
+
+    const serviceData = {
+      editing: {
+        eyebrow: 'Video Editing · Subcategories',
+        desc: 'Send raw footage to vetted editors for rhythmic storytelling, retention pacing, and social cutdowns.',
+        prefill: ['Creator', 'Video Editing'],
+        items: [
+          { name: 'Instagram Reels & Shorts', time: '3–5 days', price: 'From ₹35,000' },
+          { name: 'YouTube Long-Form Edit', time: '4–7 days', price: 'From ₹45,000' },
+          { name: 'Documentary & Narrative Cut', time: '10–14 days', price: 'From ₹1,60,000' },
+          { name: 'Wedding Highlight Film', time: '7–10 days', price: 'From ₹75,000' }
+        ]
+      },
+      production: {
+        eyebrow: 'Video Production · Subcategories',
+        desc: 'End-to-end crew, cinema cameras, lighting, and direction for campaigns, founders, and events.',
+        prefill: ['Business', 'Brand Film'],
+        items: [
+          { name: 'Brand & Commercial Film', time: '14–21 days', price: 'From ₹3,80,000' },
+          { name: 'Wedding Cinematography', time: '14 days', price: 'From ₹2,05,000' },
+          { name: 'Event & Keynote Coverage', time: '5–7 days', price: 'From ₹1,40,000' },
+          { name: 'Drone & FPV Aerial Unit', time: '3–5 days', price: 'From ₹95,000' }
+        ]
+      },
+      post: {
+        eyebrow: 'Post Production · Subcategories',
+        desc: 'Specialist finishing across 3D product animation, VFX compositing, ACES color grading, and sound.',
+        prefill: ['Business', 'Motion Graphics'],
+        items: [
+          { name: 'Motion Graphics & 3D Reveal', time: '10–14 days', price: 'From ₹2,40,000' },
+          { name: 'VFX & CGI Compositing', time: '12–18 days', price: 'From ₹3,50,000' },
+          { name: 'DaVinci Color Grading', time: '3–5 days', price: 'From ₹65,000' },
+          { name: 'Sound Design & Spatial Mix', time: '3–5 days', price: 'From ₹45,000' }
+        ]
+      },
+      creative: {
+        eyebrow: 'Creative Services · Subcategories',
+        desc: 'Campaign photography, creative direction, storyboarding, and lookbook production.',
+        prefill: ['Business', 'Photography'],
+        items: [
+          { name: 'Editorial & Product Photography', time: '5–7 days', price: 'From ₹95,000' },
+          { name: 'Creative Direction & Treatment', time: '5–7 days', price: 'From ₹1,20,000' },
+          { name: 'Storyboarding & Pre-Vis', time: '3–5 days', price: 'From ₹55,000' },
+          { name: 'Campaign Retouching', time: '3–4 days', price: 'From ₹40,000' }
+        ]
+      }
+    };
+
+    function selectServiceCategory(key, btn) {
+      document.querySelectorAll('.svc-tab').forEach(b => {
+        b.classList.remove('bg-off-white', 'border-l-electric-blue');
+        b.classList.add('border-l-transparent');
+      });
+      btn.classList.remove('border-l-transparent');
+      btn.classList.add('bg-off-white', 'border-l-electric-blue');
+
+      const d = serviceData[key];
+      document.getElementById('svc-panel-eyebrow').textContent = d.eyebrow;
+      document.getElementById('svc-panel-desc').textContent = d.desc;
+      document.getElementById('svc-panel-cta').onclick = () => saveWizardPrefill(d.prefill[0], d.prefill[1]);
+      document.getElementById('svc-subcategories').innerHTML = d.items.map(it => `
+        <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill('${d.prefill[0]}', '${it.name}')" class="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-4 hover:px-2 transition-all">
+          <div>
+            <h4 class="font-body text-headline-sm font-semibold text-deep-charcoal group-hover:text-electric-blue">${it.name}</h4>
+            <span class="font-mono text-mono-sm text-slate-muted">Turnaround: ${it.time}</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-label-lg text-deep-charcoal tabular-nums">${it.price}</span>
+            <span class="inline-flex items-center gap-1 font-label text-label-sm text-electric-blue">
+              <span>Start brief</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </span>
+          </div>
+        </a>
+      `).join('');
+    }
+
+    const homeWorks = [
+      { id: 'w1', title: 'Polestar — Nordic Silence', cat: 'Film', creator: 'Elena Rostova', days: '18 Days', budget: '₹12,00,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg', group: 'Business', service: 'Brand Film', span: 'md:col-span-7', aspect: 'aspect-[16/10]' },
+      { id: 'w2', title: 'Atelier Acoustic — Kinetic Glass', cat: 'Motion', creator: 'Kenji Sato', days: '12 Days', budget: '₹6,50,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAvSAyaeaV1mkIEfZtbUEPRC4dwbOoAN5MxzEAVE8XcAsXpdcdxLC_q9DfJgzzcsCnmpQiBt2LF3UBytwH_UJQt6T2D-8AZQTJSlZd9cA5OTCPL6B5XuUMmvPBxQEBCd6IrNHj0J3uNaL5sFhLt68jquQIvK83DQ5usA4OOW3uCM2UGrxtb9t3AoC-W61oGbPMDiNxrDuKdiWLDsHihPPbCB8rekTE-RwgTnb7zwfW8M4_RTXkI4LzExA', group: 'Business', service: 'Motion Graphics', span: 'md:col-span-5', aspect: 'aspect-[16/10] md:aspect-[4/3]' },
+      { id: 'w3', title: 'Kvadrat — Concrete & Wool', cat: 'Photography', creator: 'Amara Okafor', days: '7 Days', budget: '₹4,15,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAi3dLmiO40xZoBRftBJlJZjYLdxxfVLRSw39fiDYJkH7TUW2Whulb7Adusva1oFwy0OyHkVLPFyDUNH8RtIRGIemKEnBFsIDDyvXnBLg_tkmWS1_Q4p-j3jJDaGdwq47RpUueqIl5OZZqUbHSGEPVbekl_UQOBRTHzYrSQS0Kq3_HWa4KhCsBwlxNzgbPU0tzvGxvIdGRkoXZHzIwXGnkuTdRNYA4iTym4oH_iBi2s9mxt3nFdIjjoHXtXxbLQevg', group: 'Business', service: 'Photography', span: 'md:col-span-4', aspect: 'aspect-[4/3]' },
+      { id: 'w4', title: 'Amalfi Golden Hour', cat: 'Film', creator: 'Mateo Silva', days: '14 Days', budget: '₹5,25,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC7Jp5K6RoAWDAaxeNbfDNftzlOxkzppU8xA_BOImDQN2EQRsq2C1cAwRSkwnZCY55-g18-mVNzkad95SBdLW6vM0d2T2aGJ231bjKDcCGp_ldl4vj92Z8eslkA405Uodrq4YazmS71fe2luhRG52clEDvZjoqcQqV_swVUHVlW9-Qie5F_lg6FT9FuQEHHgO7y6fgdeEaA3Cc1YICY-XUrdq3qAoqeLyx1OspeqLukbOqF1xY6_55ZLNXOUA', group: 'Personal', service: 'Wedding Film', span: 'md:col-span-4', aspect: 'aspect-[4/3]' },
+      { id: 'w5', title: 'Solstice — Monoliths', cat: 'VFX', creator: 'Claire Vance', days: '16 Days', budget: '₹9,50,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrClnD9j7uiCPirvXLxoOSlqc5wup2L_w32VOP-eD7d7hSxFM90PTsfwPe-pZv7DlFlR4K9A1EdAx5GVWu2VfeWgjrQcbXNXQ1QnbBwqEVL9aeUL-8EvrpyJKpfZWkJNWYMKgaGWBwefSxO4Z0ew6sJqD296Yb78q9jBkKVa8GHrblaBjowP6zsqg5pZw8RJkS9_ABBPl7WjrmFBnufqMT_HRlhJifeOqC6FASef_4GXKlUY-ebVlIkbsDc', group: 'Business', service: 'VFX & CGI', span: 'md:col-span-4', aspect: 'aspect-[4/3]' }
+    ];
+
+    function filterHomeWork(cat, btn) {
+      document.querySelectorAll('.hw-cat').forEach(b => {
+        b.classList.remove('bg-deep-charcoal', 'text-pure-white');
+        b.classList.add('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
+      });
+      if (btn) {
+        btn.classList.remove('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
+        btn.classList.add('bg-deep-charcoal', 'text-pure-white');
+      }
+      const list = cat === 'all' ? homeWorks : homeWorks.filter(w => w.cat === cat);
+      document.getElementById('home-work-grid').innerHTML = list.map((w, idx) => `
+        <article class="${cat === 'all' ? w.span : 'md:col-span-6'} group flex flex-col border border-stone-border bg-off-white overflow-hidden">
+          <div class="relative ${cat === 'all' ? w.aspect : 'aspect-[16/10]'} bg-deep-charcoal overflow-hidden cursor-pointer" onclick="openHomeWorkModal('${w.id}')">
+            <img src="${w.img}" alt="${w.title}" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+            <span class="absolute top-3 left-3 rounded-sm bg-deep-charcoal/85 px-2.5 py-1 font-mono text-mono-sm text-pure-white">${w.cat}</span>
+            <span class="absolute top-3 right-3 rounded-sm bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal tabular-nums">${w.budget}</span>
+          </div>
+          <div class="p-4 flex flex-wrap items-center justify-between gap-3 bg-pure-white border-t border-stone-border">
+            <div>
+              <h3 class="font-display text-headline-md text-deep-charcoal">${w.title}</h3>
+              <p class="font-body text-body-sm text-slate-muted">By ${w.creator} · ${w.days}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openHomeWorkModal('${w.id}')" class="rounded-sm border border-stone-border px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Inspect</button>
+              <a href="../project-wizard/ProjectWizard.html" onclick="saveWizardPrefill('${w.group}', '${w.service}', 'Reference: ${w.title}')" class="rounded-sm bg-deep-charcoal px-3 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Make Similar</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openHomeWorkModal(id) {
+      const w = homeWorks.find(x => x.id === id);
+      if (!w) return;
+      document.getElementById('hwm-img').src = w.img;
+      document.getElementById('hwm-meta').textContent = `${w.cat} · ${w.days}`;
+      document.getElementById('hwm-title').textContent = w.title;
+      document.getElementById('hwm-creator').textContent = `By ${w.creator} · Fixed Budget ${w.budget}`;
+      document.getElementById('hwm-cta').onclick = () => saveWizardPrefill(w.group, w.service, 'Reference: ' + w.title);
+      document.getElementById('home-work-modal').hidden = false;
+    }
+
+    function filterFaq(q) {
+      const term = q.toLowerCase();
+      document.querySelectorAll('.faq-item').forEach(el => {
+        el.hidden = term && !el.textContent.toLowerCase().includes(term);
+      });
     }
 
     function toggleHeaderMenu(id) {
@@ -955,379 +1065,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         else el.hidden = true;
       });
     }
-    function closeHeaderMenus() {
-      document.getElementById('explore-menu').hidden = true;
-      document.getElementById('services-menu').hidden = true;
-    }
     function toggleGlobalSearch() {
       const bar = document.getElementById('global-search-bar');
       bar.hidden = !bar.hidden;
       if (!bar.hidden) document.getElementById('global-search-input').focus();
     }
-
-    const heroSuggestions = [
-      { label: 'Wedding Film', group: 'Personal', cat: 'Personal · 6–12 min film' },
-      { label: 'Instagram Reels', group: 'Creator', cat: 'Social · 9:16 short-form' },
-      { label: 'YouTube Video', group: 'Creator', cat: 'Creator · Long-form edit' },
-      { label: 'Brand Film', group: 'Business', cat: 'Business · Hero anthem' },
-      { label: 'Product Advertisement', group: 'Business', cat: 'Business · Commercial spot' },
-      { label: 'Music Video', group: 'Creator', cat: 'Creator · Narrative shoot' },
-      { label: 'Event Coverage', group: 'Events', cat: 'Events · Multi-cam & highlight' },
-      { label: 'Photography', group: 'Business', cat: 'Stills · Campaign & editorial' },
-      { label: 'Motion Graphics', group: 'Business', cat: 'Post · 2D/3D kinetic' },
-      { label: 'Commercial Video', group: 'Business', cat: 'Business · Broadcast & web' }
-    ];
-
-    function renderHeroSuggestions(list) {
-      const container = document.getElementById('hero-suggestion-list');
-      container.innerHTML = list.map(item => `
-        <button type="button" onclick="selectHeroShortcut('${item.label}', '${item.group}')" class="flex items-center justify-between rounded-sm px-3 py-2 text-left hover:bg-off-white transition-colors">
-          <span class="font-label text-label-lg text-deep-charcoal">${item.label}</span>
-          <span class="font-mono text-mono-sm text-slate-muted">${item.cat}</span>
-        </button>
-      `).join('');
-    }
-    function showHeroSuggestions() {
-      renderHeroSuggestions(heroSuggestions);
-      document.getElementById('hero-suggestions').hidden = false;
-    }
-    function hideHeroSuggestions() {
-      document.getElementById('hero-suggestions').hidden = true;
-    }
-    function filterHeroSuggestions(val) {
-      const q = val.trim().toLowerCase();
-      const filtered = q ? heroSuggestions.filter(s => s.label.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q)) : heroSuggestions;
-      renderHeroSuggestions(filtered.length ? filtered : heroSuggestions);
-      document.getElementById('hero-suggestions').hidden = false;
-    }
-    function selectHeroShortcut(label, group) {
-      document.getElementById('hero-create-input').value = label;
-      hideHeroSuggestions();
-      saveWizardPrefill(group || 'Business', label);
-      window.location.href = '../project-wizard/ProjectWizard.html';
-    }
-    let heroMode = 'brief';
-    function setHeroMode(mode, btn) {
-      heroMode = mode;
-      document.querySelectorAll('.hero-mode-tab').forEach(b => {
-        b.setAttribute('aria-selected', 'false');
-        b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-        b.classList.add('text-slate-muted');
-      });
-      btn.setAttribute('aria-selected', 'true');
-      btn.classList.remove('text-slate-muted');
-      btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      const input = document.getElementById('hero-create-input');
-      const label = document.getElementById('hero-action-label');
-      if (mode === 'talent') {
-        input.placeholder = 'Search creators by skill, specialty, or city (e.g. Colorist, Berlin)';
-        label.textContent = 'Search Creators';
-      } else if (mode === 'work') {
-        input.placeholder = 'Search portfolio reels by style or industry (e.g. Anamorphic, 3D)';
-        label.textContent = 'Explore Work';
-      } else {
-        input.placeholder = 'What are you looking to create? (e.g. Brand Film, Wedding, Reels)';
-        label.textContent = 'Match 10 Creators';
-      }
-    }
-    function launchWizardFromHero() {
-      const val = document.getElementById('hero-create-input').value.trim() || 'Brand Film';
-      if (heroMode === 'talent') {
-        window.location.href = '../creator-discovery/CreatorDiscovery.html';
-        return;
-      }
-      if (heroMode === 'work') {
-        window.location.href = '../work-gallery/WorkGallery.html';
-        return;
-      }
-      saveWizardPrefill('Business', val);
-      window.location.href = '../project-wizard/ProjectWizard.html';
-    }
-
-    const serviceCats = {
-      'Video Production': {
-        kicker: 'Category 01 · Full Crew & Camera',
-        desc: 'Commission directors, cinematographers, drone operators, and full production units for commercial films, weddings, events, and brand launches.',
-        subcats: ['Brand Film', 'Wedding Videography', 'Commercial Video', 'Event Coverage', 'Drone & Aerial', 'Music Video'],
-        examples: [
-          { title: 'Polestar — Nordic Silence', meta: 'Brand Film · ₹12,00,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBB67nRcu1cT8N-FvKzlSxfEr3ncQ_JxSOEBTJrNdwm6Ntud_6zurocudZnJiB2jzJ3AAMSZVw6kgqN5vFZ9PLS_Gh3ChfMqPSCPPLYlhwfaKR4yA6pCB7ZMU-WXoh1BCdMKD8wNQFGS1XH-3cV-oiOo48bxe6nfasay2hYSxQ-LWVf0ECdZjdyzlbrJfRheFtJmwxGStQ3eOtYAZU5A0FlGIwBHUwI5eMttFXqgm86X1lpcICgApLxgxCUBA' },
-          { title: 'Amalfi Golden Hour', meta: 'Wedding Film · ₹5,25,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDEwTfYzsqscnJABcb0bt5jeshgaOg3EY8YUkk43JY9qfu8YD-ZSz90xV0IXXZJ0POLMQXDTf9tDmpM3pcxVR64oLYqFH-JcKF0IaiRqEbRCN78GKffoCnGZIIS9O3rnYNmkijSDq71EWMRVZD-niZwxyNhb1hR_8qt0eSL0uhqF9qDanaGJ6ycdVTPj0EDe3Sknrpevsxpbrk9MKJOmVXlVAXNC4skMmoUOnhrpHZE6r5ttYgjS7Q3PGV3xg' }
-        ]
-      },
-      'Video Editing': {
-        kicker: 'Category 02 · Narrative & Social Post',
-        desc: 'Send existing footage to vetted editors for rhythmic storytelling, YouTube retention pacing, wedding highlights, and vertical social cutdowns.',
-        subcats: ['Instagram Reels', 'YouTube Editing', 'Documentary Cut', 'Podcast Video', 'Wedding Highlight Edit'],
-        examples: [
-          { title: 'Founder Keynote Cutdowns', meta: 'Reels Pack · ₹2,00,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAx3JnsUSV65Ge4Fo_4Pp0jo25M8EivqMEGEvYYJ3_7HRauYxIvPTs60mzo52-JuBZyyPc4aR025-HisBQoSuqok-SR6mXSRUt52vVNkhZjIMHPXg-i3QmKNIYzXPemPr8x4zgVfXz6v8-TEBaHF2KcffwbNg36vvDxrynx4HlLI4R0TMh4dPCKDa9wT6cXvuEZdA8zTB3gFVqAj7XeWEGZFInZ81oC09slYHpVTMYjjKCOBzO13MWj' },
-          { title: 'Alpine Overland Doc', meta: 'YouTube Edit · ₹2,60,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA2wXWRPeoYucbleJm7jlLseglsBmlZM-7mMWsiZZKo1nqTIlVdv3avtT8M8DFdmvvx8XC85GZ1SoBWinebJMyIuV3b4DK-mgNXaBSpzQ9GM0RCKTmBB9qH4vHFoH3AMFT7vrTj8rTVqrQrVBgQgVL5KguiWCSqYe9CB0EyitXmM38ErtNDM_AYYHpppRyvMq_E-V7D4oHmalSiJGQZ0AoM1eNO_tjjsIP-ZR16NSHiLCf_eqzjlI2RJ5k' }
-        ]
-      },
-      'Post Production': {
-        kicker: 'Category 03 · Finishing, VFX & Sound',
-        desc: 'Elevate raw edits with Houdini/Cinema 4D motion graphics, photorealistic VFX & CGI, DaVinci Resolve color grading, and spatial sound design.',
-        subcats: ['Motion Graphics', 'VFX & CGI', 'Color Grading', '3D Animation', 'Audio & Sound Design'],
-        examples: [
-          { title: 'Atelier Acoustic — Kinetic Glass', meta: '3D Motion · ₹6,50,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqkpqYttg8hyvDD1dcULXSLHAxjWa8A8qdliPtVQVDblLzajgYxl1NNlQ11Jc7C9s8dFqbB3wjAq4XCpw8PF4PVIk4acihGQP2sVRSlet25m9KCqsa1SrdBcVk5ABOKG6zEdo3Atyt0vu65dsmPkTJguVeYK3xFb9yjE9re_AnS5uMPxGLweHjHCWOZnZX1g10CtHIgB_vFA4gcSm2cbJo0wNOi1hpYnVRqItkG-T7ETa1zVqEZZcJyQ' },
-          { title: 'Solstice — Monoliths', meta: 'VFX & Color · ₹9,50,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAyluk6Di3gMgOH_ICeUdemUZwtQQ_-pWyuMU8gnAQFhXHG86KpcHY0y9LGOXUPZIS578NbAyzB7YMSULh3-ui_BIUAp7vNNUqrgp8GV4kJsg-n8XUT9Gt7Ger87dw7Do9GIgWJmhFT3Zq0I-_jblxGC-OYRNmBYaY2JKetninDLtVusPGjkwAmmn6q5tp3vVOVAThjMDyDs3dwbNW-6GFY65lqlyfG-DQ5EM5Ej6Ey8t6ZN5fNIii39C0' }
-        ]
-      },
-      'Creative Services': {
-        kicker: 'Category 04 · Strategy & Photography',
-        desc: 'Pair your visual productions with campaign creative direction, editorial photography, content strategy, and storyboard development.',
-        subcats: ['Commercial Photography', 'Creative Direction', 'Content Strategy', 'Art Direction', 'Lookbook Stills'],
-        examples: [
-          { title: 'Kvadrat — Concrete & Wool', meta: 'Photography · ₹4,15,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAbbNlSnV2iLFO5d4meIh8R-oHeCKC3o7UfCi4Q8zDMZfi3_bZHgiV6UL1lXVacdfTObzUPhuCvi0PF9DFcUdmcML4V2gsAERBjqZ_g6lLJdGpzgKfsNaj0zKdgj-X9W04l4F6EbRH_DYmVZoZDHIFnPcgqIsN8t3vGMdE9G4Wgvjy25tSgAnVt4queFd8yPtP9_Fd_XO5at_VSnYp5fOp_PxelnTMYefR6FaGl2NXYLt8PcZV15xM4fXQHQyhwPZA' },
-          { title: 'Q4 Brand Visual Bible', meta: 'Creative Dir · ₹4,65,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrtiXo_RMkOsUR3MUveJdyw0QLaYsMy3xy0XlGVoY1iZ-TWtIRaCeQ8PZ-SjzdDSyKDnDND3RVEuMJDPshnTZUIEp6V_w0KThoOcFsgENrKqxFv1Y1thjQV6Nl07WVl6y04pcX4O6H9-xaEea9DklUuHY-GQm9q9cB20lMrld1j34LRswFidwEgg7TIqPOQMkKuV4a67TlrdY3vzG163tRTcrFGbmQ_i1RgIAtmQK6ZqPr081e' }
-        ]
-      }
-    };
-
-    function selectServiceCat(cat, btn) {
-      document.querySelectorAll('.svc-cat-btn').forEach(b => {
-        b.setAttribute('aria-pressed', 'false');
-        b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-        b.classList.add('bg-transparent', 'text-deep-charcoal', 'hover:bg-pure-white');
-      });
-      btn.setAttribute('aria-pressed', 'true');
-      btn.classList.remove('bg-transparent', 'text-deep-charcoal', 'hover:bg-pure-white');
-      btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-
-      const d = serviceCats[cat];
-      document.getElementById('svc-kicker').textContent = d.kicker;
-      document.getElementById('svc-title').textContent = cat;
-      document.getElementById('svc-desc').textContent = d.desc;
-      document.getElementById('svc-subcats').innerHTML = d.subcats.map(s => `<button type="button" onclick="saveWizardPrefill('Business','${s}'); window.location.href='../project-wizard/ProjectWizard.html';" class="rounded-full border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep transition-colors">${s}</button>`).join('');
-      document.getElementById('svc-examples').innerHTML = d.examples.map(ex => `
-        <a href="../work-gallery/WorkGallery.html" class="group flex flex-col justify-between overflow-hidden rounded-lg border border-stone-border bg-pure-white shadow-card hover:shadow-elevated hover:border-electric-blue-deep transition-all duration-state-change">
-          <div class="relative aspect-[4/3] overflow-hidden bg-warm-stone">
-            <img src="${ex.img}" alt="${ex.title}" class="h-full w-full object-cover transition-transform duration-media-hover group-hover:scale-[1.03]">
-            <span class="absolute top-3 left-3 rounded-full bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal shadow-card">${ex.meta}</span>
-          </div>
-          <div class="flex items-center justify-between gap-2 p-4">
-            <h4 class="font-headline text-headline-sm text-deep-charcoal group-hover:text-electric-blue-deep transition-colors">${ex.title}</h4>
-            <span class="material-symbols-outlined text-body-lg text-slate-muted group-hover:text-electric-blue-deep shrink-0" aria-hidden="true">north_east</span>
-          </div>
-        </a>
-      `).join('');
-    }
-    selectServiceCat('Video Production', document.querySelector('.svc-cat-btn'));
-
-    const homeCreators = [
-      { id: 'elena', name: 'Elena Rostova', cat: 'Filmmaker', spec: 'Filmmaker & Anamorphic DP', loc: 'Berlin', exp: '9 yrs', rating: '4.98', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj', work: 'https://lh3.googleusercontent.com/aida/ALJJyrBB67nRcu1cT8N-FvKzlSxfEr3ncQ_JxSOEBTJrNdwm6Ntud_6zurocudZnJiB2jzJ3AAMSZVw6kgqN5vFZ9PLS_Gh3ChfMqPSCPPLYlhwfaKR4yA6pCB7ZMU-WXoh1BCdMKD8wNQFGS1XH-3cV-oiOo48bxe6nfasay2hYSxQ-LWVf0ECdZjdyzlbrJfRheFtJmwxGStQ3eOtYAZU5A0FlGIwBHUwI5eMttFXqgm86X1lpcICgApLxgxCUBA', saved: false },
-      { id: 'kenji', name: 'Kenji Sato', cat: 'Motion', spec: 'Motion & 3D Creative Director', loc: 'Tokyo', exp: '7 yrs', rating: '4.96', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA', work: 'https://lh3.googleusercontent.com/aida/ALJJyrDqkpqYttg8hyvDD1dcULXSLHAxjWa8A8qdliPtVQVDblLzajgYxl1NNlQ11Jc7C9s8dFqbB3wjAq4XCpw8PF4PVIk4acihGQP2sVRSlet25m9KCqsa1SrdBcVk5ABOKG6zEdo3Atyt0vu65dsmPkTJguVeYK3xFb9yjE9re_AnS5uMPxGLweHjHCWOZnZX1g10CtHIgB_vFA4gcSm2cbJo0wNOi1hpYnVRqItkG-T7ETa1zVqEZZcJyQ', saved: false },
-      { id: 'amara', name: 'Amara Okafor', cat: 'Photography', spec: 'Commercial Photographer', loc: 'London', exp: '8 yrs', rating: '4.99', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrtiXo_RMkOsUR3MUveJdyw0QLaYsMy3xy0XlGVoY1iZ-TWtIRaCeQ8PZ-SjzdDSyKDnDND3RVEuMJDPshnTZUIEp6V_w0KThoOcFsgENrKqxFv1Y1thjQV6Nl07WVl6y04pcX4O6H9-xaEea9DklUuHY-GQm9q9cB20lMrld1j34LRswFidwEgg7TIqPOQMkKuV4a67TlrdY3vzG163tRTcrFGbmQ_i1RgIAtmQK6ZqPr081e', work: 'https://lh3.googleusercontent.com/aida/ALJJyrAbbNlSnV2iLFO5d4meIh8R-oHeCKC3o7UfCi4Q8zDMZfi3_bZHgiV6UL1lXVacdfTObzUPhuCvi0PF9DFcUdmcML4V2gsAERBjqZ_g6lLJdGpzgKfsNaj0zKdgj-X9W04l4F6EbRH_DYmVZoZDHIFnPcgqIsN8t3vGMdE9G4Wgvjy25tSgAnVt4queFd8yPtP9_Fd_XO5at_VSnYp5fOp_PxelnTMYefR6FaGl2NXYLt8PcZV15xM4fXQHQyhwPZA', saved: false },
-      { id: 'mateo', name: 'Mateo Silva', cat: 'Colorist', spec: 'Senior Finishing Colorist', loc: 'Mexico City', exp: '11 yrs', rating: '4.95', avail: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqSMxANSvSN0kqfhOU4qH08QhLFuR22WEmKh0PT7ICsxiK24fRCdso_ExFdicUNvJA0rGl_8ewsihYznLmOBazTTlAAOIOMnjD5cFJb3KrpWa2vX4kS7vr0FKghBIo0Z2TC7GVaLirIOofset3P_UCyWD4dcuase2c_WL3IzC67CM0dinsxrywroPYOV8rCXOdTNJzH0sMuh64T4lqeMHD5tzx6YCOpHcyuOh5FZACmgRXOGKn', work: 'https://lh3.googleusercontent.com/aida/ALJJyrDEwTfYzsqscnJABcb0bt5jeshgaOg3EY8YUkk43JY9qfu8YD-ZSz90xV0IXXZJ0POLMQXDTf9tDmpM3pcxVR64oLYqFH-JcKF0IaiRqEbRCN78GKffoCnGZIIS9O3rnYNmkijSDq71EWMRVZD-niZwxyNhb1hR_8qt0eSL0uhqF9qDanaGJ6ycdVTPj0EDe3Sknrpevsxpbrk9MKJOmVXlVAXNC4skMmoUOnhrpHZE6r5ttYgjS7Q3PGV3xg', saved: false }
-    ];
-
-    function filterHomeCreators() {
-      const q = document.getElementById('home-creator-search').value.toLowerCase();
-      const cat = document.getElementById('home-creator-cat').value;
-      const loc = document.getElementById('home-creator-loc').value;
-      const availOnly = document.getElementById('home-creator-avail').checked;
-      const list = homeCreators.filter(c =>
-        (cat === 'all' || c.cat === cat) &&
-        (loc === 'all' || c.loc === loc) &&
-        (!availOnly || c.avail) &&
-        (!q || c.name.toLowerCase().includes(q) || c.spec.toLowerCase().includes(q))
-      );
-      const grid = document.getElementById('home-creator-grid');
-      if (!list.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-sm border border-muted-grey bg-pure-white p-gutter-xl text-center"><p class="font-headline text-headline-sm text-deep-charcoal">No creators match those filters.</p><button type="button" onclick="document.getElementById('home-creator-search').value='';document.getElementById('home-creator-cat').value='all';document.getElementById('home-creator-loc').value='all';document.getElementById('home-creator-avail').checked=false;filterHomeCreators();" class="mt-3 font-label text-label-lg text-electric-blue-deep underline">Clear filters</button></div>`;
-        return;
-      }
-      grid.innerHTML = list.map(c => `
-        <article class="group flex flex-col overflow-hidden rounded-lg border border-stone-border bg-pure-white shadow-card hover:shadow-elevated transition-all duration-state-change">
-          <div class="relative aspect-[4/5] w-full overflow-hidden bg-warm-stone">
-            <img src="${c.img}" alt="${c.name}" class="h-full w-full object-cover object-top transition-transform duration-media-hover group-hover:scale-[1.03]">
-            <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/80 to-transparent" aria-hidden="true"></div>
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm shadow-card ${c.avail ? 'text-success' : 'text-slate-muted'}">
-              <span class="h-1.5 w-1.5 rounded-full ${c.avail ? 'bg-success' : 'bg-muted-grey'}" aria-hidden="true"></span>
-              ${c.avail ? 'Available' : 'Booked'}
-            </span>
-            <button type="button" onclick="toggleHomeSave('${c.id}')" aria-label="Save ${c.name}" class="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full shadow-card ${c.saved ? 'bg-electric-blue-deep text-pure-white' : 'bg-pure-white/95 text-deep-charcoal'} px-2.5 py-1 font-label text-label-sm">
-              <span class="material-symbols-outlined text-body-sm" style="font-variation-settings: 'FILL' ${c.saved ? 1 : 0};" aria-hidden="true">bookmark</span>
-              <span>${c.saved ? 'Saved' : 'Save'}</span>
-            </button>
-            <div class="absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2 text-pure-white">
-              <div class="min-w-0">
-                <h3 class="font-headline text-headline-sm text-pure-white truncate">${c.name}</h3>
-                <p class="font-mono text-mono-sm text-pure-white/90">${c.loc} · ★ ${c.rating}</p>
-              </div>
-            </div>
-          </div>
-          <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-            <div>
-              <p class="font-label text-label-md text-electric-blue-deep">${c.spec}</p>
-              <p class="mt-0.5 font-body text-body-sm text-slate-muted">${c.exp} experience · Vetted roster</p>
-            </div>
-            <div class="flex items-center justify-between gap-2 border-t border-stone-border pt-3">
-              <a href="../creator-discovery/CreatorDiscovery.html" class="font-label text-label-md text-deep-charcoal underline underline-offset-4 hover:text-electric-blue-deep">Profile</a>
-              <button type="button" onclick="saveWizardPrefill('Business', '${c.spec}', 'Reference Creator: ${c.name}'); window.location.href='../project-wizard/ProjectWizard.html';" class="rounded-full bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue-deep transition-colors">Request Creator</button>
-            </div>
-          </div>
-        </article>
-      `).join('');
-    }
-    function toggleHomeSave(id) {
-      const c = homeCreators.find(x => x.id === id);
-      if (c) { c.saved = !c.saved; filterHomeCreators(); }
-    }
-    filterHomeCreators();
-
-    function selectMatchStep(idx, btn) {
-      document.querySelectorAll('.match-step-btn').forEach(b => {
-        b.classList.remove('border-electric-blue');
-        b.classList.add('border-charcoal-elevated');
-      });
-      btn.classList.remove('border-charcoal-elevated');
-      btn.classList.add('border-electric-blue');
-    }
-
-    const whyFeatures = [
-      { title: 'Curated Creator Matching', desc: 'Every brief is routed to 10 verified creators whose past work, equipment, and city availability match your production—never dumped into a public bid board.', metric: 'SIGNAL: 94% SHORTLIST-TO-BOOKING FIT · 18H AVG RESPONSE' },
-      { title: 'Structured Proposals', desc: 'Compare fixed pricing, delivery timelines, included revision rounds, and treatment notes in one standardized side-by-side matrix.', metric: 'STANDARDIZED: PRICE · TIMELINE · REVISIONS · ON-TIME %' },
-      { title: 'Transparent Pricing', desc: 'See dynamic estimated price ranges inside the project wizard before submitting, with zero hidden agency markups.', metric: 'ESTIMATOR: LIVE RANGE CALIBRATED ON 4,200+ BOOKINGS' },
-      { title: 'Staged Video Reviews', desc: 'Leave frame-accurate comments on rough cuts, color passes, and sound mixes directly inside your project workspace.', metric: 'WORKSPACE: VERSIONED CUTS · TIMECODE ANNOTATIONS' },
-      { title: 'Secure Escrow Payments', desc: 'Funds are held in milestone escrow and released only when you approve each production stage.', metric: 'PROTECTION: 100% MILESTONE ESCROW GUARANTEE' }
-    ];
-    function selectWhyFeature(idx, btn) {
-      document.querySelectorAll('.why-btn').forEach(b => {
-        b.classList.remove('bg-pure-white', 'text-deep-charcoal');
-        b.classList.add('border', 'border-charcoal-elevated', 'text-pure-white');
-      });
-      btn.classList.remove('border', 'border-charcoal-elevated', 'text-pure-white');
-      btn.classList.add('bg-pure-white', 'text-deep-charcoal');
-      const f = whyFeatures[idx];
-      document.getElementById('why-title').textContent = f.title;
-      document.getElementById('why-desc').textContent = f.desc;
-      document.getElementById('why-metric').textContent = f.metric;
-    }
-
-    const faqs = [
-      { q: 'How is STORIES different from an open bidding marketplace?', a: 'We never broadcast your brief to hundreds of unvetted freelancers. STORIES matches your requirements to 10 curated creators who submit structured proposals.' },
-      { q: 'How long does it take to receive proposals?', a: 'Most briefs receive their first structured proposal within 18 hours, with all 10 matches reviewed within 48 hours.' },
-      { q: 'Can I request a specific creator I found in the directory?', a: 'Yes. Clicking Request This Creator pre-references them in your project brief so they are prioritized in your curated match.' },
-      { q: 'How do payments and revisions work?', a: 'All bookings use milestone escrow. Every proposal explicitly states included revision rounds before you select a creator.' }
-    ];
-    function renderFaqs(list) {
-      document.getElementById('faq-list').innerHTML = list.map((f, i) => `
-        <div class="py-gutter-md">
-          <button type="button" onclick="this.nextElementSibling.hidden = !this.nextElementSibling.hidden" class="flex w-full items-center justify-between gap-4 text-left font-headline text-headline-sm text-deep-charcoal">
-            <span>${f.q}</span>
-            <span class="material-symbols-outlined text-slate-muted" aria-hidden="true">add</span>
-          </button>
-          <p ${i === 0 ? '' : 'hidden'} class="mt-2 font-body text-body-md text-slate-muted text-pretty">${f.a}</p>
-        </div>
-      `).join('');
-    }
-    function filterFaq(q) {
-      const s = q.toLowerCase();
-      renderFaqs(faqs.filter(f => f.q.toLowerCase().includes(s) || f.a.toLowerCase().includes(s)));
-    }
-    renderFaqs(faqs);
-
     function openAuthModal(mode) {
-      const k = document.getElementById('auth-kicker'), t = document.getElementById('auth-title'), ex = document.getElementById('auth-extra');
-      ex.hidden = true;
-      if (mode === 'creator') { k.textContent = 'Creator Registration'; t.textContent = 'Join STORIES as a Creator'; ex.hidden = false; ex.placeholder = 'Showreel / Portfolio URL'; }
-      else if (mode === 'enterprise') { k.textContent = 'Large Project Enquiry'; t.textContent = 'Talk to STORIES Producers'; ex.hidden = false; ex.placeholder = 'Company & Estimated Scope'; }
-      else { k.textContent = 'Account'; t.textContent = 'Sign in to STORIES'; }
+      document.getElementById('auth-title').textContent = mode === 'creator' ? 'Apply as a STORIES Creator' : 'Sign in to STORIES';
+      document.getElementById('auth-role-row').hidden = mode !== 'creator';
       document.getElementById('auth-modal').hidden = false;
     }
-
-    function selectTopCategory(btn, specialty) {
-      document.querySelectorAll('.top-cat-pill').forEach(pill => {
-        const iconWrap = pill.querySelector('.top-cat-icon');
-        const countEl = pill.querySelector('.top-cat-count');
-        pill.setAttribute('data-active', 'false');
-        pill.classList.remove('border-deep-charcoal', 'bg-deep-charcoal', 'text-pure-white');
-        pill.classList.add('border-stone-border', 'bg-pure-white', 'text-deep-charcoal');
-        if (iconWrap) {
-          iconWrap.classList.remove('bg-electric-blue-deep', 'text-pure-white');
-          iconWrap.classList.add('bg-off-white', 'text-deep-charcoal');
-        }
-        if (countEl) {
-          countEl.classList.remove('rounded-full', 'bg-pure-white/15', 'px-1.5', 'py-0.5', 'text-pure-white');
-          countEl.classList.add('text-slate-muted');
-        }
-      });
-
-      const activeIconWrap = btn.querySelector('.top-cat-icon');
-      const activeCountEl = btn.querySelector('.top-cat-count');
-      btn.setAttribute('data-active', 'true');
-      btn.classList.remove('border-stone-border', 'bg-pure-white', 'text-deep-charcoal');
-      btn.classList.add('border-deep-charcoal', 'bg-deep-charcoal', 'text-pure-white');
-      if (activeIconWrap) {
-        activeIconWrap.classList.remove('bg-off-white', 'text-deep-charcoal');
-        activeIconWrap.classList.add('bg-electric-blue-deep', 'text-pure-white');
-      }
-      if (activeCountEl) {
-        activeCountEl.classList.remove('text-slate-muted');
-        activeCountEl.classList.add('rounded-full', 'bg-pure-white/15', 'px-1.5', 'py-0.5', 'text-pure-white');
-      }
-
-      const heroInput = document.getElementById('hero-create-input');
-      if (heroInput) {
-        heroInput.value = specialty;
-      }
+    function saveWizardPrefill(group, service, ref) {
+      localStorage.setItem('stories_wizard_prefill', JSON.stringify({ group, service, ref: ref || '' }));
     }
 
-    function setHeroAppTab(tab, btn) {
-      document.querySelectorAll('.hero-app-tab').forEach(b => {
-        b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-        b.classList.add('text-slate-muted');
-      });
-      btn.classList.remove('text-slate-muted');
-      btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      ['proposals', 'matching', 'escrow'].forEach(id => {
-        const el = document.getElementById('hero-app-' + id);
-        if (el) el.hidden = (id !== tab);
-      });
-    }
-
-    const estState = { type: 'Brand Film', time: 'Standard' };
-    const estRates = {
-      'Brand Film': { min: 380000, max: 610000, pool: 142 },
-      'Reels Pack': { min: 120000, max: 220000, pool: 280 },
-      'Motion & 3D': { min: 240000, max: 440000, pool: 195 },
-      'Photography': { min: 135000, max: 290000, pool: 164 }
-    };
-    const estMultipliers = { 'Express': 1.25, 'Standard': 1.0, 'Campaign': 1.4 };
-    function updateSaasEstimator(type, time, btn) {
-      if (type) {
-        estState.type = type;
-        document.querySelectorAll('.est-type-btn').forEach(b => {
-          b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-          b.classList.add('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
-        });
-        btn.classList.remove('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
-        btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      }
-      if (time) {
-        estState.time = time;
-        document.querySelectorAll('.est-time-btn').forEach(b => {
-          b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-          b.classList.add('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
-        });
-        btn.classList.remove('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
-        btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      }
-      const base = estRates[estState.type] || estRates['Brand Film'];
-      const mult = estMultipliers[estState.time] || 1.0;
-      const lo = Math.round((base.min * mult) / 5000) * 5000;
-      const hi = Math.round((base.max * mult) / 5000) * 5000;
-      document.getElementById('est-budget').textContent = `₹${lo.toLocaleString('en-IN')} – ₹${hi.toLocaleString('en-IN')}`;
-      document.getElementById('est-meta').textContent = `10 of ${base.pool} vetted matches · ${estState.time === 'Express' ? '6h' : '18h'} first proposal`;
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        toggleGlobalSearch();
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleGlobalSearch(); }
+      if (e.key === 'Escape') {
+        hideHeroSuggestions();
+        document.getElementById('home-work-modal').hidden = true;
+        document.getElementById('auth-modal').hidden = true;
+        document.getElementById('explore-menu').hidden = true;
+        document.getElementById('services-menu').hidden = true;
       }
     });
-    if (new URLSearchParams(location.search).get('auth') === 'login') openAuthModal('login');
+
+    selectServiceCategory('editing', document.querySelector('.svc-tab'));
+    filterHomeWork('all', document.querySelector('.hw-cat'));
   </script>
 
 

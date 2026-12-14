@@ -1,26 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    (() => {
-      const pagePairs = [["/marketplace-home/MarketplaceHome.html", "/marketplace-home-mobile/MarketplaceHomeMobile.html"], ["/creator-discovery/CreatorDiscovery.html", "/creator-discovery-mobile/CreatorDiscoveryMobile.html"], ["/work-gallery/WorkGallery.html", "/work-gallery-mobile/WorkGalleryMobile.html"], ["/project-wizard/ProjectWizard.html", "/project-wizard-mobile/ProjectWizardMobile.html"], ["/matching-proposals/MatchingProposals.html", "/matching-proposals-mobile/MatchingProposalsMobile.html"]];
-      const currentPath = window.location.pathname;
-      const pair = pagePairs.find(([desktop, mobile]) => desktop === currentPath || mobile === currentPath);
-      if (!pair) return;
-      const viewport = window.matchMedia('(max-width: 767px)');
-      const syncScreen = () => {
-        const target = viewport.matches ? pair[1] : pair[0];
-        if (window.location.pathname !== target) {
-          const nextUrl = new URL(target, window.location.origin);
-          nextUrl.search = window.location.search;
-          nextUrl.hash = window.location.hash;
-          window.location.replace(nextUrl.href);
-        }
-      };
-      syncScreen();
-      viewport.addEventListener('change', syncScreen);
-    })();
-  </script>
+  <script src="/stories-screen-routing.js"></script>
   <title>Matching &amp; Proposals — STORIES Marketplace</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -30,24 +11,24 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'deep-charcoal': '#17191D',
+        'deep-charcoal': '#151619',
         'on-deep-charcoal': '#FFFFFF',
-        'off-white': '#F7F6F2',
-        'on-off-white': '#17191D',
-        'electric-blue': '#E42C2A',
-        'electric-blue-deep': '#BF0715',
+        'off-white': '#F6F5F1',
+        'on-off-white': '#151619',
+        'electric-blue': '#5B5CE2',
+        'electric-blue-deep': '#4647C9',
         'on-electric-blue-deep': '#FFFFFF',
-        'electric-blue-tint': '#FFEDEA',
-        'electric-blue-light': '#FFB4AB',
+        'electric-blue-tint': '#EFEFFE',
+        'electric-blue-light': '#C6C7FA',
         'pure-white': '#FFFFFF',
-        'on-pure-white': '#17191D',
-        'muted-grey': '#D9D9D5',
-        'warm-stone': '#F2F1ED',
-        'stone-border': '#E3E2DF',
-        'slate-muted': '#5E5F5C',
-        'charcoal-surface': '#1A1C20',
-        'charcoal-elevated': '#2F3035',
-        'charcoal-muted': '#AAABB0',
+        'on-pure-white': '#151619',
+        'muted-grey': '#E7E6E2',
+        'warm-stone': '#EEECE6',
+        'stone-border': '#E7E6E2',
+        'slate-muted': '#63636A',
+        'charcoal-surface': '#1B1C20',
+        'charcoal-elevated': '#26282E',
+        'charcoal-muted': '#85858C',
         'success': '#1B6E4A',
         'on-success': '#FFFFFF',
         'warning': '#9A5B00',
@@ -75,29 +56,29 @@ globalThis.tailwind.config = {
         'page-margin-mobile': '20px',
       },
       fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
         'label': ['"Inter"', 'sans-serif'],
-        'mono': ['"Inter"', 'monospace'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'display-xl': ['68px', { lineHeight: '72px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-xl-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
@@ -119,230 +100,160 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <link rel="stylesheet" href="/stories-saas-polish.css">
 </head>
-<body class="bg-off-white text-on-off-white font-body antialiased">
+<body class="bg-off-white text-deep-charcoal font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-    <!-- STICKY SAAS HEADER -->
-    <header class="sticky top-0 z-40 border-b border-stone-border bg-pure-white/90 backdrop-blur-md">
+    <!-- UNIFIED MARKETPLACE HEADER -->
+    <header class="sticky top-0 z-40 border-b border-stone-border bg-off-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-page-margin-mobile lg:px-page-margin">
         <div class="flex items-center gap-8">
-          <a href="../marketplace-home/MarketplaceHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-electric-blue-deep font-display text-label-lg text-pure-white">S</span>
-            <span class="font-display text-headline-sm tracking-tight text-deep-charcoal">STORIES</span>
+          <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-deep-charcoal font-display text-headline-sm text-pure-white">S</span>
+            <span class="font-display text-headline-md tracking-tight text-deep-charcoal">STORIES</span>
           </a>
-
           <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
-            <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;explore-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Platform</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-              <div id="explore-menu" hidden class="absolute left-0 top-full mt-2 w-72 rounded-lg border border-stone-border bg-pure-white p-3 shadow-elevated z-50">
-                <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase">STORIES Workspace</span>
-                <div class="mt-2 flex flex-col gap-1">
-                  <a href="../creator-discovery/CreatorDiscovery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Creator Directory (1,420+)</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                  <a href="../work-gallery/WorkGallery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Explore Creative Work</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                  <a href="MatchingProposalsMobile.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Live Matching &amp; Proposals</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;services-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Solutions</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-              <div id="services-menu" hidden class="absolute left-0 top-full mt-2 w-[600px] rounded-lg border border-stone-border bg-pure-white p-5 shadow-elevated z-50">
-                <div class="grid grid-cols-2 gap-6">
-                  <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Video Production</span>
-                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Brand &amp; Commercial Film</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Wedding Cinematography</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Music Videos &amp; Live Sessions</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Event &amp; Drone Coverage</a></li>
-                    </ul>
-                  </div>
-                  <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Post &amp; Creative</span>
-                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Reels &amp; Short-Form Editing</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">YouTube &amp; Documentary Edit</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Motion Graphics &amp; 3D Animation</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">VFX, CGI &amp; Color Grading</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Creators</a>
-            <a href="../work-gallery/WorkGallery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Showcase</a>
-            <a href="../marketplace-home/MarketplaceHome.html#how-it-works" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+            <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Home</a>
+            <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Creators</a>
+            <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Work</a>
+            <a href="MatchingProposalsMobile.html" aria-current="page" class="rounded-sm bg-pure-white border border-stone-border px-3 py-1.5 font-label text-label-md text-electric-blue">Matching &amp; Proposals</a>
           </nav>
         </div>
-
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="toggleGlobalSearch()" aria-label="Open global search (Command+K)" class="inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-between gap-2.5 rounded-md border border-stone-border bg-off-white sm:px-3 text-slate-muted hover:border-deep-charcoal hover:text-deep-charcoal transition-colors duration-state-change">
-            <span class="inline-flex items-center gap-2">
-              <svg class="h-3.5 w-3.5 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5"></path>
-              </svg>
-              <span class="hidden sm:inline font-body text-body-sm text-slate-muted">Search</span>
-            </span>
-            <kbd class="hidden md:inline-flex items-center rounded border border-stone-border bg-pure-white px-1.5 py-0.5 font-mono text-mono-sm text-slate-muted leading-none">⌘K</kbd>
+          <button type="button" onclick="toggleMobileNav()" aria-label="Open navigation menu" class="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-sm border border-stone-border bg-pure-white text-deep-charcoal hover:border-deep-charcoal transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
           </button>
-          <a href="MatchingProposalsMobile.html" aria-current="page" class="hidden md:inline-flex items-center justify-center rounded-md bg-off-white px-3 py-1.5 font-label text-label-md text-electric-blue-deep whitespace-nowrap">My Matches</a>
-          <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-deep-charcoal px-3.5 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue-deep transition-colors duration-state-change whitespace-nowrap">
+          <a href="MatchingProposalsMobile.html" class="hidden md:inline-flex items-center justify-center rounded-sm bg-pure-white border border-stone-border px-3 py-1.5 font-label text-label-md text-electric-blue">My Matches</a>
+          <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue transition-colors whitespace-nowrap">
             <span>Start a Project</span>
             <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
           </a>
-          <button type="button" onclick="document.getElementById(&#39;mobile-nav-drawer&#39;).hidden = !document.getElementById(&#39;mobile-nav-drawer&#39;).hidden" aria-label="Toggle navigation menu" class="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-stone-border bg-off-white text-deep-charcoal">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">menu</span>
-          </button>
         </div>
       </div>
 
       <!-- Mobile Navigation Drawer -->
-      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-stone-border bg-pure-white px-page-margin-mobile py-3">
+      <div id="mobile-nav-drawer" hidden class="lg:hidden border-t border-stone-border bg-pure-white px-page-margin-mobile py-4">
         <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-          <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="rounded-md px-3 py-2 font-label text-label-md text-deep-charcoal hover:bg-off-white">Home</a>
-          <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" class="rounded-md px-3 py-2 font-label text-label-md text-deep-charcoal hover:bg-off-white">Creators (1,420+)</a>
-          <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="rounded-md px-3 py-2 font-label text-label-md text-deep-charcoal hover:bg-off-white">Showcase</a>
-          <a href="MatchingProposalsMobile.html" class="rounded-md bg-off-white px-3 py-2 font-label text-label-md text-electric-blue-deep">Matching &amp; Proposals</a>
-          <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="rounded-md px-3 py-2 font-label text-label-md text-deep-charcoal hover:bg-off-white">Start a Project</a>
+          <a href="../marketplace-home-mobile/MarketplaceHomeMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Marketplace Home</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../creator-discovery-mobile/CreatorDiscoveryMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Find Creators (1,420+)</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../creator-profile-mobile/CreatorProfileMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Sample Creator Profile</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../work-gallery-mobile/WorkGalleryMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Work Gallery</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <a href="../matching-proposals-mobile/MatchingProposalsMobile.html" class="flex items-center justify-between rounded-sm px-3 py-2.5 font-label text-label-md text-deep-charcoal hover:bg-off-white">
+            <span>Matching &amp; Proposals</span>
+            <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">chevron_right</span>
+          </a>
+          <div class="mt-2 pt-2 border-t border-stone-border">
+            <a href="../project-wizard-mobile/ProjectWizardMobile.html" class="w-full inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2.5 text-pure-white font-label text-label-md">
+              <span>Start a Project</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
         </nav>
       </div>
-
-      <div id="global-search-bar" hidden class="border-t border-stone-border bg-off-white px-page-margin-mobile lg:px-page-margin py-3.5">
-        <div class="mx-auto flex max-w-[1440px] items-center gap-gutter-md">
-          <svg class="h-4 w-4 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5"></path>
-          </svg>
-          <input type="search" id="global-search-input" placeholder="Search creators, reels, colorists, Mumbai, wedding film..." class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
-          <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md bg-deep-charcoal px-4 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Search Creators</a>
-          <button type="button" onclick="toggleGlobalSearch()" aria-label="Close search" class="text-slate-muted hover:text-deep-charcoal">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
-          </button>
-        </div>
-      </div>
     </header>
-    <script>
-      function toggleHeaderMenu(id) {
-        ['explore-menu', 'services-menu'].forEach(m => {
-          const el = document.getElementById(m);
-          if (el) el.hidden = (m === id) ? !el.hidden : true;
-        });
-      }
-      function toggleGlobalSearch() {
-        const bar = document.getElementById('global-search-bar');
-        if (!bar) return;
-        bar.hidden = !bar.hidden;
-        if (!bar.hidden) document.getElementById('global-search-input').focus();
-      }
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleGlobalSearch(); }
-      });
-    </script>
 
     <main class="flex-1">
-      <!-- Project Command Header + Connected 5-Stage Stepper -->
-      <section class="border-b border-stone-border bg-pure-white py-gutter-lg">
-        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin flex flex-col gap-gutter-md">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+      <!-- PROJECT BRIEF COMMAND HEADER -->
+      <section class="border-b border-stone-border bg-pure-white py-7">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Sample Project</span>
-                <span class="text-stone-border" aria-hidden="true">·</span>
-                <span class="font-mono text-mono-sm text-slate-muted uppercase">Matching Preview</span>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm uppercase">
+                <span class="text-electric-blue">Project #ST-2026-841</span>
+                <span class="text-stone-border">·</span>
+                <span class="text-slate-muted">10 Matched Creators · Zero Open Bidding</span>
               </div>
-              <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Autumn Brand Launch Film (60s)</h1>
+              <h1 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal">Autumn Brand Launch Film (60s)</h1>
               <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-body text-body-sm text-slate-muted">
                 <span>Anamorphic 4K + 3 Reels</span>
-                <span aria-hidden="true">·</span>
+                <span>·</span>
                 <span>Target: <strong class="font-mono text-deep-charcoal">₹5,50,000 – ₹7,50,000</strong></span>
-                <span aria-hidden="true">·</span>
-                <span class="text-warning font-label">Escrow not connected</span>
+                <span>·</span>
+                <span class="font-mono text-success">100% Milestone Escrow Protected</span>
               </div>
             </div>
-            <span class="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-electric-blue-deep/20 bg-electric-blue-tint px-4 py-1.5 font-mono text-mono-sm text-electric-blue-deep">
-              <span class="h-2 w-2 rounded-full bg-electric-blue-deep" aria-hidden="true"></span>
-              SAMPLE PROPOSALS · PREVIEW ONLY
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 rounded-sm border border-electric-blue bg-electric-blue-tint px-3.5 py-1.5 font-mono text-mono-sm text-electric-blue">
+                <span class="h-1.5 w-1.5 rounded-full bg-electric-blue" aria-hidden="true"></span>
+                4 PROPOSALS READY · 6 IN TREATMENT
+              </span>
+            </div>
           </div>
 
-          <!-- Connected 5-Stage Progress Rail -->
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 rounded-lg border border-stone-border bg-off-white p-2">
-            <div class="flex items-center gap-2 rounded-md bg-pure-white px-3 py-2 shadow-card">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 font-mono text-mono-sm text-success">✓</span>
-              <span class="font-label text-label-sm text-deep-charcoal">01 Submitted</span>
+          <!-- Connected 5-Stage Architectural Stepper -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 border border-stone-border bg-off-white divide-y sm:divide-y-0 sm:divide-x divide-stone-border">
+            <div class="px-3.5 py-2.5 flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-success">✓ 01</span>
+              <span class="font-label text-label-sm text-deep-charcoal">Brief Submitted</span>
             </div>
-            <div class="flex items-center gap-2 rounded-md bg-pure-white px-3 py-2 shadow-card">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 font-mono text-mono-sm text-success">✓</span>
-              <span class="font-label text-label-sm text-deep-charcoal">02 Matched</span>
+            <div class="px-3.5 py-2.5 flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-success">✓ 02</span>
+              <span class="font-label text-label-sm text-deep-charcoal">AI + Craft Match</span>
             </div>
-            <div class="flex items-center gap-2 rounded-md bg-pure-white px-3 py-2 shadow-card">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 font-mono text-mono-sm text-success">✓</span>
-              <span class="font-label text-label-sm text-deep-charcoal">03 10 Invited</span>
+            <div class="px-3.5 py-2.5 flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-success">✓ 03</span>
+              <span class="font-label text-label-sm text-deep-charcoal">10 Creators Invited</span>
             </div>
-            <div class="flex items-center gap-2 rounded-md bg-pure-white px-3 py-2 shadow-card">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-success/15 font-mono text-mono-sm text-success">✓</span>
-              <span class="font-label text-label-sm text-deep-charcoal">04 Proposals</span>
+            <div class="px-3.5 py-2.5 flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-success">✓ 04</span>
+              <span class="font-label text-label-sm text-deep-charcoal">4 Proposals Ready</span>
             </div>
-            <div class="col-span-2 sm:col-span-1 flex items-center gap-2 rounded-md bg-electric-blue-deep px-3 py-2 text-pure-white shadow-card">
-              <span class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-pure-white/20 font-mono text-mono-sm text-pure-white">05</span>
-              <span class="font-label text-label-sm text-pure-white">Selection</span>
+            <div class="col-span-2 sm:col-span-1 px-3.5 py-2.5 flex items-center gap-2 bg-electric-blue text-pure-white">
+              <span class="font-mono text-mono-sm">05</span>
+              <span class="font-label text-label-sm">Compare &amp; Hire</span>
             </div>
           </div>
         </div>
       </section>
 
       <!-- MASTER-DETAIL PROPOSAL COMPARISON WORKSPACE -->
-      <div class="mx-auto w-full max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
-        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <!-- Left 8 Cols: Proposal Cards / Matrix Toggle -->
-          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+      <div class="mx-auto w-full max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left 8 Cols: Proposals & Comparison Matrix -->
+          <div class="lg:col-span-8 flex flex-col gap-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Structured Proposals (4)</span>
-                <h2 class="font-headline text-headline-lg text-deep-charcoal">Compare &amp; Select Your Creator</h2>
+                <span class="font-mono text-mono-sm text-electric-blue uppercase">Curated Proposals (4 of 10 Matched)</span>
+                <h2 class="font-display text-headline-lg text-deep-charcoal">Compare &amp; Select Creator</h2>
               </div>
               <div class="flex items-center gap-2">
-                <select id="prop-sort" onchange="renderProposals()" aria-label="Sort proposals" class="rounded-full border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal shadow-card focus:border-electric-blue-deep focus:ring-0">
+                <select id="prop-sort" onchange="renderProposals()" aria-label="Sort proposals" class="rounded-sm border border-stone-border bg-pure-white pl-3 pr-8 py-1.5 font-label text-label-sm text-deep-charcoal focus:border-electric-blue focus:ring-0">
                   <option value="match">Sort: Best Match</option>
                   <option value="price-low">Price: Low to High</option>
                   <option value="fast">Fastest Delivery</option>
                 </select>
-                <div class="inline-flex rounded-full border border-stone-border bg-pure-white p-1 shadow-card" role="group" aria-label="Proposal view mode">
-                  <button type="button" onclick="setPropView(&#39;cards&#39;, this)" class="prop-view-btn rounded-full bg-deep-charcoal px-3 py-1 font-label text-label-sm text-pure-white whitespace-nowrap">Cards</button>
-                  <button type="button" onclick="setPropView(&#39;matrix&#39;, this)" class="prop-view-btn rounded-full px-3 py-1 font-label text-label-sm text-slate-muted hover:text-deep-charcoal whitespace-nowrap">Matrix</button>
+                <div class="inline-flex rounded-sm border border-stone-border bg-pure-white p-0.5" role="group" aria-label="Proposal view mode">
+                  <button type="button" onclick="setPropView(&#39;cards&#39;, this)" class="prop-view-btn rounded-xs bg-deep-charcoal px-3 py-1 font-label text-label-sm text-pure-white">Dossiers</button>
+                  <button type="button" onclick="setPropView(&#39;matrix&#39;, this)" class="prop-view-btn rounded-xs px-3 py-1 font-label text-label-sm text-slate-muted hover:text-deep-charcoal">Compare Matrix</button>
                 </div>
               </div>
             </div>
 
-            <!-- Cards Container -->
-            <div id="proposal-cards" class="flex flex-col gap-gutter-md"></div>
+            <!-- Dossier Cards Container -->
+            <div id="proposal-cards" class="border border-stone-border bg-pure-white divide-y divide-stone-border"></div>
 
-            <!-- Matrix Table Container -->
-            <div id="proposal-matrix" hidden class="overflow-x-auto rounded-lg border border-stone-border bg-pure-white shadow-card">
+            <!-- Side-by-Side Comparison Matrix -->
+            <div id="proposal-matrix" hidden class="overflow-x-auto border border-stone-border bg-pure-white">
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="border-b border-stone-border bg-off-white font-mono text-mono-sm text-slate-muted uppercase">
@@ -351,146 +262,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <th class="p-3.5">Timeline</th>
                     <th class="p-3.5">Revisions</th>
                     <th class="p-3.5">On-Time</th>
-                    <th class="p-3.5">Actions</th>
+                    <th class="p-3.5">Deliverables</th>
+                    <th class="p-3.5">Action</th>
                   </tr>
                 </thead>
                 <tbody id="proposal-rows" class="divide-y divide-stone-border font-body text-body-sm"></tbody>
               </table>
             </div>
+
+            <!-- Remaining 6 Matched Creators Status -->
+            <div class="border border-stone-border bg-pure-white p-5">
+              <div class="flex items-center justify-between border-b border-stone-border pb-3 mb-3">
+                <span class="font-mono text-mono-sm text-deep-charcoal uppercase">6 Additional Matched Creators (Preparing Proposals)</span>
+                <span class="font-mono text-mono-sm text-slate-muted">ETA: 6–12 hrs</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 font-body text-body-sm">
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Rohan Kulkarni · DP</span><span class="font-mono text-mono-sm text-electric-blue">93%</span></div>
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Maya Lin · Director</span><span class="font-mono text-mono-sm text-electric-blue">92%</span></div>
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Kabir Sethi · Editor</span><span class="font-mono text-mono-sm text-electric-blue">91%</span></div>
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Lucas Meyer · Colorist</span><span class="font-mono text-mono-sm text-electric-blue">90%</span></div>
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Nadia Al-Mansoor · DP</span><span class="font-mono text-mono-sm text-electric-blue">89%</span></div>
+                <div class="border border-stone-border bg-off-white px-3 py-2 flex justify-between"><span>Devika Nair · Producer</span><span class="font-mono text-mono-sm text-electric-blue">88%</span></div>
+              </div>
+            </div>
           </div>
 
           <!-- Right 4 Cols: Sticky Decision & Milestone Escrow Inspector -->
-          <aside class="lg:col-span-4 rounded-lg border border-stone-border bg-pure-white p-gutter-lg shadow-elevated flex flex-col gap-gutter-md lg:sticky lg:top-24">
-            <div class="flex items-center justify-between border-b border-stone-border pb-3">
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Selected Proposal</span>
-              <span id="insp-match" class="rounded-full bg-electric-blue-tint px-2.5 py-0.5 font-mono text-mono-sm text-electric-blue-deep">98% Match</span>
+          <aside class="lg:col-span-4 border border-deep-charcoal bg-deep-charcoal text-pure-white p-6 flex flex-col gap-5 lg:sticky lg:top-24">
+            <div class="flex items-center justify-between border-b border-charcoal-elevated pb-3">
+              <span class="font-mono text-mono-sm text-electric-blue-light uppercase">Selected Proposal</span>
+              <span id="insp-match" class="rounded-xs bg-electric-blue px-2 py-0.5 font-mono text-mono-sm text-pure-white">98% Match</span>
             </div>
 
             <div class="flex items-center gap-3">
-              <img id="insp-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj" alt="Elena Rostova" class="h-12 w-12 rounded-full object-cover border border-stone-border">
+              <img id="insp-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAXeoXXW418CxBQ9e17Cp9jQMxvtrn5ENuxncVFMLiQb-FoTqHIHfLJNxFiLaOTNbb3A6Q26jkJkBblSkgLkiTMXqkMpX_5wh_em2YK12UQpSckwFgHWkalHjCwScNlAnCjCSY6KI3tdtSC-kEXV4RXSCvVs9wcTMIWwfCc3bg70JtCf3yus3f4J06arMDYj15kFPUiYoPOO9kE-_0BsZBEEmoSTeQpxLvlMHUUvTRm_vh6th1w" alt="Elena Rostova" class="h-12 w-12 rounded-full object-cover border border-charcoal-elevated">
               <div class="min-w-0">
-                <h3 id="insp-name" class="font-headline text-headline-sm text-deep-charcoal truncate">Elena Rostova</h3>
-                <p id="insp-spec" class="font-body text-body-sm text-slate-muted truncate">Filmmaker &amp; Anamorphic DP</p>
+                <h3 id="insp-name" class="font-display text-headline-md text-pure-white truncate">Elena Rostova</h3>
+                <p id="insp-spec" class="font-body text-body-sm text-charcoal-muted truncate">Filmmaker &amp; Anamorphic DP</p>
               </div>
             </div>
 
-            <div class="rounded-md border border-stone-border bg-off-white p-3.5">
-              <span class="font-mono text-mono-sm text-slate-muted uppercase">Treatment Approach</span>
-              <p id="insp-msg" class="mt-1 font-body text-body-sm text-deep-charcoal leading-relaxed"></p>
+            <div class="border border-charcoal-elevated bg-charcoal-surface p-3.5">
+              <span class="font-mono text-mono-sm text-charcoal-muted uppercase">Treatment Approach</span>
+              <p id="insp-msg" class="mt-1 font-body text-body-sm text-pure-white leading-relaxed"></p>
             </div>
 
-            <!-- 3-Milestone Escrow Breakdown -->
-            <div class="flex flex-col gap-2">
-              <span class="font-mono text-mono-sm text-slate-muted uppercase">Milestone Escrow Schedule</span>
-              <div class="flex items-center justify-between rounded-md border border-stone-border px-3 py-2 font-body text-body-sm">
-                <span class="text-deep-charcoal">01 · Pre-Production (50%)</span>
-                <strong id="insp-m1" class="font-mono text-deep-charcoal tabular-nums">₹3,60,000</strong>
+            <div class="border-t border-charcoal-elevated pt-4 flex flex-col gap-2 font-body text-body-sm">
+              <span class="font-mono text-mono-sm text-electric-blue-light uppercase">3-Milestone Escrow Schedule</span>
+              <div class="flex justify-between"><span>01 Kickoff &amp; Treatment (30%)</span><span id="ms-1" class="font-mono tabular-nums">₹1,86,000</span></div>
+              <div class="flex justify-between"><span>02 Rough Cut &amp; Edit (40%)</span><span id="ms-2" class="font-mono tabular-nums">₹2,48,000</span></div>
+              <div class="flex justify-between"><span>03 Final 4K Master (30%)</span><span id="ms-3" class="font-mono tabular-nums">₹1,86,000</span></div>
+              <div class="border-t border-charcoal-elevated pt-2 flex justify-between font-label text-label-lg">
+                <span>Total Fixed Price</span>
+                <span id="insp-total" class="font-mono text-electric-blue-light tabular-nums">₹6,20,000</span>
               </div>
-              <div class="flex items-center justify-between rounded-md border border-stone-border px-3 py-2 font-body text-body-sm">
-                <span class="text-slate-muted">02 · Rough Cut (25%)</span>
-                <strong id="insp-m2" class="font-mono text-slate-muted tabular-nums">₹1,80,000</strong>
-              </div>
-              <div class="flex items-center justify-between rounded-md border border-stone-border px-3 py-2 font-body text-body-sm">
-                <span class="text-slate-muted">03 · Final 4K Master (25%)</span>
-                <strong id="insp-m3" class="font-mono text-slate-muted tabular-nums">₹1,80,000</strong>
-              </div>
-            </div>
-
-            <div class="border-t border-stone-border pt-3 flex items-center justify-between">
-              <span class="font-label text-label-md text-slate-muted">Total Fixed Scope</span>
-              <span id="insp-total" class="font-display text-headline-md text-deep-charcoal tabular-nums">₹7,20,000</span>
             </div>
 
             <div class="flex flex-col gap-2">
-              <button type="button" id="insp-book-btn" class="w-full rounded-full bg-electric-blue-deep py-3 font-label text-label-md text-pure-white hover:bg-deep-charcoal transition-colors">Book &amp; Fund Milestone 1</button>
-              <button type="button" id="insp-qa-btn" class="w-full rounded-full border border-stone-border bg-off-white py-2.5 font-label text-label-md text-deep-charcoal hover:border-deep-charcoal transition-colors">Message Creator First</button>
+              <button type="button" onclick="confirmBooking()" class="w-full rounded-sm bg-electric-blue px-4 py-3 font-label text-label-md text-pure-white hover:bg-pure-white hover:text-deep-charcoal transition-colors">Select Creator &amp; Fund Escrow</button>
+              <a href="../creator-profile-mobile/CreatorProfileMobile.html" class="w-full text-center rounded-sm border border-charcoal-elevated py-2 font-label text-label-sm text-charcoal-muted hover:text-pure-white transition-colors">Inspect Full Creator Profile</a>
             </div>
+            <p id="booking-toast" hidden role="status" aria-live="polite" class="border border-charcoal-elevated bg-charcoal-surface px-3 py-2 font-mono text-mono-sm text-pure-white text-center">BOOKING AND PAYMENTS ARE NOT CONNECTED · NO CREATOR HAS BEEN BOOKED</p>
           </aside>
-        </section>
 
-        <!-- 10 MATCHED CREATOR RECOMMENDATIONS -->
-        <section class="flex flex-col gap-gutter-md border-t border-stone-border pt-gutter-xl">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Curated Pool</span>
-              <h2 class="font-headline text-headline-md text-deep-charcoal">Sample Creator Recommendations</h2>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="filterPool(&#39;all&#39;, this)" class="pool-tab rounded-full bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white">All (10)</button>
-              <button type="button" onclick="filterPool(&#39;Proposal Sent&#39;, this)" class="pool-tab rounded-full border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal">Proposal Sent (4)</button>
-              <button type="button" onclick="filterPool(&#39;Invited&#39;, this)" class="pool-tab rounded-full border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal">Invited (6)</button>
-            </div>
-          </div>
-          <div id="ten-matches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md"></div>
-        </section>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- ASK A QUESTION / VIEW PROPOSAL MODAL -->
-  <div id="qa-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/75 p-4">
-    <div role="dialog" aria-modal="true" class="w-full max-w-lg rounded-lg border border-stone-border bg-off-white p-gutter-xl shadow-elevated">
-      <div class="flex items-start justify-between border-b border-stone-border pb-gutter-md">
-        <div>
-          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Pre-Selection Message</span>
-          <h3 id="qa-creator-name" class="font-headline text-headline-md text-deep-charcoal mt-1">Elena Rostova</h3>
-        </div>
-        <button type="button" onclick="document.getElementById(&#39;qa-modal&#39;).hidden=true" aria-label="Close" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-border bg-pure-white">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <p id="qa-proposal-msg" class="mt-gutter-md rounded-md border border-stone-border bg-pure-white p-gutter-md font-body text-body-sm text-deep-charcoal"></p>
-      <div id="qa-thread" class="mt-gutter-md flex flex-col gap-2 max-h-40 overflow-y-auto"></div>
-      <form onsubmit="sendQaMsg(event)" class="mt-gutter-md flex gap-2">
-        <input id="qa-input" type="text" required placeholder="Ask about deliverables, raw files, or schedule..." class="flex-1 rounded-full border border-stone-border bg-pure-white px-4 py-2 font-body text-body-sm">
-        <button type="submit" class="rounded-full bg-deep-charcoal px-5 py-2 font-label text-label-md text-pure-white hover:bg-electric-blue-deep">Send</button>
-      </form>
-      <p id="qa-status" hidden role="status" class="mt-gutter-md font-body text-body-sm text-slate-muted">Messaging is not connected. Your message was not sent.</p>
-    </div>
-  </div>
-
-  <!-- SELECT CREATOR & ESCROW PAYMENT MODAL -->
-  <div id="pay-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-deep-charcoal/80 p-4">
-    <div role="dialog" aria-modal="true" class="w-full max-w-md rounded-lg border border-stone-border bg-off-white p-gutter-xl shadow-elevated">
-      <div class="flex items-start justify-between border-b border-stone-border pb-gutter-md">
-        <div>
-          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Escrow Booking Confirmation</span>
-          <h3 id="pay-title" class="font-headline text-headline-md text-deep-charcoal mt-1">Book Elena Rostova</h3>
-        </div>
-        <button type="button" onclick="document.getElementById(&#39;pay-modal&#39;).hidden=true" aria-label="Close" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-border bg-pure-white">
-          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div id="pay-form-wrap" class="mt-gutter-lg flex flex-col gap-gutter-md">
-        <div class="rounded-md border border-stone-border bg-pure-white p-gutter-md flex items-center justify-between">
-          <span class="font-body text-body-sm text-slate-muted">Milestone Escrow Deposit (50%)</span>
-          <span id="pay-amount" class="font-mono text-headline-sm text-deep-charcoal tabular-nums">₹3,60,000</span>
-        </div>
-        <button type="button" onclick="confirmBooking()" class="w-full rounded-full bg-electric-blue-deep py-3 font-label text-label-lg text-pure-white hover:bg-deep-charcoal">Confirm &amp; Launch Project Workspace</button>
-      </div>
-      <div id="pay-success" hidden role="status" class="mt-gutter-lg flex flex-col gap-3 rounded-md border border-warning bg-pure-white p-gutter-lg">
-        <div class="flex items-center gap-2 text-warning">
-          <span class="material-symbols-outlined" aria-hidden="true">info</span>
-          <span class="font-headline text-headline-sm">Booking is not connected</span>
-        </div>
-        <p class="font-body text-body-sm text-slate-muted">Payment processing is not configured. No payment was taken and the creator was not notified.</p>
-      </div>
-    </div>
-  </div>
-
-  <script data-stitch-original-script="d47ab014bb6c9c6a===../../images/creator_elena.jpg|||a04143fa0772473c===../../images/creator_kenji.jpg|||cb3945e19e7a1709===../../images/creator_amara.jpg|||9a5bb581fdf68cb2===../../images/creator_mateo.jpg|||d47ab014bb6c9c6a===../../images/creator_elena.jpg|||a04143fa0772473c===../../images/creator_kenji.jpg|||cb3945e19e7a1709===../../images/creator_amara.jpg|||9a5bb581fdf68cb2===../../images/creator_mateo.jpg|||3176bf8c5a5d0d13===../../images/creator_claire.jpg|||d47ab014bb6c9c6a===../../images/creator_elena.jpg|||a04143fa0772473c===../../images/creator_kenji.jpg|||cb3945e19e7a1709===../../images/creator_amara.jpg|||9a5bb581fdf68cb2===../../images/creator_mateo.jpg|||3176bf8c5a5d0d13===../../images/creator_claire.jpg">
+  <script data-stitch-original-script="f58ae6fc76cecef8===../../images/creator_elena.jpg|||996b4f2fa3815b73===../../images/work_polestar_film.jpg|||9b1d4d597c313731===../../images/creator_kenji.jpg|||d787460e3374c73a===../../images/work_kinetic_3d.jpg|||c62aa5d0f79d5699===../../images/creator_amara.jpg|||d75956602b210538===../../images/work_editorial_fashion.jpg|||d86c94f05a76d762===../../images/creator_claire.jpg|||8e52a59591cdcd28===../../images/work_vfx_horizon.jpg">
     const proposals = [
-      { id: 'p1', name: 'Elena Rostova', spec: 'Filmmaker & Anamorphic DP', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj', match: 98, price: 720000, daysNum: 16, days: '16 Days', rev: '3 Rounds', onTime: '98%', avgRev: '1.4', resp: '2 hrs', repeat: '64%', msg: '2-day studio & coastal shoot on ARRI Alexa Mini LF, 60s hero cut + 3 vertical cutdowns, custom foley & film emulation grade.' },
-      { id: 'p2', name: 'Kenji Sato', spec: 'Motion & 3D Creative Director', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA', match: 96, price: 670000, daysNum: 14, days: '14 Days', rev: '3 Rounds', onTime: '100%', avgRev: '1.2', resp: '4 hrs', repeat: '71%', msg: 'Hybrid live-action plates + Houdini/Redshift 3D product sequence with modular social aspect ratios.' },
-      { id: 'p3', name: 'Amara Okafor', spec: 'Director & Photographer', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHvWrR6RIWCQs45IU8Aj5AIQZKjyvEVlVKHDMsKOspzXrRkgjVm9-QC3ecdsg1hSzQrqCLOQ3q3tk_vb1F32eRwCR2XJg-A8R-r_Oka8E2xiglT9wee6OoratBxOxiK9WSm4V1qxZ81opx2KkQdGDc6zPUJmsGk9HfdYn1NU6mE73mxh9ok6AYuLe5umpNsylzGXFDN3hHMgWJlQlcx5azhcOS235F3wXzB8EOqGxapNQA16-f', match: 94, price: 610000, daysNum: 12, days: '12 Days', rev: '2 Rounds', onTime: '97%', avgRev: '1.6', resp: '3 hrs', repeat: '58%', msg: 'Editorial 60s brand film paired with 20 medium-format campaign stills from the same production day.' },
-      { id: 'p4', name: 'Mateo Silva', spec: 'Director & Colorist', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqSMxANSvSN0kqfhOU4qH08QhLFuR22WEmKh0PT7ICsxiK24fRCdso_ExFdicUNvJA0rGl_8ewsihYznLmOBazTTlAAOIOMnjD5cFJb3KrpWa2vX4kS7vr0FKghBIo0Z2TC7GVaLirIOofset3P_UCyWD4dcuase2c_WL3IzC67CM0dinsxrywroPYOV8rCXOdTNJzH0sMuh64T4lqeMHD5tzx6YCOpHcyuOh5FZACmgRXOGKn', match: 91, price: 575000, daysNum: 12, days: '12 Days', rev: '2 Rounds', onTime: '96%', avgRev: '1.5', resp: '5 hrs', repeat: '62%', msg: 'Lean 2-person cinema unit with in-house DaVinci Resolve ACES finishing and sound mix.' }
+      { id: 'p1', name: 'Elena Rostova', spec: 'Filmmaker & Anamorphic DP', match: 98, price: 620000, days: 18, revisions: '3 Rounds', onTime: '98%', rating: '4.98', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAXeoXXW418CxBQ9e17Cp9jQMxvtrn5ENuxncVFMLiQb-FoTqHIHfLJNxFiLaOTNbb3A6Q26jkJkBblSkgLkiTMXqkMpX_5wh_em2YK12UQpSckwFgHWkalHjCwScNlAnCjCSY6KI3tdtSC-kEXV4RXSCvVs9wcTMIWwfCc3bg70JtCf3yus3f4J06arMDYj15kFPUiYoPOO9kE-_0BsZBEEmoSTeQpxLvlMHUUvTRm_vh6th1w', work: 'https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg', deliverables: ['60s 4K Master', '3x 9:16 Reels', 'ACES Color'], msg: 'I will shoot on ARRI Alexa Mini LF with Atlas Orion anamorphics, delivering the 60s hero cut plus 3 modular 9:16 social cutdowns in 18 days.' },
+      { id: 'p2', name: 'Kenji Sato', spec: 'Motion & 3D Creative Director', match: 95, price: 580000, days: 14, revisions: '3 Rounds', onTime: '99%', rating: '4.96', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCZxUkL1YPJDhgnWZZaKZnCCXtLkmg5EQsczARnPr8Puou3EOw9aT_Bxlx202KMkdGKNcY9PUx5lHK7DQZm5JLpc-UvoDuvBTADKgguuvb-TuA_ujqICmVC9jJCsBSdzl7yfc7pvlgDyQkuBucse6ZqTicMdFXNuzIJcf8OWYLml_LD84FEFykc2rlYheJGCLpdwMvJZV4elBOwjkkeJ5rfEmiQNtIMYvfUBwO5u_7f4qxuExGe1w', work: 'https://lh3.googleusercontent.com/aida/ALJJyrAvSAyaeaV1mkIEfZtbUEPRC4dwbOoAN5MxzEAVE8XcAsXpdcdxLC_q9DfJgzzcsCnmpQiBt2LF3UBytwH_UJQt6T2D-8AZQTJSlZd9cA5OTCPL6B5XuUMmvPBxQEBCd6IrNHj0J3uNaL5sFhLt68jquQIvK83DQ5usA4OOW3uCM2UGrxtb9t3AoC-W61oGbPMDiNxrDuKdiWLDsHihPPbCB8rekTE-RwgTnb7zwfW8M4_RTXkI4LzExA', deliverables: ['60s Hybrid 3D', '3x 9:16 Reels', 'Stems'], msg: 'Combining live-action plates with Cinema 4D & Houdini product sequences for a razor-sharp launch film in 14 days.' },
+      { id: 'p3', name: 'Amara Okafor', spec: 'Commercial Photographer & Director', match: 94, price: 540000, days: 16, revisions: '2 Rounds', onTime: '97%', rating: '4.99', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBBOSTTBL5kvhJ8f4EIzYZ5XuaVv3kKE92R-gNA6OWeo5aBuZuoxl_l5rF71gjZJX39v8PQRM8qhG7fafkxDjO8Jbe_CjGutPKb8v7O7tVMcBi6cnrl9bFVuc-AQWU-I27TBahQcWQjeO3iFyZqhdivKaUontPSHVYif9CG0gnrPGaoU4_AOd7balDf8_51CH8CJ3OR1HmBuKsVERxiJL5dxGfcNPE4f3wytuP5u5RHXhsLRypz', work: 'https://lh3.googleusercontent.com/aida/ALJJyrAi3dLmiO40xZoBRftBJlJZjYLdxxfVLRSw39fiDYJkH7TUW2Whulb7Adusva1oFwy0OyHkVLPFyDUNH8RtIRGIemKEnBFsIDDyvXnBLg_tkmWS1_Q4p-j3jJDaGdwq47RpUueqIl5OZZqUbHSGEPVbekl_UQOBRTHzYrSQS0Kq3_HWa4KhCsBwlxNzgbPU0tzvGxvIdGRkoXZHzIwXGnkuTdRNYA4iTym4oH_iBi2s9mxt3nFdIjjoHXtXxbLQevg', deliverables: ['60s Editorial Film', '12 Stills', 'Reels'], msg: 'Editorial lighting-driven direction with 12 bonus medium-format campaign stills alongside your 60s launch film.' },
+      { id: 'p4', name: 'Claire Vance', spec: 'VFX Supervisor & CGI Lead', match: 91, price: 710000, days: 21, revisions: '3 Rounds', onTime: '96%', rating: '4.97', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrB0gD4ienI0JjyGw-ri4pMGdzz_gQrgZqw4t-pAOEkyhx9kGzJfTUtG12TUOP4wYtgP9WACnWNub6zp9gmOeSKiftUEQIfukPnvEWjIOELUEgLEDBXN_V6jbxBevh7t8qAaomieOXz76sIr8ZUdt30PHqmHxOkyFnPNaa2SpsyvLNWV-AG3sy4ga_vHwRZSbK8elt7GNNdvosZgy29g_G1-LgA6luxJfOWeRlCt4LXSUrSArUGl-TE', work: 'https://lh3.googleusercontent.com/aida/ALJJyrClnD9j7uiCPirvXLxoOSlqc5wup2L_w32VOP-eD7d7hSxFM90PTsfwPe-pZv7DlFlR4K9A1EdAx5GVWu2VfeWgjrQcbXNXQ1QnbBwqEVL9aeUL-8EvrpyJKpfZWkJNWYMKgaGWBwefSxO4Z0ew6sJqD296Yb78q9jBkKVa8GHrblaBjowP6zsqg5pZw8RJkS9_ABBPl7WjrmFBnufqMT_HRlhJifeOqC6FASef_4GXKlUY-ebVlIkbsDc', deliverables: ['60s VFX Hero', 'ACES Grade', '3 Reels'], msg: 'Full CG environment extensions and volumetric finishing for an unforgettable keynote-ready launch film.' }
     ];
 
-    let selectedPropId = 'p1';
-    let propView = 'cards';
+    let selectedId = 'p1';
+    let viewMode = 'cards';
 
     function setPropView(mode, btn) {
-      propView = mode;
+      viewMode = mode;
       document.querySelectorAll('.prop-view-btn').forEach(b => {
         b.classList.remove('bg-deep-charcoal', 'text-pure-white');
         b.classList.add('text-slate-muted');
@@ -502,165 +354,87 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     function selectProposal(id) {
-      selectedPropId = id;
-      const p = proposals.find(x => x.id === id) || proposals[0];
+      selectedId = id;
+      const p = proposals.find(x => x.id === id);
+      if (!p) return;
       document.getElementById('insp-match').textContent = `${p.match}% Match`;
-      document.getElementById('insp-img').src = p.img;
-      document.getElementById('insp-img').alt = p.name;
+      document.getElementById('insp-img').src = p.avatar;
       document.getElementById('insp-name').textContent = p.name;
       document.getElementById('insp-spec').textContent = p.spec;
       document.getElementById('insp-msg').textContent = p.msg;
-      const m1 = Math.round(p.price * 0.5);
-      const m2 = Math.round(p.price * 0.25);
-      const m3 = p.price - m1 - m2;
-      document.getElementById('insp-m1').textContent = `₹${m1.toLocaleString('en-IN')}`;
-      document.getElementById('insp-m2').textContent = `₹${m2.toLocaleString('en-IN')}`;
-      document.getElementById('insp-m3').textContent = `₹${m3.toLocaleString('en-IN')}`;
-      document.getElementById('insp-total').textContent = `₹${p.price.toLocaleString('en-IN')}`;
-      document.getElementById('insp-book-btn').onclick = () => openPay(p.id);
-      document.getElementById('insp-qa-btn').onclick = () => openQa(p.id);
+      document.getElementById('ms-1').textContent = '₹' + Math.round(p.price * 0.3).toLocaleString('en-IN');
+      document.getElementById('ms-2').textContent = '₹' + Math.round(p.price * 0.4).toLocaleString('en-IN');
+      document.getElementById('ms-3').textContent = '₹' + Math.round(p.price * 0.3).toLocaleString('en-IN');
+      document.getElementById('insp-total').textContent = '₹' + p.price.toLocaleString('en-IN');
       renderProposals();
     }
 
     function renderProposals() {
-      const sortVal = document.getElementById('prop-sort').value;
+      const sort = document.getElementById('prop-sort').value;
       const list = [...proposals];
-      if (sortVal === 'price-low') list.sort((a, b) => a.price - b.price);
-      else if (sortVal === 'fast') list.sort((a, b) => a.daysNum - b.daysNum);
-      else list.sort((a, b) => b.match - a.match);
+      if (sort === 'price-low') list.sort((a, b) => a.price - b.price);
+      if (sort === 'fast') list.sort((a, b) => a.days - b.days);
 
       document.getElementById('proposal-cards').innerHTML = list.map(p => {
-        const isSel = p.id === selectedPropId;
+        const active = p.id === selectedId;
         return `
-        <article onclick="selectProposal('${p.id}')" class="cursor-pointer rounded-lg border ${isSel ? 'border-2 border-electric-blue-deep bg-pure-white shadow-elevated' : 'border-stone-border bg-pure-white shadow-card hover:border-deep-charcoal'} p-gutter-md transition-all">
-          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="${p.img}" alt="${p.name}" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <h3 class="font-headline text-headline-sm text-deep-charcoal">${p.name}</h3>
-                  <span class="rounded-full bg-electric-blue-tint px-2.5 py-0.5 font-mono text-mono-sm text-electric-blue-deep">${p.match}% Match</span>
+          <article onclick="selectProposal('${p.id}')" class="p-6 cursor-pointer transition-colors ${active ? 'bg-electric-blue-tint/40 border-l-2 border-l-electric-blue' : 'hover:bg-off-white/60'}">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div class="flex items-start gap-3.5">
+                <img src="${p.avatar}" alt="${p.name}" class="h-12 w-12 rounded-full object-cover border border-stone-border">
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display text-headline-md text-deep-charcoal">${p.name}</h3>
+                    <span class="rounded-xs bg-electric-blue-tint px-2 py-0.5 font-mono text-mono-sm text-electric-blue">${p.match}% Match</span>
+                  </div>
+                  <p class="font-label text-label-sm text-slate-muted">${p.spec} · ★ ${p.rating} · ${p.onTime} on-time</p>
                 </div>
-                <p class="font-body text-body-sm text-slate-muted">${p.spec}</p>
+              </div>
+              <div class="text-left sm:text-right shrink-0">
+                <p class="font-mono text-headline-sm text-deep-charcoal tabular-nums">₹${p.price.toLocaleString('en-IN')}</p>
+                <span class="font-mono text-mono-sm text-slate-muted">${p.days} Days · ${p.revisions}</span>
               </div>
             </div>
-            <div class="sm:text-right shrink-0">
-              <p class="font-display text-headline-md text-deep-charcoal tabular-nums">₹${p.price.toLocaleString('en-IN')}</p>
-              <span class="font-mono text-mono-sm text-slate-muted">${p.days} · ${p.rev}</span>
-            </div>
-          </div>
 
-          <p class="mt-3 font-body text-body-sm text-deep-charcoal/90">${p.msg}</p>
-
-          <div class="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-stone-border pt-3">
-            <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm">
-              <span class="rounded-full bg-off-white px-2.5 py-1 text-success">On-Time ${p.onTime}</span>
-              <span class="rounded-full bg-off-white px-2.5 py-1 text-deep-charcoal">Resp ${p.resp}</span>
-              <span class="rounded-full bg-off-white px-2.5 py-1 text-slate-muted">Repeat ${p.repeat}</span>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+              <div class="sm:col-span-8">
+                <p class="font-body text-body-sm text-deep-charcoal">${p.msg}</p>
+                <div class="mt-2.5 flex flex-wrap gap-1.5">
+                  ${p.deliverables.map(d => `<span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-0.5 font-mono text-mono-sm text-deep-charcoal">${d}</span>`).join('')}
+                </div>
+              </div>
+              <div class="sm:col-span-4 aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                <img src="${p.work}" alt="Relevant work" class="h-full w-full object-cover">
+              </div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="event.stopPropagation(); openQa('${p.id}')" class="rounded-full border border-stone-border bg-off-white px-4 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">Message</button>
-              <button type="button" onclick="event.stopPropagation(); openPay('${p.id}')" class="rounded-full bg-electric-blue-deep px-4 py-1.5 font-label text-label-sm text-pure-white hover:bg-deep-charcoal whitespace-nowrap">Select Creator</button>
-            </div>
-          </div>
-        </article>`;
+          </article>
+        `;
       }).join('');
 
       document.getElementById('proposal-rows').innerHTML = list.map(p => `
         <tr class="hover:bg-off-white">
-          <td class="p-3.5">
-            <div class="flex items-center gap-2.5">
-              <img src="${p.img}" alt="${p.name}" class="h-9 w-9 rounded-full object-cover border border-stone-border">
-              <div>
-                <p class="font-headline text-label-lg text-deep-charcoal whitespace-nowrap">${p.name}</p>
-                <span class="font-body text-body-sm text-slate-muted whitespace-nowrap">${p.spec}</span>
-              </div>
-            </div>
-          </td>
-          <td class="p-3.5 font-mono text-deep-charcoal tabular-nums whitespace-nowrap">₹${p.price.toLocaleString('en-IN')}</td>
-          <td class="p-3.5 font-mono tabular-nums whitespace-nowrap">${p.days}</td>
-          <td class="p-3.5 whitespace-nowrap">${p.rev}</td>
-          <td class="p-3.5 font-mono text-success tabular-nums whitespace-nowrap">${p.onTime}</td>
-          <td class="p-3.5">
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="openQa('${p.id}')" class="rounded-full border border-stone-border px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal whitespace-nowrap">Message</button>
-              <button type="button" onclick="openPay('${p.id}')" class="rounded-full bg-electric-blue-deep px-3 py-1 font-label text-label-sm text-pure-white hover:bg-deep-charcoal whitespace-nowrap">Select</button>
-            </div>
-          </td>
+          <td class="p-3.5 font-label text-label-md text-deep-charcoal">${p.name}<br><span class="font-mono text-mono-sm text-electric-blue">${p.match}% Match</span></td>
+          <td class="p-3.5 font-mono text-deep-charcoal tabular-nums">₹${p.price.toLocaleString('en-IN')}</td>
+          <td class="p-3.5 font-mono">${p.days} Days</td>
+          <td class="p-3.5">${p.revisions}</td>
+          <td class="p-3.5 font-mono text-success">${p.onTime}</td>
+          <td class="p-3.5 text-body-sm text-slate-muted">${p.deliverables.join(', ')}</td>
+          <td class="p-3.5"><button type="button" onclick="selectProposal('${p.id}')" class="rounded-sm bg-deep-charcoal px-3 py-1 font-label text-label-sm text-pure-white hover:bg-electric-blue">Select</button></td>
         </tr>
       `).join('');
     }
 
-    const tenMatches = [
-      { name: 'Elena Rostova', role: 'Filmmaker · Berlin', rating: '4.98', exp: '9 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj', status: 'Proposal Sent' },
-      { name: 'Kenji Sato', role: 'Motion 3D · Tokyo', rating: '4.96', exp: '7 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA', status: 'Proposal Sent' },
-      { name: 'Amara Okafor', role: 'Director · London', rating: '4.99', exp: '8 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHvWrR6RIWCQs45IU8Aj5AIQZKjyvEVlVKHDMsKOspzXrRkgjVm9-QC3ecdsg1hSzQrqCLOQ3q3tk_vb1F32eRwCR2XJg-A8R-r_Oka8E2xiglT9wee6OoratBxOxiK9WSm4V1qxZ81opx2KkQdGDc6zPUJmsGk9HfdYn1NU6mE73mxh9ok6AYuLe5umpNsylzGXFDN3hHMgWJlQlcx5azhcOS235F3wXzB8EOqGxapNQA16-f', status: 'Proposal Sent' },
-      { name: 'Mateo Silva', role: 'Colorist · CDMX', rating: '4.95', exp: '11 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqSMxANSvSN0kqfhOU4qH08QhLFuR22WEmKh0PT7ICsxiK24fRCdso_ExFdicUNvJA0rGl_8ewsihYznLmOBazTTlAAOIOMnjD5cFJb3KrpWa2vX4kS7vr0FKghBIo0Z2TC7GVaLirIOofset3P_UCyWD4dcuase2c_WL3IzC67CM0dinsxrywroPYOV8rCXOdTNJzH0sMuh64T4lqeMHD5tzx6YCOpHcyuOh5FZACmgRXOGKn', status: 'Proposal Sent' },
-      { name: 'Claire Vance', role: 'VFX Lead · LA', rating: '4.97', exp: '12 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCg5ppUagRlAqYBNWPQ3XUBBAsIOd77rbjkZfwcTdMtaaugEKVMDztgwOPGLWAgJwEsGPN-nKEsX-jsiYWux43K71GkYNQfapokmffEAxH9573NuObwNGnD6NQGkHLikasldPLMdv30NnTbfsRmYqRjDsznc5Kqd4p9eFYl-yWKT8zIh1L0nPZAE9DmOEJ5kyyXTOAjXRZn9139yFkDwY6hgmYt-A58E4p6e_N4kcu-y5lx8-s7Wz8', status: 'Invited' },
-      { name: 'Lucas Meyer', role: 'DOP · Zurich', rating: '4.92', exp: '8 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj', status: 'Invited' },
-      { name: 'Sora Takahashi', role: 'Editor · Osaka', rating: '4.94', exp: '6 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA', status: 'Invited' },
-      { name: 'Nadia Benali', role: 'Sound · Paris', rating: '4.96', exp: '9 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHvWrR6RIWCQs45IU8Aj5AIQZKjyvEVlVKHDMsKOspzXrRkgjVm9-QC3ecdsg1hSzQrqCLOQ3q3tk_vb1F32eRwCR2XJg-A8R-r_Oka8E2xiglT9wee6OoratBxOxiK9WSm4V1qxZ81opx2KkQdGDc6zPUJmsGk9HfdYn1NU6mE73mxh9ok6AYuLe5umpNsylzGXFDN3hHMgWJlQlcx5azhcOS235F3wXzB8EOqGxapNQA16-f', status: 'Invited' },
-      { name: 'Tomas Novak', role: 'Drone · Prague', rating: '4.91', exp: '7 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqSMxANSvSN0kqfhOU4qH08QhLFuR22WEmKh0PT7ICsxiK24fRCdso_ExFdicUNvJA0rGl_8ewsihYznLmOBazTTlAAOIOMnjD5cFJb3KrpWa2vX4kS7vr0FKghBIo0Z2TC7GVaLirIOofset3P_UCyWD4dcuase2c_WL3IzC67CM0dinsxrywroPYOV8rCXOdTNJzH0sMuh64T4lqeMHD5tzx6YCOpHcyuOh5FZACmgRXOGKn', status: 'Invited' },
-      { name: 'Maya Lin', role: 'Creative Dir · NYC', rating: '4.98', exp: '10 yrs', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCg5ppUagRlAqYBNWPQ3XUBBAsIOd77rbjkZfwcTdMtaaugEKVMDztgwOPGLWAgJwEsGPN-nKEsX-jsiYWux43K71GkYNQfapokmffEAxH9573NuObwNGnD6NQGkHLikasldPLMdv30NnTbfsRmYqRjDsznc5Kqd4p9eFYl-yWKT8zIh1L0nPZAE9DmOEJ5kyyXTOAjXRZn9139yFkDwY6hgmYt-A58E4p6e_N4kcu-y5lx8-s7Wz8', status: 'Invited' }
-    ];
-
-    let poolFilter = 'all';
-    function filterPool(status, btn) {
-      poolFilter = status;
-      document.querySelectorAll('.pool-tab').forEach(b => {
-        b.classList.remove('bg-deep-charcoal', 'text-pure-white');
-        b.classList.add('border', 'border-stone-border', 'bg-pure-white', 'text-deep-charcoal');
-      });
-      btn.classList.remove('border', 'border-stone-border', 'bg-pure-white', 'text-deep-charcoal');
-      btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      renderPool();
-    }
-
-    function renderPool() {
-      const list = poolFilter === 'all' ? tenMatches : tenMatches.filter(m => m.status === poolFilter);
-      document.getElementById('ten-matches-grid').innerHTML = list.map(m => `
-        <article class="rounded-lg border border-stone-border bg-pure-white p-gutter-md shadow-card hover:shadow-elevated transition-all flex flex-col justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <img src="${m.img}" alt="${m.name}" class="h-10 w-10 rounded-full object-cover border border-stone-border">
-            <div class="min-w-0">
-              <h3 class="font-headline text-label-lg text-deep-charcoal truncate">${m.name}</h3>
-              <p class="font-body text-body-sm text-slate-muted truncate">${m.role}</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between border-t border-stone-border pt-2.5 font-mono text-mono-sm">
-            <span class="text-deep-charcoal">★ ${m.rating} · ${m.exp}</span>
-            <span class="rounded-full px-2.5 py-0.5 ${m.status === 'Proposal Sent' ? 'bg-electric-blue-tint text-electric-blue-deep' : 'bg-off-white text-slate-muted'}">${m.status}</span>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function openQa(id) {
-      const p = proposals.find(x => x.id === id);
-      document.getElementById('qa-creator-name').textContent = p.name;
-      document.getElementById('qa-proposal-msg').textContent = `"${p.msg}"`;
-      document.getElementById('qa-thread').innerHTML = '';
-      document.getElementById('qa-modal').hidden = false;
-    }
-    function sendQaMsg(e) {
-      e.preventDefault();
-      document.getElementById('qa-status').hidden = false;
-    }
-    function openPay(id) {
-      const p = proposals.find(x => x.id === id);
-      document.getElementById('pay-title').textContent = `Book ${p.name}`;
-      document.getElementById('pay-amount').textContent = `₹${Math.round(p.price / 2).toLocaleString('en-IN')}`;
-      document.getElementById('pay-form-wrap').hidden = false;
-      document.getElementById('pay-success').hidden = true;
-      document.getElementById('pay-modal').hidden = false;
-    }
     function confirmBooking() {
-      document.getElementById('pay-form-wrap').hidden = true;
-      document.getElementById('pay-success').hidden = false;
+      document.getElementById('booking-toast').hidden = false;
     }
 
     selectProposal('p1');
-    renderPool();
+
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.hidden = !drawer.hidden;
+    }
+
   </script>
 
 

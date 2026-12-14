@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light;
+  --stories-accent: #5b5ce2;
+  --stories-motion: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 120ms var(--stories-motion),
+    background-color 120ms var(--stories-motion),
+    border-color 120ms var(--stories-motion),
+    box-shadow 120ms var(--stories-motion),
+    opacity 120ms var(--stories-motion),
+    transform 120ms var(--stories-motion);
+}
+
+:focus-visible {
+  outline: 2px solid var(--stories-accent);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+button:disabled,
+a[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  header > div:first-child {
+    padding-inline: 1.5rem !important;
+  }
+
+  header > div:first-child > div:first-child {
+    gap: 1rem !important;
+  }
+
+  header > div:first-child > div:last-child {
+    gap: 0.5rem !important;
+  }
+
+  header nav {
+    gap: 0 !important;
+  }
+
+  header nav > a,
+  header nav > div > button {
+    padding-inline: 0.5rem !important;
+  }
+
+  header button[aria-label^="Open global search"] .inline-flex {
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,27 +1,8 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>
-    (() => {
-      const pagePairs = [["/marketplace-home/MarketplaceHome.html", "/marketplace-home-mobile/MarketplaceHomeMobile.html"], ["/creator-discovery/CreatorDiscovery.html", "/creator-discovery-mobile/CreatorDiscoveryMobile.html"], ["/work-gallery/WorkGallery.html", "/work-gallery-mobile/WorkGalleryMobile.html"], ["/project-wizard/ProjectWizard.html", "/project-wizard-mobile/ProjectWizardMobile.html"], ["/matching-proposals/MatchingProposals.html", "/matching-proposals-mobile/MatchingProposalsMobile.html"]];
-      const currentPath = window.location.pathname;
-      const pair = pagePairs.find(([desktop, mobile]) => desktop === currentPath || mobile === currentPath);
-      if (!pair) return;
-      const viewport = window.matchMedia('(max-width: 767px)');
-      const syncScreen = () => {
-        const target = viewport.matches ? pair[1] : pair[0];
-        if (window.location.pathname !== target) {
-          const nextUrl = new URL(target, window.location.origin);
-          nextUrl.search = window.location.search;
-          nextUrl.hash = window.location.hash;
-          window.location.replace(nextUrl.href);
-        }
-      };
-      syncScreen();
-      viewport.addEventListener('change', syncScreen);
-    })();
-  </script>
-  <title>Discover Creators — STORIES Marketplace</title>
+  <script src="/stories-screen-routing.js"></script>
+  <title>Search Creators — STORIES Talent Marketplace</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -30,24 +11,24 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'deep-charcoal': '#17191D',
+        'deep-charcoal': '#151619',
         'on-deep-charcoal': '#FFFFFF',
-        'off-white': '#F7F6F2',
-        'on-off-white': '#17191D',
-        'electric-blue': '#E42C2A',
-        'electric-blue-deep': '#BF0715',
+        'off-white': '#F6F5F1',
+        'on-off-white': '#151619',
+        'electric-blue': '#5B5CE2',
+        'electric-blue-deep': '#4647C9',
         'on-electric-blue-deep': '#FFFFFF',
-        'electric-blue-tint': '#FFEDEA',
-        'electric-blue-light': '#FFB4AB',
+        'electric-blue-tint': '#EFEFFE',
+        'electric-blue-light': '#C6C7FA',
         'pure-white': '#FFFFFF',
-        'on-pure-white': '#17191D',
-        'muted-grey': '#D9D9D5',
-        'warm-stone': '#F2F1ED',
-        'stone-border': '#E3E2DF',
-        'slate-muted': '#5E5F5C',
-        'charcoal-surface': '#1A1C20',
-        'charcoal-elevated': '#2F3035',
-        'charcoal-muted': '#AAABB0',
+        'on-pure-white': '#151619',
+        'muted-grey': '#E7E6E2',
+        'warm-stone': '#EEECE6',
+        'stone-border': '#E7E6E2',
+        'slate-muted': '#63636A',
+        'charcoal-surface': '#1B1C20',
+        'charcoal-elevated': '#26282E',
+        'charcoal-muted': '#85858C',
         'success': '#1B6E4A',
         'on-success': '#FFFFFF',
         'warning': '#9A5B00',
@@ -75,29 +56,29 @@ globalThis.tailwind.config = {
         'page-margin-mobile': '20px',
       },
       fontFamily: {
-        'display': ['"Inter"', 'sans-serif'],
-        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"DM Serif Display"', 'sans-serif'],
+        'headline': ['"DM Serif Display"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
         'label': ['"Inter"', 'sans-serif'],
-        'mono': ['"Inter"', 'monospace'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
       },
       fontSize: {
-        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
-        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
-        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'display-xl': ['68px', { lineHeight: '72px', letterSpacing: '-1.2px', fontWeight: '400' }],
+        'display-xl-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-0.6px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '23px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',
@@ -119,222 +100,137 @@ globalThis.tailwind.config = {
 };
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <link rel="stylesheet" href="/stories-saas-polish.css">
 </head>
-<body class="bg-off-white text-on-off-white font-body antialiased">
+<body class="bg-off-white text-deep-charcoal font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- STICKY SAAS HEADER -->
-    <header class="sticky top-0 z-40 border-b border-stone-border bg-pure-white/90 backdrop-blur-md">
+    <!-- UNIFIED MARKETPLACE HEADER -->
+    <header class="sticky top-0 z-40 border-b border-stone-border bg-off-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-page-margin-mobile lg:px-page-margin">
         <div class="flex items-center gap-8">
-          <a href="../marketplace-home/MarketplaceHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-electric-blue-deep font-display text-label-lg text-pure-white">S</span>
-            <span class="font-display text-headline-sm tracking-tight text-deep-charcoal">STORIES</span>
+          <a href="../marketplace-home/MarketplaceHome.html" class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-sm bg-deep-charcoal font-display text-headline-sm text-pure-white">S</span>
+            <span class="font-display text-headline-md tracking-tight text-deep-charcoal">STORIES</span>
           </a>
-
           <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
-            <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;explore-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Platform</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-              <div id="explore-menu" hidden class="absolute left-0 top-full mt-2 w-72 rounded-lg border border-stone-border bg-pure-white p-3 shadow-elevated z-50">
-                <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase">STORIES Workspace</span>
-                <div class="mt-2 flex flex-col gap-1">
-                  <a href="CreatorDiscovery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Creator Directory (1,420+)</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                  <a href="../work-gallery/WorkGallery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Explore Creative Work</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                  <a href="../matching-proposals/MatchingProposals.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
-                    <span>Live Matching &amp; Proposals</span>
-                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div class="relative">
-              <button type="button" onclick="toggleHeaderMenu(&#39;services-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
-                <span>Solutions</span>
-                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
-              </button>
-              <div id="services-menu" hidden class="absolute left-0 top-full mt-2 w-[600px] rounded-lg border border-stone-border bg-pure-white p-5 shadow-elevated z-50">
-                <div class="grid grid-cols-2 gap-6">
-                  <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Video Production</span>
-                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Brand &amp; Commercial Film</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Wedding Cinematography</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Music Videos &amp; Live Sessions</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Event &amp; Drone Coverage</a></li>
-                    </ul>
-                  </div>
-                  <div>
-                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Post &amp; Creative</span>
-                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Reels &amp; Short-Form Editing</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">YouTube &amp; Documentary Edit</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">Motion Graphics &amp; 3D Animation</a></li>
-                      <li><a href="../project-wizard/ProjectWizard.html" class="hover:text-electric-blue-deep">VFX, CGI &amp; Color Grading</a></li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <a href="CreatorDiscovery.html" aria-current="page" class="rounded-md bg-off-white px-3 py-1.5 font-label text-label-md text-electric-blue-deep whitespace-nowrap">Creators</a>
-            <a href="../work-gallery/WorkGallery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Showcase</a>
-            <a href="../marketplace-home/MarketplaceHome.html#how-it-works" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+            <a href="../marketplace-home/MarketplaceHome.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Home</a>
+            <a href="CreatorDiscovery.html" aria-current="page" class="rounded-sm bg-pure-white border border-stone-border px-3 py-1.5 font-label text-label-md text-electric-blue">Creators</a>
+            <a href="../work-gallery/WorkGallery.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Work</a>
+            <a href="../matching-proposals/MatchingProposals.html" class="rounded-sm px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-pure-white hover:text-deep-charcoal transition-colors">Matching &amp; Proposals</a>
           </nav>
         </div>
-
         <div class="flex items-center gap-2.5">
-          <button type="button" onclick="toggleGlobalSearch()" aria-label="Open global search (Command+K)" class="inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-between gap-2.5 rounded-md border border-stone-border bg-off-white sm:px-3 text-slate-muted hover:border-deep-charcoal hover:text-deep-charcoal transition-colors duration-state-change">
-            <span class="inline-flex items-center gap-2">
-              <svg class="h-3.5 w-3.5 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-3.5-3.5"></path>
-              </svg>
-              <span class="hidden sm:inline font-body text-body-sm text-slate-muted">Search</span>
-            </span>
-            <kbd class="hidden md:inline-flex items-center rounded border border-stone-border bg-pure-white px-1.5 py-0.5 font-mono text-mono-sm text-slate-muted leading-none">⌘K</kbd>
-          </button>
-          <a href="../marketplace-home/MarketplaceHome.html?auth=login" class="hidden md:inline-flex items-center justify-center rounded-md px-3 py-1.5 font-label text-label-md text-deep-charcoal hover:bg-off-white transition-colors duration-state-change whitespace-nowrap">Log in</a>
-          <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue-deep transition-colors duration-state-change whitespace-nowrap">
+          <a href="../matching-proposals/MatchingProposals.html" class="hidden md:inline-flex items-center justify-center rounded-sm px-3 py-1.5 font-label text-label-md text-deep-charcoal hover:bg-pure-white transition-colors">My Matches</a>
+          <a href="../project-wizard/ProjectWizard.html" class="inline-flex items-center justify-center gap-1.5 rounded-sm bg-deep-charcoal px-4 py-2 text-pure-white font-label text-label-md hover:bg-electric-blue transition-colors whitespace-nowrap">
             <span>Start a Project</span>
             <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
       </div>
-
-      <div id="global-search-bar" hidden class="border-t border-stone-border bg-off-white px-page-margin-mobile lg:px-page-margin py-3.5">
-        <div class="mx-auto flex max-w-[1440px] items-center gap-gutter-md">
-          <svg class="h-4 w-4 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5"></path>
-          </svg>
-          <input type="search" id="global-search-input" placeholder="Search creators, reels, colorists, Mumbai, wedding film..." class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
-          <a href="CreatorDiscovery.html" class="rounded-md bg-deep-charcoal px-4 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Search Creators</a>
-          <button type="button" onclick="toggleGlobalSearch()" aria-label="Close search" class="text-slate-muted hover:text-deep-charcoal">
-            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
-          </button>
-        </div>
-      </div>
     </header>
-    <script>
-      function toggleHeaderMenu(id) {
-        ['explore-menu', 'services-menu'].forEach(m => {
-          const el = document.getElementById(m);
-          if (el) el.hidden = (m === id) ? !el.hidden : true;
-        });
-      }
-      function toggleGlobalSearch() {
-        const bar = document.getElementById('global-search-bar');
-        if (!bar) return;
-        bar.hidden = !bar.hidden;
-        if (!bar.hidden) document.getElementById('global-search-input').focus();
-      }
-      document.addEventListener('keydown', (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleGlobalSearch(); }
-      });
-    </script>
 
     <main class="flex-1">
-      <!-- Bright Upwork/Airbnb Directory Header -->
-      <section class="border-b border-stone-border bg-pure-white pt-gutter-xl pb-gutter-md">
-        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+      <!-- TOP COMMAND SEARCH & CATEGORY STRIP -->
+      <section class="border-b border-stone-border bg-pure-white py-6">
+        <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin flex flex-col gap-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Curated Talent Directory · 1,420+ Vetted Specialists</span>
-              <h1 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal">Discover Creators</h1>
-              <p class="mt-2 max-w-xl font-body text-body-md text-slate-muted">Search filmmakers, editors, motion directors, and photographers. Save favorites or request a creator directly in your brief.</p>
+              <span class="font-mono text-mono-sm text-electric-blue uppercase">Talent Directory · 1,420+ Vetted Specialists</span>
+              <h1 class="mt-1 font-display text-display-lg-mobile lg:text-display-lg text-deep-charcoal">Find Creative Professionals</h1>
             </div>
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <div class="flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 w-full sm:w-72">
-                <span class="material-symbols-outlined text-body-lg text-electric-blue-deep" aria-hidden="true">search</span>
-                <input id="dir-search" type="search" oninput="applyDirFilters()" placeholder="Search skills, cities, names..." class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
+            <div class="flex flex-wrap items-center gap-2 flex-1 lg:max-w-2xl">
+              <div class="flex flex-1 items-center gap-2.5 rounded-sm border border-deep-charcoal bg-off-white px-3.5 py-2 focus-within:bg-pure-white focus-within:ring-2 focus-within:ring-electric-blue/30">
+                <span class="material-symbols-outlined text-body-lg text-electric-blue" aria-hidden="true">search</span>
+                <input id="cd-search" type="search" oninput="applyCdFilters()" placeholder="Search by role, skill, city, or creator name..." class="w-full border-0 bg-transparent p-0 font-body text-body-sm text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
               </div>
-              <select id="dir-sort" onchange="applyDirFilters()" aria-label="Sort creators" class="rounded-full border border-stone-border bg-pure-white px-4 py-2 font-label text-label-md text-deep-charcoal focus:border-electric-blue focus:ring-0">
+              <select id="cd-sort" onchange="applyCdFilters()" aria-label="Sort results" class="rounded-sm border border-stone-border bg-off-white pl-3 pr-8 py-2 font-label text-label-sm text-deep-charcoal focus:border-electric-blue focus:ring-0">
+                <option value="relevance">Sort: Relevance</option>
                 <option value="rating">Sort: Highest Rated</option>
                 <option value="exp">Sort: Most Experienced</option>
                 <option value="rate">Sort: Starting Rate</option>
               </select>
-              <div class="inline-flex rounded-full border border-stone-border bg-off-white p-1">
-                <button type="button" onclick="setViewMode(&#39;grid&#39;, this)" aria-label="Grid view" class="view-mode-btn rounded-full bg-deep-charcoal px-3 py-1 font-label text-label-sm text-pure-white">Grid</button>
-                <button type="button" onclick="setViewMode(&#39;list&#39;, this)" aria-label="List view" class="view-mode-btn rounded-full px-3 py-1 font-label text-label-sm text-deep-charcoal">List</button>
+              <div class="inline-flex rounded-sm border border-stone-border bg-off-white p-0.5">
+                <button type="button" onclick="setCdView(&#39;list&#39;, this)" class="cd-view-btn rounded-xs bg-deep-charcoal px-2.5 py-1.5 font-label text-label-sm text-pure-white">Dossier</button>
+                <button type="button" onclick="setCdView(&#39;grid&#39;, this)" class="cd-view-btn rounded-xs px-2.5 py-1.5 font-label text-label-sm text-deep-charcoal">Grid</button>
               </div>
             </div>
           </div>
 
-          <!-- Airbnb-Style Specialty Category Strip -->
-          <div class="mt-gutter-lg no-scrollbar flex items-center gap-gutter-lg overflow-x-auto border-t border-stone-border pt-gutter-md">
-            <button type="button" onclick="setDirCategory(&#39;all&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full bg-deep-charcoal px-4 py-2 font-label text-label-md text-pure-white">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">apps</span>All Creators
-            </button>
-            <button type="button" onclick="setDirCategory(&#39;Filmmaker&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">movie</span>Filmmakers
-            </button>
-            <button type="button" onclick="setDirCategory(&#39;Motion&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_in_ar</span>Motion &amp; 3D
-            </button>
-            <button type="button" onclick="setDirCategory(&#39;Photography&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">photo_camera</span>Photographers
-            </button>
-            <button type="button" onclick="setDirCategory(&#39;Colorist&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">palette</span>Colorists
-            </button>
-            <button type="button" onclick="setDirCategory(&#39;VFX&#39;, this)" class="dir-cat-pill shrink-0 inline-flex items-center gap-2 rounded-full border border-stone-border bg-off-white px-4 py-2 font-label text-label-md text-deep-charcoal hover:border-electric-blue-deep">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">auto_fix_high</span>VFX &amp; CGI
-            </button>
+          <!-- Category Tabs -->
+          <div class="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-stone-border pt-3.5">
+            <button type="button" onclick="setCdCat(&#39;all&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm bg-deep-charcoal px-3.5 py-1.5 font-label text-label-sm text-pure-white">All Disciplines</button>
+            <button type="button" onclick="setCdCat(&#39;Video Editing&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Video Editing</button>
+            <button type="button" onclick="setCdCat(&#39;Filmmaker&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Filmmakers</button>
+            <button type="button" onclick="setCdCat(&#39;Motion&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Motion &amp; 3D</button>
+            <button type="button" onclick="setCdCat(&#39;Photography&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Photographers</button>
+            <button type="button" onclick="setCdCat(&#39;Colorist&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Colorists</button>
+            <button type="button" onclick="setCdCat(&#39;VFX&#39;, this)" class="cd-cat-btn shrink-0 rounded-sm border border-stone-border bg-off-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">VFX &amp; CGI</button>
           </div>
         </div>
       </section>
 
-      <div class="mx-auto w-full max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-gutter-xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <!-- LEFT FILTER SIDEBAR (3 cols) -->
-          <aside class="lg:col-span-3 rounded-md border border-stone-border bg-pure-white p-gutter-lg shadow-card flex flex-col gap-gutter-lg">
+      <!-- MAIN MARKETPLACE WORKSPACE: 3-COL FILTER RAIL + 9-COL RESULTS -->
+      <div class="mx-auto max-w-[1440px] px-page-margin-mobile lg:px-page-margin py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT 3 COLS: ARCHITECTURAL 9-FACET FILTER RAIL -->
+          <aside class="lg:col-span-3 border border-stone-border bg-pure-white p-5 flex flex-col gap-4 lg:sticky lg:top-24">
             <div class="flex items-center justify-between border-b border-stone-border pb-3">
-              <h2 class="font-headline text-headline-sm text-deep-charcoal">Filters</h2>
-              <button type="button" onclick="clearDirFilters()" class="font-label text-label-md text-electric-blue-deep hover:underline">Clear all</button>
+              <span class="font-mono text-mono-sm text-deep-charcoal uppercase">Refine Talent</span>
+              <button type="button" onclick="clearCdFilters()" class="font-label text-label-sm text-electric-blue hover:underline">Reset all</button>
             </div>
 
             <label class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-slate-muted uppercase">Location</span>
-              <select id="dir-loc" onchange="applyDirFilters()" class="rounded-md border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm focus:border-electric-blue focus:ring-0">
-                <option value="all">Any Location</option>
-                <option value="Berlin">Berlin</option>
-                <option value="Tokyo">Tokyo</option>
-                <option value="London">London</option>
-                <option value="Mexico City">Mexico City</option>
-                <option value="Los Angeles">Los Angeles</option>
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Skills &amp; Gear</span>
+              <input id="cd-skill" type="text" oninput="applyCdFilters()" placeholder="e.g. ARRI, DaVinci, Houdini" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Service</span>
+              <select id="cd-service" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+                <option value="all">All Services</option>
+                <option value="Brand Film">Brand Film</option>
+                <option value="Instagram Reels">Instagram Reels</option>
+                <option value="Wedding Film">Wedding Film</option>
+                <option value="Product 3D">Product 3D</option>
+                <option value="Editorial Stills">Editorial Stills</option>
               </select>
             </label>
 
             <label class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-slate-muted uppercase">Occasion Expertise</span>
-              <select id="dir-occ" onchange="applyDirFilters()" class="rounded-md border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm focus:border-electric-blue focus:ring-0">
-                <option value="all">All Occasions</option>
-                <option value="Brand Launch">Brand Launch</option>
-                <option value="Wedding">Wedding</option>
-                <option value="Product Launch">Product Launch</option>
-                <option value="Social Campaign">Social Campaign</option>
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Location</span>
+              <select id="cd-loc" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+                <option value="all">All Locations</option>
+                <option value="Berlin">Berlin / Mumbai</option>
+                <option value="Tokyo">Tokyo / Remote</option>
+                <option value="London">London / Remote</option>
+                <option value="Mexico City">Mexico City / Global</option>
+                <option value="Los Angeles">Los Angeles / Remote</option>
               </select>
             </label>
 
             <label class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-slate-muted uppercase">Visual Style</span>
-              <select id="dir-style" onchange="applyDirFilters()" class="rounded-md border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Experience</span>
+              <select id="cd-exp" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+                <option value="0">Any Experience</option>
+                <option value="5">5+ Years</option>
+                <option value="8">8+ Years (Senior)</option>
+                <option value="10">10+ Years (Director)</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Visual Style</span>
+              <select id="cd-style" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
                 <option value="all">All Styles</option>
                 <option value="Cinematic">Cinematic</option>
                 <option value="Minimal">Minimal</option>
@@ -344,218 +240,261 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </label>
 
             <label class="flex flex-col gap-1">
-              <span class="font-label text-label-sm text-slate-muted uppercase">Minimum Rating</span>
-              <select id="dir-rating" onchange="applyDirFilters()" class="rounded-md border border-stone-border bg-off-white px-3 py-2 font-body text-body-sm focus:border-electric-blue focus:ring-0">
-                <option value="0">Any Rating</option>
-                <option value="4.9">4.9+ Stars</option>
-                <option value="4.97">4.97+ Top Tier</option>
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Occasion</span>
+              <select id="cd-occ" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+                <option value="all">All Occasions</option>
+                <option value="Brand Launch">Brand Launch</option>
+                <option value="Product Launch">Product Launch</option>
+                <option value="Wedding">Wedding</option>
+                <option value="Social Campaign">Social Campaign</option>
               </select>
             </label>
 
-            <label class="inline-flex items-center gap-2 font-label text-label-md text-deep-charcoal cursor-pointer">
-              <input id="dir-avail" type="checkbox" onchange="applyDirFilters()" class="rounded border-muted-grey text-electric-blue-deep">
-              <span>Available immediately</span>
+            <label class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-slate-muted uppercase">Minimum Rating</span>
+              <select id="cd-rating" onchange="applyCdFilters()" class="rounded-sm border border-stone-border bg-off-white px-3 py-1.5 font-body text-body-sm focus:border-electric-blue focus:ring-0">
+                <option value="0">Any Rating</option>
+                <option value="4.9">4.9+ ★</option>
+                <option value="4.95">4.95+ ★</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-2 border-t border-stone-border pt-3 font-label text-label-sm text-deep-charcoal cursor-pointer">
+              <input id="cd-avail" type="checkbox" onchange="applyCdFilters()" class="rounded-xs border-stone-border text-electric-blue focus:ring-electric-blue">
+              <span>Available Immediately</span>
             </label>
           </aside>
 
-          <!-- RESULTS AREA (9 cols) -->
-          <div class="lg:col-span-9 flex flex-col gap-gutter-md">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p id="dir-count" class="font-mono text-mono-md text-deep-charcoal tabular-nums">Showing 5 creators</p>
-              <div id="dir-active-chips" class="flex flex-wrap gap-2"></div>
+          <!-- RIGHT 9 COLS: RESULTS LEDGER -->
+          <div class="lg:col-span-9 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-border pb-3">
+              <span id="cd-count" class="font-mono text-mono-sm text-deep-charcoal">Showing 5 vetted creators</span>
+              <span class="font-mono text-mono-sm text-slate-muted">All rates in INR (₹) · Milestone Escrow Protected</span>
             </div>
 
-            <div id="dir-results" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg"></div>
+            <div id="cd-results" class="border border-stone-border bg-pure-white divide-y divide-stone-border"></div>
+
+            <div id="cd-empty" hidden class="border border-stone-border bg-pure-white p-12 text-center">
+              <p class="font-display text-headline-md text-deep-charcoal">No creators match those filters</p>
+              <p class="mt-1 font-body text-body-sm text-slate-muted">Try clearing one or two constraints to broaden your search.</p>
+              <button type="button" onclick="clearCdFilters()" class="mt-4 rounded-sm bg-deep-charcoal px-4 py-2 font-label text-label-sm text-pure-white hover:bg-electric-blue">Reset All Filters</button>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex items-center justify-between border border-stone-border bg-pure-white px-5 py-3.5">
+              <span id="cd-page-info" class="font-mono text-mono-sm text-slate-muted">Showing 5 of 1,420+ vetted creators</span>
+              <button type="button" onclick="loadMoreCreators(this)" class="rounded-sm border border-stone-border bg-off-white px-4 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">Load More Creators</button>
+            </div>
           </div>
+
         </div>
       </div>
     </main>
   </div>
 
-  <!-- CREATOR PROFILE DRAWER MODAL -->
-  <div id="profile-modal" hidden class="fixed inset-0 z-50 flex justify-end bg-deep-charcoal/75">
-    <div role="dialog" aria-modal="true" class="h-full w-full max-w-2xl overflow-y-auto bg-off-white border-l border-muted-grey p-gutter-xl">
-      <div class="flex items-start justify-between border-b border-muted-grey pb-gutter-md">
-        <div class="flex items-center gap-gutter-md">
-          <img id="prof-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj" alt="Creator portrait" class="h-16 w-16 rounded-full object-cover border border-muted-grey">
-          <div>
-            <h2 id="prof-name" class="font-headline text-headline-md text-deep-charcoal">Elena Rostova</h2>
-            <p id="prof-meta" class="font-body text-body-sm text-slate-muted">Berlin · 9 yrs · ★ 4.98 (42 reviews)</p>
-          </div>
-        </div>
-        <button type="button" onclick="document.getElementById(&#39;profile-modal&#39;).hidden=true" aria-label="Close profile" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-muted-grey bg-pure-white">
-          <span class="material-symbols-outlined" aria-hidden="true">close</span>
-        </button>
-      </div>
-
-      <div class="mt-gutter-lg flex flex-col gap-gutter-lg">
-        <div>
-          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Biography</span>
-          <p id="prof-bio" class="mt-1 font-body text-body-md text-deep-charcoal text-pretty"></p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-gutter-md rounded-sm border border-muted-grey bg-pure-white p-gutter-md">
-          <div>
-            <span class="font-label text-label-sm text-slate-muted uppercase">Services &amp; Skills</span>
-            <p id="prof-skills" class="mt-1 font-body text-body-sm text-deep-charcoal"></p>
-          </div>
-          <div>
-            <span class="font-label text-label-sm text-slate-muted uppercase">Occasions &amp; Styles</span>
-            <p id="prof-styles" class="mt-1 font-body text-body-sm text-deep-charcoal"></p>
-          </div>
-        </div>
-
-        <div>
-          <span class="font-mono text-mono-sm text-slate-muted uppercase">Selected Portfolio</span>
-          <img id="prof-work" src="https://lh3.googleusercontent.com/aida/ALJJyrBB67nRcu1cT8N-FvKzlSxfEr3ncQ_JxSOEBTJrNdwm6Ntud_6zurocudZnJiB2jzJ3AAMSZVw6kgqN5vFZ9PLS_Gh3ChfMqPSCPPLYlhwfaKR4yA6pCB7ZMU-WXoh1BCdMKD8wNQFGS1XH-3cV-oiOo48bxe6nfasay2hYSxQ-LWVf0ECdZjdyzlbrJfRheFtJmwxGStQ3eOtYAZU5A0FlGIwBHUwI5eMttFXqgm86X1lpcICgApLxgxCUBA" alt="Featured portfolio frame" class="mt-2 aspect-[16/9] w-full rounded-sm object-cover border border-muted-grey">
-        </div>
-
-        <div class="rounded-sm border border-muted-grey bg-pure-white p-gutter-md">
-          <span class="font-label text-label-sm text-slate-muted uppercase">Verified Client Review</span>
-          <p class="mt-1 font-body text-body-sm text-deep-charcoal">&#34;Delivered 3 days ahead of schedule with extraordinary visual restraint and zero revision friction.&#34;</p>
-          <span class="mt-1 block font-mono text-mono-sm text-slate-muted">— Head of Brand, Polestar Nordics</span>
-        </div>
-
-        <div class="flex items-center justify-between border-t border-muted-grey pt-gutter-md">
-          <span id="prof-rate" class="font-mono text-headline-sm text-deep-charcoal tabular-nums">From ₹3,80,000</span>
-          <button type="button" id="prof-request-btn" class="rounded-full bg-electric-blue-deep px-gutter-lg py-3 font-label text-label-lg text-pure-white hover:bg-deep-charcoal">Request This Creator</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script data-stitch-original-script="d47ab014bb6c9c6a===../../images/creator_elena.jpg|||07aa8af8c7ac2cfe===../../images/work_polestar_film.jpg|||a04143fa0772473c===../../images/creator_kenji.jpg|||3ec97afe641e3e85===../../images/work_kinetic_3d.jpg|||cb3945e19e7a1709===../../images/creator_amara.jpg|||3c14c25a7759f5ef===../../images/work_editorial_fashion.jpg|||9a5bb581fdf68cb2===../../images/creator_mateo.jpg|||cb3704fabdc35974===../../images/work_wedding_cinema.jpg|||3176bf8c5a5d0d13===../../images/creator_claire.jpg|||937419d4ceb98011===../../images/work_vfx_horizon.jpg">
+  <script data-stitch-original-script="f58ae6fc76cecef8===../../images/creator_elena.jpg|||996b4f2fa3815b73===../../images/work_polestar_film.jpg|||cedd89c7b30625e2===../../images/work_drone_aerial.jpg|||9b1d4d597c313731===../../images/creator_kenji.jpg|||d787460e3374c73a===../../images/work_kinetic_3d.jpg|||8e52a59591cdcd28===../../images/work_vfx_horizon.jpg|||c62aa5d0f79d5699===../../images/creator_amara.jpg|||d75956602b210538===../../images/work_editorial_fashion.jpg|||144ba2397ae27e71===../../images/hero_cinema_set.jpg|||e9b3b786043c029b===../../images/creator_mateo.jpg|||b6b65ae86f5ddd2a===../../images/work_wedding_cinema.jpg|||996b4f2fa3815b73===../../images/work_polestar_film.jpg|||d86c94f05a76d762===../../images/creator_claire.jpg|||8e52a59591cdcd28===../../images/work_vfx_horizon.jpg|||d787460e3374c73a===../../images/work_kinetic_3d.jpg">
     const creators = [
-      { id: 'elena', name: 'Elena Rostova', cat: 'Filmmaker', spec: 'Filmmaker & Anamorphic DP', loc: 'Berlin', exp: 9, rating: 4.98, rate: 380000, occ: 'Brand Launch', style: 'Cinematic', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj', work: 'https://lh3.googleusercontent.com/aida/ALJJyrBB67nRcu1cT8N-FvKzlSxfEr3ncQ_JxSOEBTJrNdwm6Ntud_6zurocudZnJiB2jzJ3AAMSZVw6kgqN5vFZ9PLS_Gh3ChfMqPSCPPLYlhwfaKR4yA6pCB7ZMU-WXoh1BCdMKD8wNQFGS1XH-3cV-oiOo48bxe6nfasay2hYSxQ-LWVf0ECdZjdyzlbrJfRheFtJmwxGStQ3eOtYAZU5A0FlGIwBHUwI5eMttFXqgm86X1lpcICgApLxgxCUBA', bio: 'Commercial director and anamorphic DP crafting brand films for automotive and architectural houses across Europe.', skills: 'ARRI Alexa, Anamorphic, Directing, Treatments', completed: 34 },
-      { id: 'kenji', name: 'Kenji Sato', cat: 'Motion', spec: 'Motion & 3D Creative Director', loc: 'Tokyo', exp: 7, rating: 4.96, rate: 320000, occ: 'Product Launch', style: 'Minimal', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA', work: 'https://lh3.googleusercontent.com/aida/ALJJyrDqkpqYttg8hyvDD1dcULXSLHAxjWa8A8qdliPtVQVDblLzajgYxl1NNlQ11Jc7C9s8dFqbB3wjAq4XCpw8PF4PVIk4acihGQP2sVRSlet25m9KCqsa1SrdBcVk5ABOKG6zEdo3Atyt0vu65dsmPkTJguVeYK3xFb9yjE9re_AnS5uMPxGLweHjHCWOZnZX1g10CtHIgB_vFA4gcSm2cbJo0wNOi1hpYnVRqItkG-T7ETa1zVqEZZcJyQ', bio: 'Houdini and Cinema 4D director specializing in tactile hardware launch films and spatial UI motion.', skills: 'Houdini, Cinema 4D, Redshift, After Effects', completed: 41 },
-      { id: 'amara', name: 'Amara Okafor', cat: 'Photography', spec: 'Commercial Photographer', loc: 'London', exp: 8, rating: 4.99, rate: 245000, occ: 'Brand Launch', style: 'Luxury', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBHvWrR6RIWCQs45IU8Aj5AIQZKjyvEVlVKHDMsKOspzXrRkgjVm9-QC3ecdsg1hSzQrqCLOQ3q3tk_vb1F32eRwCR2XJg-A8R-r_Oka8E2xiglT9wee6OoratBxOxiK9WSm4V1qxZ81opx2KkQdGDc6zPUJmsGk9HfdYn1NU6mE73mxh9ok6AYuLe5umpNsylzGXFDN3hHMgWJlQlcx5azhcOS235F3wXzB8EOqGxapNQA16-f', work: 'https://lh3.googleusercontent.com/aida/ALJJyrAbbNlSnV2iLFO5d4meIh8R-oHeCKC3o7UfCi4Q8zDMZfi3_bZHgiV6UL1lXVacdfTObzUPhuCvi0PF9DFcUdmcML4V2gsAERBjqZ_g6lLJdGpzgKfsNaj0zKdgj-X9W04l4F6EbRH_DYmVZoZDHIFnPcgqIsN8t3vGMdE9G4Wgvjy25tSgAnVt4queFd8yPtP9_Fd_XO5at_VSnYp5fOp_PxelnTMYefR6FaGl2NXYLt8PcZV15xM4fXQHQyhwPZA', bio: 'Medium-format fashion and architectural photographer shooting global lookbooks and founder portraits.', skills: 'Medium Format, Studio Lighting, Color Retouch', completed: 52 },
-      { id: 'mateo', name: 'Mateo Silva', cat: 'Colorist', spec: 'Senior Colorist & Wedding Filmmaker', loc: 'Mexico City', exp: 11, rating: 4.95, rate: 205000, occ: 'Wedding', style: 'Documentary', avail: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDqSMxANSvSN0kqfhOU4qH08QhLFuR22WEmKh0PT7ICsxiK24fRCdso_ExFdicUNvJA0rGl_8ewsihYznLmOBazTTlAAOIOMnjD5cFJb3KrpWa2vX4kS7vr0FKghBIo0Z2TC7GVaLirIOofset3P_UCyWD4dcuase2c_WL3IzC67CM0dinsxrywroPYOV8rCXOdTNJzH0sMuh64T4lqeMHD5tzx6YCOpHcyuOh5FZACmgRXOGKn', work: 'https://lh3.googleusercontent.com/aida/ALJJyrDEwTfYzsqscnJABcb0bt5jeshgaOg3EY8YUkk43JY9qfu8YD-ZSz90xV0IXXZJ0POLMQXDTf9tDmpM3pcxVR64oLYqFH-JcKF0IaiRqEbRCN78GKffoCnGZIIS9O3rnYNmkijSDq71EWMRVZD-niZwxyNhb1hR_8qt0eSL0uhqF9qDanaGJ6ycdVTPj0EDe3Sknrpevsxpbrk9MKJOmVXlVAXNC4skMmoUOnhrpHZE6r5ttYgjS7Q3PGV3xg', bio: 'DaVinci Resolve finishing colorist and 35mm documentary filmmaker for destination weddings and brand stories.', skills: 'DaVinci Resolve, ACES, 35mm Emulation', completed: 68 },
-      { id: 'claire', name: 'Claire Vance', cat: 'VFX', spec: 'VFX Supervisor & CGI Lead', loc: 'Los Angeles', exp: 12, rating: 4.97, rate: 525000, occ: 'Social Campaign', style: 'Cinematic', avail: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCg5ppUagRlAqYBNWPQ3XUBBAsIOd77rbjkZfwcTdMtaaugEKVMDztgwOPGLWAgJwEsGPN-nKEsX-jsiYWux43K71GkYNQfapokmffEAxH9573NuObwNGnD6NQGkHLikasldPLMdv30NnTbfsRmYqRjDsznc5Kqd4p9eFYl-yWKT8zIh1L0nPZAE9DmOEJ5kyyXTOAjXRZn9139yFkDwY6hgmYt-A58E4p6e_N4kcu-y5lx8-s7Wz8', work: 'https://lh3.googleusercontent.com/aida/ALJJyrAyluk6Di3gMgOH_ICeUdemUZwtQQ_-pWyuMU8gnAQFhXHG86KpcHY0y9LGOXUPZIS578NbAyzB7YMSULh3-ui_BIUAp7vNNUqrgp8GV4kJsg-n8XUT9Gt7Ger87dw7Do9GIgWJmhFT3Zq0I-_jblxGC-OYRNmBYaY2JKetninDLtVusPGjkwAmmn6q5tp3vVOVAThjMDyDs3dwbNW-6GFY65lqlyfG-DQ5EM5Ej6Ey8t6ZN5fNIii39C0', bio: 'VFX supervisor building Unreal Engine environments and photorealistic CGI extensions for keynote films.', skills: 'Nuke, Unreal Engine 5, Houdini, Compositing', completed: 29 }
+      { name: 'Elena Rostova', spec: 'Filmmaker & Anamorphic DP', cat: 'Filmmaker', loc: 'Berlin / Mumbai', exp: 9, rating: 4.98, projects: 34, rate: 380000, rateLabel: '₹3,80,000', avail: 'Available Now', availBool: true, style: 'Cinematic', occ: 'Brand Launch', service: 'Brand Film', skills: ['ARRI Alexa', 'Anamorphic', 'Brand Films'], bio: 'Directs and shoots narrative brand launch films and automotive commercials across Europe & India with 4K anamorphic + 9:16 deliverables.', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAXeoXXW418CxBQ9e17Cp9jQMxvtrn5ENuxncVFMLiQb-FoTqHIHfLJNxFiLaOTNbb3A6Q26jkJkBblSkgLkiTMXqkMpX_5wh_em2YK12UQpSckwFgHWkalHjCwScNlAnCjCSY6KI3tdtSC-kEXV4RXSCvVs9wcTMIWwfCc3bg70JtCf3yus3f4J06arMDYj15kFPUiYoPOO9kE-_0BsZBEEmoSTeQpxLvlMHUUvTRm_vh6th1w', work1: 'https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg', work2: 'https://lh3.googleusercontent.com/aida/ALJJyrB81aBc1y5_SX0xnQpyfzFtzTE6vRm-redZg1fCddeaSMg4SS2pDMbkwY0NRxv0zboQZFXJeDrXV2-rwsTd9LOW9C_GSR47mHLjxxwH3sdkVYPNfzt9oHo-qEKGJYKgS11-ZsbQo7Se471zMnQyNB6j1U0bZO8nes8iHGcE6azzY0V3vQTXPg3hNeWxKZj2XtPAuTnNkST6m2pDKPLj7KT1mw2vHgWQUlhYdAVf2RsZ9CgpqD9iXmTQRWE', saved: false },
+      { name: 'Kenji Sato', spec: 'Motion & 3D Creative Director', cat: 'Motion', loc: 'Tokyo / Remote', exp: 7, rating: 4.96, projects: 41, rate: 320000, rateLabel: '₹3,20,000', avail: 'Available Now', availBool: true, style: 'Minimal', occ: 'Product Launch', service: 'Product 3D', skills: ['Cinema 4D', 'Houdini', 'Product 3D'], bio: 'Procedural 3D product reveals, glass & acoustic simulations, and kinetic typography systems for hardware and SaaS launches.', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrCZxUkL1YPJDhgnWZZaKZnCCXtLkmg5EQsczARnPr8Puou3EOw9aT_Bxlx202KMkdGKNcY9PUx5lHK7DQZm5JLpc-UvoDuvBTADKgguuvb-TuA_ujqICmVC9jJCsBSdzl7yfc7pvlgDyQkuBucse6ZqTicMdFXNuzIJcf8OWYLml_LD84FEFykc2rlYheJGCLpdwMvJZV4elBOwjkkeJ5rfEmiQNtIMYvfUBwO5u_7f4qxuExGe1w', work1: 'https://lh3.googleusercontent.com/aida/ALJJyrAvSAyaeaV1mkIEfZtbUEPRC4dwbOoAN5MxzEAVE8XcAsXpdcdxLC_q9DfJgzzcsCnmpQiBt2LF3UBytwH_UJQt6T2D-8AZQTJSlZd9cA5OTCPL6B5XuUMmvPBxQEBCd6IrNHj0J3uNaL5sFhLt68jquQIvK83DQ5usA4OOW3uCM2UGrxtb9t3AoC-W61oGbPMDiNxrDuKdiWLDsHihPPbCB8rekTE-RwgTnb7zwfW8M4_RTXkI4LzExA', work2: 'https://lh3.googleusercontent.com/aida/ALJJyrClnD9j7uiCPirvXLxoOSlqc5wup2L_w32VOP-eD7d7hSxFM90PTsfwPe-pZv7DlFlR4K9A1EdAx5GVWu2VfeWgjrQcbXNXQ1QnbBwqEVL9aeUL-8EvrpyJKpfZWkJNWYMKgaGWBwefSxO4Z0ew6sJqD296Yb78q9jBkKVa8GHrblaBjowP6zsqg5pZw8RJkS9_ABBPl7WjrmFBnufqMT_HRlhJifeOqC6FASef_4GXKlUY-ebVlIkbsDc', saved: false },
+      { name: 'Amara Okafor', spec: 'Commercial Photographer & Director', cat: 'Photography', loc: 'London / Remote', exp: 8, rating: 4.99, projects: 52, rate: 245000, rateLabel: '₹2,45,000', avail: 'Available Now', availBool: true, style: 'Luxury', occ: 'Brand Launch', service: 'Editorial Stills', skills: ['Medium Format', 'Editorial', 'Retouching'], bio: 'Medium-format architectural fashion, luxury lookbooks, and campaign stills with full studio lighting and retouching pipeline.', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrBBOSTTBL5kvhJ8f4EIzYZ5XuaVv3kKE92R-gNA6OWeo5aBuZuoxl_l5rF71gjZJX39v8PQRM8qhG7fafkxDjO8Jbe_CjGutPKb8v7O7tVMcBi6cnrl9bFVuc-AQWU-I27TBahQcWQjeO3iFyZqhdivKaUontPSHVYif9CG0gnrPGaoU4_AOd7balDf8_51CH8CJ3OR1HmBuKsVERxiJL5dxGfcNPE4f3wytuP5u5RHXhsLRypz', work1: 'https://lh3.googleusercontent.com/aida/ALJJyrAi3dLmiO40xZoBRftBJlJZjYLdxxfVLRSw39fiDYJkH7TUW2Whulb7Adusva1oFwy0OyHkVLPFyDUNH8RtIRGIemKEnBFsIDDyvXnBLg_tkmWS1_Q4p-j3jJDaGdwq47RpUueqIl5OZZqUbHSGEPVbekl_UQOBRTHzYrSQS0Kq3_HWa4KhCsBwlxNzgbPU0tzvGxvIdGRkoXZHzIwXGnkuTdRNYA4iTym4oH_iBi2s9mxt3nFdIjjoHXtXxbLQevg', work2: 'https://lh3.googleusercontent.com/aida/ALJJyrABeiet0CNhEeEbTaYHMEtNcA2DlEEyzOGB76JilazanJ_h6VaqBJ06DtXAMea5av6jktzJVZX0JHEmaDK5ofHBMRrr5JWXv1His-S_pT1g6fo2v-eABKTpZuhFwiXXQqDELvqc2itg_ATyqHfN0HH4YDnqzQ3lcbQt5uEuLrwV_g2BPx_qYxAcP5Lv8NJlZanb5q_SflTU0QFVhp1JtFVCSeEUAyIRX6WWsT0ZRbLY3ypZgavZyeFb', saved: false },
+      { name: 'Mateo Silva', spec: 'Senior Colorist & Wedding Filmmaker', cat: 'Colorist', loc: 'Mexico City / Global', exp: 11, rating: 4.95, projects: 68, rate: 205000, rateLabel: '₹2,05,000', avail: 'Booked Jan 12', availBool: false, style: 'Documentary', occ: 'Wedding', service: 'Wedding Film', skills: ['DaVinci Resolve', 'ACES', '35mm Film'], bio: 'Destination wedding cinematography on 35mm & digital cinema, plus DaVinci Resolve ACES finishing for commercial editors.', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrAuZQ3FQP42f3Ch9BtLwA_-_ROkPpVCAAYt_qaqz79is-4Q-XCY2WhG-vLfEbQRUCqEXBTDn-G-MJWoRJfyFesKdev-_gZ-f0yfEBzwHcOZ2nj_6ltJUv0r7D4nXbN6DFLcH9VI0Mj7d0V2mSQJe3u_TSoVd3Z4ZapAMZmgR3Tbpa4AzpI7jbSi6qA2Ddiziu5pC7zQtE-Hdk0HnDM4ywm4CqiIdAzPwqBjhbUxAee-eWI1oV_p', work1: 'https://lh3.googleusercontent.com/aida/ALJJyrC7Jp5K6RoAWDAaxeNbfDNftzlOxkzppU8xA_BOImDQN2EQRsq2C1cAwRSkwnZCY55-g18-mVNzkad95SBdLW6vM0d2T2aGJ231bjKDcCGp_ldl4vj92Z8eslkA405Uodrq4YazmS71fe2luhRG52clEDvZjoqcQqV_swVUHVlW9-Qie5F_lg6FT9FuQEHHgO7y6fgdeEaA3Cc1YICY-XUrdq3qAoqeLyx1OspeqLukbOqF1xY6_55ZLNXOUA', work2: 'https://lh3.googleusercontent.com/aida/ALJJyrC7AWrb6HSLHWPSjs4aCi2LcXMKNTGFj-ftMx_Icpfgo6zmVHd9UJeFJPMKGdPiKWGVXwaI9V8qm-CdCqJ_wue2YeZh_7lStNaGBXoKnpQKd5omWV2bXgO2Rid9gWR2PMywZ_lEJggUGYh1uqHzNMcT2LBIO4yX8u9JmQ0byLaNWO06eIcQk0KtIe_eYfxn1LVtsXT5p-Me8bzaoiTV6xeSZHzfmFJW0WVcP3RstfTiq4gkPru6vX5jFy20Lg', saved: false },
+      { name: 'Claire Vance', spec: 'VFX Supervisor & CGI Lead', cat: 'VFX', loc: 'Los Angeles / Remote', exp: 12, rating: 4.97, projects: 29, rate: 525000, rateLabel: '₹5,25,000', avail: 'Available Now', availBool: true, style: 'Cinematic', occ: 'Product Launch', service: 'Brand Film', skills: ['Nuke', 'Unreal Engine 5', 'Compositing'], bio: 'Photoreal CG environment extensions, volumetric simulations, and keynote film VFX supervision for global tech brands.', avatar: 'https://lh3.googleusercontent.com/aida/ALJJyrB0gD4ienI0JjyGw-ri4pMGdzz_gQrgZqw4t-pAOEkyhx9kGzJfTUtG12TUOP4wYtgP9WACnWNub6zp9gmOeSKiftUEQIfukPnvEWjIOELUEgLEDBXN_V6jbxBevh7t8qAaomieOXz76sIr8ZUdt30PHqmHxOkyFnPNaa2SpsyvLNWV-AG3sy4ga_vHwRZSbK8elt7GNNdvosZgy29g_G1-LgA6luxJfOWeRlCt4LXSUrSArUGl-TE', work1: 'https://lh3.googleusercontent.com/aida/ALJJyrClnD9j7uiCPirvXLxoOSlqc5wup2L_w32VOP-eD7d7hSxFM90PTsfwPe-pZv7DlFlR4K9A1EdAx5GVWu2VfeWgjrQcbXNXQ1QnbBwqEVL9aeUL-8EvrpyJKpfZWkJNWYMKgaGWBwefSxO4Z0ew6sJqD296Yb78q9jBkKVa8GHrblaBjowP6zsqg5pZw8RJkS9_ABBPl7WjrmFBnufqMT_HRlhJifeOqC6FASef_4GXKlUY-ebVlIkbsDc', work2: 'https://lh3.googleusercontent.com/aida/ALJJyrAvSAyaeaV1mkIEfZtbUEPRC4dwbOoAN5MxzEAVE8XcAsXpdcdxLC_q9DfJgzzcsCnmpQiBt2LF3UBytwH_UJQt6T2D-8AZQTJSlZd9cA5OTCPL6B5XuUMmvPBxQEBCd6IrNHj0J3uNaL5sFhLt68jquQIvK83DQ5usA4OOW3uCM2UGrxtb9t3AoC-W61oGbPMDiNxrDuKdiWLDsHihPPbCB8rekTE-RwgTnb7zwfW8M4_RTXkI4LzExA', saved: false }
     ];
 
-    let activeCat = 'all', viewMode = 'grid';
+    let cdCat = 'all';
+    let cdView = 'list';
 
-    function setDirCategory(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.dir-cat-pill').forEach(b => {
+    function setCdCat(cat, btn) {
+      cdCat = cat;
+      document.querySelectorAll('.cd-cat-btn').forEach(b => {
         b.classList.remove('bg-deep-charcoal', 'text-pure-white');
         b.classList.add('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
       });
       btn.classList.remove('border', 'border-stone-border', 'bg-off-white', 'text-deep-charcoal');
       btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      applyDirFilters();
+      applyCdFilters();
     }
 
-    function setViewMode(mode, btn) {
-      viewMode = mode;
-      document.querySelectorAll('.view-mode-btn').forEach(b => {
+    function setCdView(mode, btn) {
+      cdView = mode;
+      document.querySelectorAll('.cd-view-btn').forEach(b => {
         b.classList.remove('bg-deep-charcoal', 'text-pure-white');
         b.classList.add('text-deep-charcoal');
       });
       btn.classList.add('bg-deep-charcoal', 'text-pure-white');
-      applyDirFilters();
+      applyCdFilters();
     }
 
-    function clearDirFilters() {
-      document.getElementById('dir-search').value = '';
-      document.getElementById('dir-loc').value = 'all';
-      document.getElementById('dir-occ').value = 'all';
-      document.getElementById('dir-style').value = 'all';
-      document.getElementById('dir-rating').value = '0';
-      document.getElementById('dir-avail').checked = false;
-      activeCat = 'all';
-      applyDirFilters();
+    function toggleSaveCreator(idx) {
+      creators[idx].saved = !creators[idx].saved;
+      applyCdFilters();
     }
 
-    function applyDirFilters() {
-      const q = document.getElementById('dir-search').value.toLowerCase();
-      const loc = document.getElementById('dir-loc').value;
-      const occ = document.getElementById('dir-occ').value;
-      const style = document.getElementById('dir-style').value;
-      const minR = parseFloat(document.getElementById('dir-rating').value);
-      const avail = document.getElementById('dir-avail').checked;
-      const sort = document.getElementById('dir-sort').value;
+    function clearCdFilters() {
+      document.getElementById('cd-search').value = '';
+      document.getElementById('cd-skill').value = '';
+      document.getElementById('cd-service').value = 'all';
+      document.getElementById('cd-loc').value = 'all';
+      document.getElementById('cd-exp').value = '0';
+      document.getElementById('cd-style').value = 'all';
+      document.getElementById('cd-occ').value = 'all';
+      document.getElementById('cd-rating').value = '0';
+      document.getElementById('cd-avail').checked = false;
+      cdCat = 'all';
+      document.querySelectorAll('.cd-cat-btn').forEach((b, i) => {
+        b.classList.toggle('bg-deep-charcoal', i === 0);
+        b.classList.toggle('text-pure-white', i === 0);
+        b.classList.toggle('border', i !== 0);
+        b.classList.toggle('border-stone-border', i !== 0);
+        b.classList.toggle('bg-off-white', i !== 0);
+      });
+      applyCdFilters();
+    }
 
-      let list = creators.filter(c =>
-        (activeCat === 'all' || c.cat === activeCat) &&
-        (loc === 'all' || c.loc === loc) &&
-        (occ === 'all' || c.occ === occ) &&
-        (style === 'all' || c.style === style) &&
-        (c.rating >= minR) &&
-        (!avail || c.avail) &&
-        (!q || c.name.toLowerCase().includes(q) || c.spec.toLowerCase().includes(q) || c.skills.toLowerCase().includes(q))
-      );
+    function applyCdFilters() {
+      const q = document.getElementById('cd-search').value.trim().toLowerCase();
+      const skill = document.getElementById('cd-skill').value.trim().toLowerCase();
+      const service = document.getElementById('cd-service').value;
+      const loc = document.getElementById('cd-loc').value;
+      const exp = parseInt(document.getElementById('cd-exp').value, 10);
+      const style = document.getElementById('cd-style').value;
+      const occ = document.getElementById('cd-occ').value;
+      const rating = parseFloat(document.getElementById('cd-rating').value);
+      const availOnly = document.getElementById('cd-avail').checked;
+      const sort = document.getElementById('cd-sort').value;
+
+      let list = creators.map((c, idx) => ({ ...c, idx })).filter(c => {
+        if (cdCat !== 'all' && c.cat !== cdCat && !c.spec.toLowerCase().includes(cdCat.toLowerCase())) return false;
+        if (q && !(c.name + c.spec + c.loc + c.skills.join(' ') + c.bio).toLowerCase().includes(q)) return false;
+        if (skill && !c.skills.join(' ').toLowerCase().includes(skill)) return false;
+        if (service !== 'all' && c.service !== service) return false;
+        if (loc !== 'all' && !c.loc.includes(loc)) return false;
+        if (c.exp < exp) return false;
+        if (style !== 'all' && c.style !== style) return false;
+        if (occ !== 'all' && c.occ !== occ) return false;
+        if (c.rating < rating) return false;
+        if (availOnly && !c.availBool) return false;
+        return true;
+      });
 
       if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
       if (sort === 'exp') list.sort((a, b) => b.exp - a.exp);
       if (sort === 'rate') list.sort((a, b) => a.rate - b.rate);
 
-      document.getElementById('dir-count').textContent = `Showing ${list.length} creator${list.length === 1 ? '' : 's'}`;
-      const container = document.getElementById('dir-results');
-      container.className = viewMode === 'grid' ? 'grid grid-cols-1 md:grid-cols-2 gap-gutter-lg' : 'flex flex-col gap-gutter-md';
+      document.getElementById('cd-count').textContent = `Showing ${list.length} vetted creator${list.length === 1 ? '' : 's'}`;
+      const container = document.getElementById('cd-results');
+      document.getElementById('cd-empty').hidden = list.length > 0;
+      container.hidden = list.length === 0;
 
-      if (!list.length) {
-        container.innerHTML = `<div class="col-span-full rounded-lg border border-stone-border bg-pure-white p-gutter-xl text-center shadow-card"><p class="font-headline text-headline-md text-deep-charcoal">No matching creators found</p><button type="button" onclick="clearDirFilters()" class="mt-3 rounded-full bg-deep-charcoal px-4 py-2 font-label text-label-md text-pure-white">Clear all filters</button></div>`;
-        return;
+      if (cdView === 'grid') {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 border border-stone-border bg-pure-white divide-y md:divide-x divide-stone-border';
+      } else {
+        container.className = 'border border-stone-border bg-pure-white divide-y divide-stone-border';
       }
 
-      container.innerHTML = list.map(c => `
-        <article class="group flex ${viewMode === 'list' ? 'flex-col sm:flex-row' : 'flex-col'} overflow-hidden rounded-lg border border-stone-border bg-pure-white shadow-card hover:shadow-elevated transition-all">
-          <div class="relative ${viewMode === 'list' ? 'sm:w-64 shrink-0' : 'w-full'} aspect-[16/10] bg-warm-stone overflow-hidden">
-            <img src="${c.work}" alt="${c.name} work" class="h-full w-full object-cover transition-transform duration-media-hover group-hover:scale-[1.03]">
-            <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span class="rounded-full bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm shadow-card ${c.avail ? 'text-success' : 'text-slate-muted'}">${c.avail ? '● Available Now' : 'Booked'}</span>
-              <span class="rounded-full bg-pure-white/95 px-2.5 py-1 font-mono text-mono-sm text-deep-charcoal shadow-card tabular-nums">From ₹${c.rate.toLocaleString('en-IN')}</span>
-            </div>
-          </div>
-          <div class="flex flex-1 flex-col justify-between gap-gutter-md p-gutter-lg">
-            <div>
-              <div class="flex items-center gap-3">
-                <img src="${c.img}" alt="${c.name}" class="h-11 w-11 rounded-full object-cover border border-stone-border">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1">
-                    <h3 class="font-headline text-headline-sm text-deep-charcoal truncate">${c.name}</h3>
-                    <span class="material-symbols-outlined text-body-md text-electric-blue-deep shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+      container.innerHTML = list.map(c => {
+        if (cdView === 'grid') {
+          return `
+            <article class="p-5 flex flex-col gap-4 hover:bg-off-white/40 transition-colors">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <img src="${c.avatar}" alt="${c.name}" class="h-11 w-11 shrink-0 rounded-full object-cover border border-stone-border">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1">
+                      <h3 class="font-display text-headline-md text-deep-charcoal truncate">${c.name}</h3>
+                      <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                    </div>
+                    <p class="font-label text-label-sm text-electric-blue">${c.spec}</p>
+                    <p class="font-body text-body-sm text-slate-muted">${c.loc} · ${c.exp} yrs</p>
                   </div>
-                  <span class="font-mono text-mono-sm text-slate-muted">${c.loc} · ★ ${c.rating} · ${c.completed} jobs</span>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="font-mono text-label-md text-deep-charcoal tabular-nums">From ${c.rateLabel}</p>
+                  <span class="font-mono text-mono-sm ${c.availBool ? 'text-success' : 'text-warning'}">${c.avail}</span>
                 </div>
               </div>
-              <p class="mt-3 font-label text-label-md text-electric-blue-deep">${c.spec}</p>
-              <div class="mt-2 flex flex-wrap gap-1.5">
-                <span class="rounded-full bg-off-white px-2.5 py-0.5 font-mono text-mono-sm text-success">98% Job Success</span>
-                ${c.skills.split(', ').slice(0, 2).map(sk => `<span class="rounded-full border border-stone-border bg-off-white px-2.5 py-0.5 font-label text-label-sm text-deep-charcoal">${sk}</span>`).join('')}
+              <div class="grid grid-cols-2 gap-2">
+                <a href="../creator-profile/CreatorProfile.html" class="aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal"><img src="${c.work1}" alt="Portfolio 1" class="h-full w-full object-cover hover:scale-105 transition-transform duration-media-hover"></a>
+                <a href="../creator-profile/CreatorProfile.html" class="aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal"><img src="${c.work2}" alt="Portfolio 2" class="h-full w-full object-cover hover:scale-105 transition-transform duration-media-hover"></a>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="font-mono text-mono-sm text-deep-charcoal">★ ${c.rating} · ${c.projects} projects</span>
+                <div class="flex items-center gap-2">
+                  <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border px-3 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Profile</a>
+                  <a href="../project-wizard/ProjectWizard.html" onclick="saveReq('${c.name}', '${c.service}')" class="rounded-sm bg-deep-charcoal px-3 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue">Request</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6 hover:bg-off-white/40 transition-colors">
+            <div class="flex-1 min-w-0 flex flex-col gap-3">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="flex items-start gap-3.5 min-w-0">
+                  <img src="${c.avatar}" alt="${c.name}" class="h-12 w-12 shrink-0 rounded-full object-cover border border-stone-border">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <h3 class="font-display text-headline-md text-deep-charcoal">${c.name}</h3>
+                      <span class="material-symbols-outlined text-body-md text-electric-blue" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+                      <span class="ml-1 font-mono text-mono-sm ${c.availBool ? 'text-success' : 'text-warning'}">● ${c.avail}</span>
+                    </div>
+                    <p class="font-label text-label-md text-electric-blue">${c.spec}</p>
+                    <p class="mt-0.5 font-body text-body-sm text-slate-muted">${c.loc} · ${c.exp} yrs exp · ★ ${c.rating} · ${c.projects} completed projects</p>
+                  </div>
+                </div>
+                <div class="text-left lg:text-right shrink-0">
+                  <span class="font-mono text-mono-sm text-slate-muted uppercase">Starting Rate</span>
+                  <p class="font-mono text-headline-sm text-deep-charcoal tabular-nums">${c.rateLabel}</p>
+                </div>
+              </div>
+
+              <p class="font-body text-body-sm text-deep-charcoal max-w-2xl">${c.bio}</p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="flex flex-wrap gap-1.5">
+                  ${c.skills.map(s => `<span class="rounded-xs border border-stone-border bg-off-white px-2.5 py-0.5 font-mono text-mono-sm text-deep-charcoal">${s}</span>`).join('')}
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="toggleSaveCreator(${c.idx})" aria-label="Save creator" class="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-stone-border ${c.saved ? 'bg-electric-blue-tint text-electric-blue border-electric-blue' : 'bg-pure-white text-slate-muted hover:text-deep-charcoal'}">
+                    <span class="material-symbols-outlined text-body-md" style="${c.saved ? "font-variation-settings: 'FILL' 1;" : ''}" aria-hidden="true">bookmark</span>
+                  </button>
+                  <a href="../creator-profile/CreatorProfile.html" class="rounded-sm border border-stone-border bg-pure-white px-3.5 py-1.5 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal transition-colors">View Profile</a>
+                  <a href="../project-wizard/ProjectWizard.html" onclick="saveReq('${c.name}', '${c.service}')" class="rounded-sm bg-deep-charcoal px-4 py-1.5 font-label text-label-sm text-pure-white hover:bg-electric-blue transition-colors">Request Creator</a>
+                </div>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-2 border-t border-stone-border pt-3">
-              <button type="button" onclick="openProfile('${c.id}')" class="font-label text-label-md text-deep-charcoal underline underline-offset-4 hover:text-electric-blue-deep">View Profile</button>
-              <button type="button" onclick="requestCreator('${c.name}', '${c.spec}')" class="rounded-full bg-deep-charcoal px-4 py-1.5 font-label text-label-md text-pure-white hover:bg-electric-blue-deep transition-colors">Request This Creator</button>
+
+            <div class="grid grid-cols-2 gap-2 lg:w-64 shrink-0">
+              <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                <img src="${c.work1}" alt="Portfolio 1" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+              </a>
+              <a href="../creator-profile/CreatorProfile.html" class="group aspect-[16/10] overflow-hidden rounded-xs bg-deep-charcoal">
+                <img src="${c.work2}" alt="Portfolio 2" class="h-full w-full object-cover transition-transform duration-media-hover ease-media-hover group-hover:scale-105">
+              </a>
             </div>
-          </div>
-        </article>
-      `).join('');
+          </article>
+        `;
+      }).join('');
     }
 
-    function openProfile(id) {
-      const c = creators.find(x => x.id === id);
-      if (!c) return;
-      document.getElementById('prof-img').src = c.img;
-      document.getElementById('prof-name').textContent = c.name;
-      document.getElementById('prof-meta').textContent = `${c.loc} · ${c.exp} yrs · ★ ${c.rating} (${c.completed} completed projects)`;
-      document.getElementById('prof-bio').textContent = c.bio;
-      document.getElementById('prof-skills').textContent = c.skills;
-      document.getElementById('prof-styles').textContent = `${c.occ} · ${c.style}`;
-      document.getElementById('prof-work').src = c.work;
-      document.getElementById('prof-rate').textContent = `From ₹${c.rate.toLocaleString('en-IN')}`;
-      document.getElementById('prof-request-btn').onclick = () => requestCreator(c.name, c.spec);
-      document.getElementById('profile-modal').hidden = false;
+    function saveReq(name, service) {
+      localStorage.setItem('stories_wizard_prefill', JSON.stringify({ group: 'Business', service, ref: 'Request Creator: ' + name }));
     }
 
-    function requestCreator(name, spec) {
-      try { sessionStorage.setItem('stories_wizard_prefill', JSON.stringify({ group: 'Business', service: spec, refTitle: 'Requested Creator: ' + name })); } catch (e) {}
-      window.location.href = '../project-wizard/ProjectWizard.html';
+    function loadMoreCreators(btn) {
+      btn.textContent = 'All 5 featured profiles shown (1,420+ in full index)';
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
     }
 
-    applyDirFilters();
+    const savedQuery = localStorage.getItem('stories_search');
+    if (savedQuery) {
+      document.getElementById('cd-search').value = savedQuery;
+      localStorage.removeItem('stories_search');
+    }
+    applyCdFilters();
   </script>
 
 
