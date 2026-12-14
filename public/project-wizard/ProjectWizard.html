@@ -399,7 +399,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </label>
           <label class="flex flex-col gap-1">
             <span class="font-label text-label-md text-deep-charcoal">Shoot Date &amp; Duration</span>
-            <input type="text" value="Jan 8–9 · 2 Shoot Days" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2 font-body text-body-sm">
+            <input id="prod-schedule" type="text" value="Jan 8–9 · 2 Shoot Days" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2 font-body text-body-sm">
           </label>
           <div class="sm:col-span-2">
             <span class="font-label text-label-md text-deep-charcoal">Required Crew &amp; Equipment</span>
@@ -446,14 +446,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- SUBMISSION UNAVAILABLE STATE -->
-      <section id="step-success" hidden class="rounded-md border border-warning bg-pure-white p-gutter-xl shadow-card flex flex-col gap-gutter-md">
-        <div class="flex items-center gap-2 text-warning">
-          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">info</span>
-          <span class="font-mono text-mono-md uppercase">Submission unavailable</span>
+      <!-- SUBMISSION CONFIRMATION -->
+      <section id="step-success" hidden class="rounded-md border border-electric-blue bg-pure-white p-gutter-xl shadow-card flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-2 text-electric-blue-deep">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          <span class="font-mono text-mono-md uppercase">Project brief saved</span>
         </div>
-        <h1 class="font-display text-headline-lg text-deep-charcoal">Project submission isn&apos;t connected.</h1>
-        <p class="font-body text-body-md text-slate-muted">Your brief has not been submitted or saved. Connect the project service to enable submissions.</p>
+        <h1 class="font-display text-headline-lg text-deep-charcoal">Your project brief is saved.</h1>
+        <p class="font-body text-body-md text-slate-muted">Reference ID: <span id="submission-id" class="font-mono"></span>. Matching is not connected, so no creators have been contacted.</p>
       </section>
 
       <p id="wizard-status" hidden role="status" class="mb-gutter-md rounded-md border border-warning bg-pure-white p-gutter-md font-body text-body-sm text-warning">Project submission is not connected. Your brief was not sent or saved.</p>
@@ -688,10 +688,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (prev === 6 && state.footage === 'existing') prev = 5;
       goToStep(Math.max(1, prev));
     }
-    function submitWizard() {
+    async function submitWizard() {
       const status = document.getElementById('wizard-status');
+      const submitButton = document.getElementById('wiz-submit');
+      submitButton.disabled = true;
       status.hidden = false;
-      status.textContent = 'Project submission is not connected. Your brief was not sent or saved.';
+      status.textContent = 'Saving your project brief...';
+
+      const payload = {
+        projectName: document.getElementById('req-name').value,
+        category: state.group,
+        occasion: state.occasion,
+        services: state.services,
+        footage: state.footage,
+        description: document.getElementById('req-desc').value,
+        expectedDurationSeconds: Number(document.getElementById('req-duration').value),
+        aspectRatio: document.getElementById('req-aspect').value,
+        deadline: document.getElementById('req-deadline').value || null,
+        budgetInr: Number(document.getElementById('req-budget').value),
+        rushDelivery: document.getElementById('req-rush').checked,
+        styles: state.styles,
+        cloudStorageUrl: document.getElementById('wiz-cloud-url').value.trim() || null,
+        shootLocation: document.getElementById('prod-loc').value.trim() || null,
+        shootSchedule: document.getElementById('prod-schedule').value.trim() || null,
+        crew: state.crew
+      };
+
+      try {
+        const response = await fetch('/api/project-briefs', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error || 'The project brief could not be saved. Please try again.');
+        }
+
+        document.querySelectorAll('.wiz-step').forEach(el => el.hidden = true);
+        document.getElementById('submission-id').textContent = result.id;
+        document.getElementById('step-success').hidden = false;
+        document.getElementById('wiz-nav').hidden = true;
+        status.hidden = true;
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? error.message
+          : 'The project brief could not be saved. Please try again.';
+      } finally {
+        submitButton.disabled = false;
+      }
     }
     function saveProgressToast() {
       const t = document.getElementById('save-toast');

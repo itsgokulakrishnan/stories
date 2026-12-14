@@ -1,6 +1,6 @@
 # STORIES
 
-STORIES is a creative marketplace frontend built from the supplied Google Stitch export. The exported HTML screens are served as static files so their original layouts, responsive variants, assets, and interactions remain intact. The Next.js home route redirects to the Stitch homepage.
+STORIES is a creative marketplace built from the supplied Google Stitch export. The exported HTML screens are served as static files so their original layouts, responsive variants, assets, and interactions remain intact. The Next.js home route redirects to the Stitch homepage, and its API stores project briefs in Neon Postgres.
 
 ## Run locally
 
@@ -22,8 +22,20 @@ Open [http://localhost:3000](http://localhost:3000).
 At viewport widths below 768px, each screen switches to its matching Stitch mobile export.
 The supplied export contains these five screen types only; additional page types from the broader product brief are not invented without Stitch references.
 
+## Neon Postgres
+
+The project wizard submits briefs to `POST /api/project-briefs`, which validates the request and stores it in `project_briefs`. The API uses the pooled `DATABASE_URL`; schema migrations use the direct `DATABASE_URL_UNPOOLED`.
+
+Apply the checked-in migration to the currently linked Neon branch with:
+
+```bash
+npm run db:migrate
+```
+
+The migration is idempotent and is stored in `db/migrations/`. Neon CLI writes connection variables to `.env.local` (or `.env` if present); both are ignored by Git.
+
 ## Backend status
 
-No OAuth, authentication, payment provider, messaging service, pricing service, or live matching API is configured. Sign-in, project submission, messaging, draft saving, and booking controls report that their service is unavailable rather than showing a false success. The project wizard validates required fields, updates its indicative estimate, and lets users select reference files locally; files are not uploaded. Creator and proposal records in the Stitch screens are sample design data, not live marketplace results.
+Neon Postgres is connected for project brief submissions. OAuth/authentication, payments, messaging, draft saving, creator matching, and booking are not configured. A saved brief does not contact creators. The wizard lets users select reference files locally, but does not upload them. Creator and proposal records in the Stitch screens are sample design data, not live marketplace results.
 
 The exported designs currently load Tailwind, Inter, Material Symbols, and Stitch imagery from their original external URLs. The supplied ZIP does not contain the image files; the Google-hosted image URLs currently redirect to sign-in outside an authenticated Stitch session. Provide an asset export to bundle those images locally and make the visuals independent of that session.

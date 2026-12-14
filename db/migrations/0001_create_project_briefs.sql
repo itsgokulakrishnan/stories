@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS project_briefs (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  project_name text NOT NULL CHECK (char_length(btrim(project_name)) BETWEEN 1 AND 120),
+  category text NOT NULL,
+  occasion text NOT NULL,
+  services jsonb NOT NULL CHECK (jsonb_typeof(services) = 'array'),
+  footage text NOT NULL CHECK (footage IN ('existing', 'production', 'both')),
+  description text NOT NULL DEFAULT '',
+  expected_duration_seconds integer NOT NULL CHECK (expected_duration_seconds IN (30, 60, 180, 600)),
+  aspect_ratio text NOT NULL,
+  deadline date,
+  budget_inr bigint NOT NULL CHECK (budget_inr > 0),
+  rush_delivery boolean NOT NULL DEFAULT false,
+  styles jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(styles) = 'array'),
+  cloud_storage_url text,
+  shoot_location text,
+  shoot_schedule text,
+  crew jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(crew) = 'array'),
+  created_at timestamptz NOT NULL DEFAULT now()
+);
