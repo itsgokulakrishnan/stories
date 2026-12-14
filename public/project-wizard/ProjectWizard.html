@@ -1,0 +1,726 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (() => {
+      const pagePairs = [["/marketplace-home/MarketplaceHome.html", "/marketplace-home-mobile/MarketplaceHomeMobile.html"], ["/creator-discovery/CreatorDiscovery.html", "/creator-discovery-mobile/CreatorDiscoveryMobile.html"], ["/work-gallery/WorkGallery.html", "/work-gallery-mobile/WorkGalleryMobile.html"], ["/project-wizard/ProjectWizard.html", "/project-wizard-mobile/ProjectWizardMobile.html"], ["/matching-proposals/MatchingProposals.html", "/matching-proposals-mobile/MatchingProposalsMobile.html"]];
+      const currentPath = window.location.pathname;
+      const pair = pagePairs.find(([desktop, mobile]) => desktop === currentPath || mobile === currentPath);
+      if (!pair) return;
+      const viewport = window.matchMedia('(max-width: 767px)');
+      const syncScreen = () => {
+        const target = viewport.matches ? pair[1] : pair[0];
+        if (window.location.pathname !== target) {
+          const nextUrl = new URL(target, window.location.origin);
+          nextUrl.search = window.location.search;
+          nextUrl.hash = window.location.hash;
+          window.location.replace(nextUrl.href);
+        }
+      };
+      syncScreen();
+      viewport.addEventListener('change', syncScreen);
+    })();
+  </script>
+  <title>Start a Project (7-Step Wizard) — STORIES Marketplace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-charcoal': '#17191D',
+        'on-deep-charcoal': '#FFFFFF',
+        'off-white': '#F7F6F2',
+        'on-off-white': '#17191D',
+        'electric-blue': '#E42C2A',
+        'electric-blue-deep': '#BF0715',
+        'on-electric-blue-deep': '#FFFFFF',
+        'electric-blue-tint': '#FFEDEA',
+        'electric-blue-light': '#FFB4AB',
+        'pure-white': '#FFFFFF',
+        'on-pure-white': '#17191D',
+        'muted-grey': '#D9D9D5',
+        'warm-stone': '#F2F1ED',
+        'stone-border': '#E3E2DF',
+        'slate-muted': '#5E5F5C',
+        'charcoal-surface': '#1A1C20',
+        'charcoal-elevated': '#2F3035',
+        'charcoal-muted': '#AAABB0',
+        'success': '#1B6E4A',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Inter"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'media-hover': '400ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'media-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'media-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-off-white text-on-off-white font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY SAAS HEADER -->
+    <header class="sticky top-0 z-40 border-b border-stone-border bg-pure-white/90 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-page-margin-mobile lg:px-page-margin">
+        <div class="flex items-center gap-8">
+          <a href="../marketplace-home/MarketplaceHome.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-electric-blue">
+            <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-electric-blue-deep font-display text-label-lg text-pure-white">S</span>
+            <span class="font-display text-headline-sm tracking-tight text-deep-charcoal">STORIES</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+            <div class="relative">
+              <button type="button" onclick="toggleHeaderMenu(&#39;explore-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
+                <span>Platform</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="explore-menu" hidden class="absolute left-0 top-full mt-2 w-72 rounded-lg border border-stone-border bg-pure-white p-3 shadow-elevated z-50">
+                <span class="px-2 font-mono text-mono-sm text-slate-muted uppercase">STORIES Workspace</span>
+                <div class="mt-2 flex flex-col gap-1">
+                  <a href="../creator-discovery/CreatorDiscovery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Creator Directory (1,420+)</span>
+                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
+                  </a>
+                  <a href="../work-gallery/WorkGallery.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Explore Creative Work</span>
+                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
+                  </a>
+                  <a href="../matching-proposals/MatchingProposals.html" class="flex items-center justify-between rounded-md px-2.5 py-2 font-body text-body-sm text-deep-charcoal hover:bg-off-white">
+                    <span>Live Matching &amp; Proposals</span>
+                    <span class="material-symbols-outlined text-body-md text-slate-muted" aria-hidden="true">north_east</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="relative">
+              <button type="button" onclick="toggleHeaderMenu(&#39;services-menu&#39;)" class="inline-flex items-center gap-1 rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
+                <span>Solutions</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+              </button>
+              <div id="services-menu" hidden class="absolute left-0 top-full mt-2 w-[600px] rounded-lg border border-stone-border bg-pure-white p-5 shadow-elevated z-50">
+                <div class="grid grid-cols-2 gap-6">
+                  <div>
+                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Video Production</span>
+                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Brand &amp; Commercial Film</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Wedding Cinematography</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Music Videos &amp; Live Sessions</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Event &amp; Drone Coverage</a></li>
+                    </ul>
+                  </div>
+                  <div>
+                    <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Post &amp; Creative</span>
+                    <ul class="mt-2.5 flex flex-col gap-2 font-body text-body-sm text-deep-charcoal">
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Reels &amp; Short-Form Editing</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">YouTube &amp; Documentary Edit</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">Motion Graphics &amp; 3D Animation</a></li>
+                      <li><a href="ProjectWizard.html" class="hover:text-electric-blue-deep">VFX, CGI &amp; Color Grading</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Creators</a>
+            <a href="../work-gallery/WorkGallery.html" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">Showcase</a>
+            <a href="../marketplace-home/MarketplaceHome.html#how-it-works" class="rounded-md px-3 py-1.5 font-label text-label-md text-slate-muted hover:bg-off-white hover:text-deep-charcoal transition-colors duration-state-change whitespace-nowrap">How It Works</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="toggleGlobalSearch()" aria-label="Open global search (Command+K)" class="inline-flex h-9 w-9 sm:w-auto items-center justify-center sm:justify-between gap-2.5 rounded-md border border-stone-border bg-off-white sm:px-3 text-slate-muted hover:border-deep-charcoal hover:text-deep-charcoal transition-colors duration-state-change">
+            <span class="inline-flex items-center gap-2">
+              <svg class="h-3.5 w-3.5 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="m20 20-3.5-3.5"></path>
+              </svg>
+              <span class="hidden sm:inline font-body text-body-sm text-slate-muted">Search</span>
+            </span>
+            <kbd class="hidden md:inline-flex items-center rounded border border-stone-border bg-pure-white px-1.5 py-0.5 font-mono text-mono-sm text-slate-muted leading-none">⌘K</kbd>
+          </button>
+          <a href="../marketplace-home/MarketplaceHome.html?auth=login" class="hidden md:inline-flex items-center justify-center rounded-md px-3 py-1.5 font-label text-label-md text-deep-charcoal hover:bg-off-white transition-colors duration-state-change whitespace-nowrap">Log in</a>
+          <a href="ProjectWizard.html" aria-current="page" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-electric-blue-deep px-4 py-2 text-pure-white font-label text-label-md hover:bg-deep-charcoal transition-colors duration-state-change whitespace-nowrap">
+            <span>Start a Project</span>
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="global-search-bar" hidden class="border-t border-stone-border bg-off-white px-page-margin-mobile lg:px-page-margin py-3.5">
+        <div class="mx-auto flex max-w-[1440px] items-center gap-gutter-md">
+          <svg class="h-4 w-4 shrink-0 text-slate-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="global-search-input" placeholder="Search creators, reels, colorists, Mumbai, wedding film..." class="flex-1 border-0 bg-transparent p-0 font-body text-body-md text-deep-charcoal placeholder:text-slate-muted focus:ring-0">
+          <a href="../creator-discovery/CreatorDiscovery.html" class="rounded-md bg-deep-charcoal px-4 py-1.5 font-label text-label-sm text-pure-white whitespace-nowrap">Search Creators</a>
+          <button type="button" onclick="toggleGlobalSearch()" aria-label="Close search" class="text-slate-muted hover:text-deep-charcoal">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      <!-- Wizard Step Progress Bar -->
+      <div class="border-t border-stone-border bg-off-white/70">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between px-page-margin-mobile lg:px-page-margin py-2">
+          <span id="wiz-progress-text" class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 1 of 7</span>
+          <button type="button" onclick="saveProgressToast()" class="rounded-md border border-stone-border bg-pure-white px-3 py-1 font-label text-label-sm text-deep-charcoal hover:border-deep-charcoal">Save Progress</button>
+        </div>
+        <div class="h-1 w-full bg-warm-stone">
+          <div id="wiz-progress-bar" class="h-1 bg-electric-blue-deep transition-all duration-300" style="width: 14.28%;"></div>
+        </div>
+      </div>
+    </header>
+    <script>
+      function toggleHeaderMenu(id) {
+        ['explore-menu', 'services-menu'].forEach(m => {
+          const el = document.getElementById(m);
+          if (el) el.hidden = (m === id) ? !el.hidden : true;
+        });
+      }
+      function toggleGlobalSearch() {
+        const bar = document.getElementById('global-search-bar');
+        if (!bar) return;
+        bar.hidden = !bar.hidden;
+        if (!bar.hidden) document.getElementById('global-search-input').focus();
+      }
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); toggleGlobalSearch(); }
+      });
+    </script>
+
+    <main class="flex-1 mx-auto w-full max-w-[1200px] px-page-margin-mobile lg:px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left 8 Cols: Active Step Form -->
+        <div class="lg:col-span-8">
+          <!-- Prefill Banner if launched from Work / Creator / Hero -->
+          <div id="prefill-banner" hidden class="mb-gutter-lg flex items-center justify-between rounded-lg border border-electric-blue bg-electric-blue-tint px-gutter-md py-3">
+            <span id="prefill-text" class="font-body text-body-sm text-electric-blue-deep">Prefilled from your selection.</span>
+            <button type="button" onclick="document.getElementById(&#39;prefill-banner&#39;).hidden=true" class="font-label text-label-sm text-electric-blue-deep">Dismiss</button>
+          </div>
+
+          <div id="save-toast" hidden role="status" class="mb-gutter-lg rounded-lg border border-warning bg-pure-white px-gutter-md py-3 font-mono text-mono-sm text-warning shadow-card">
+            DRAFT SAVED · YOUR SELECTIONS ARE PRESERVED
+          </div>
+
+      <!-- STEP 1: WHAT ARE YOU CREATING? -->
+      <section id="step-1" class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 01 · Occasion &amp; Category</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">What are you creating?</h1>
+        </div>
+        <div id="step1-groups" class="flex flex-col gap-gutter-lg rounded-md border border-stone-border bg-pure-white p-gutter-lg lg:p-gutter-xl shadow-card"></div>
+      </section>
+
+      <!-- STEP 2: WHAT DO YOU NEED? -->
+      <section id="step-2" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 02 · Tailored Services</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">What do you need for your <span id="s2-occasion">project</span>?</h1>
+          <p class="mt-1 font-body text-body-md text-slate-muted">Select one or more services dynamically matched to your project type.</p>
+        </div>
+        <div id="step2-services" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"></div>
+      </section>
+
+      <!-- STEP 3: EXISTING FOOTAGE? -->
+      <section id="step-3" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 03 · Footage &amp; Production</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Do you have existing footage?</h1>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <button type="button" onclick="selectFootage(&#39;existing&#39;, this)" class="footage-card rounded-sm border border-muted-grey bg-pure-white p-gutter-lg text-left hover:border-deep-charcoal">
+            <span class="material-symbols-outlined text-headline-md text-electric-blue-deep" aria-hidden="true">folder_open</span>
+            <h3 class="mt-2 font-headline text-headline-sm text-deep-charcoal">Yes, I have existing footage</h3>
+            <p class="mt-1 font-body text-body-sm text-slate-muted">Skip on-set crew and move straight to editing, color, or VFX.</p>
+          </button>
+          <button type="button" onclick="selectFootage(&#39;production&#39;, this)" class="footage-card rounded-sm border-2 border-electric-blue bg-electric-blue-tint p-gutter-lg text-left">
+            <span class="material-symbols-outlined text-headline-md text-electric-blue-deep" aria-hidden="true">videocam</span>
+            <h3 class="mt-2 font-headline text-headline-sm text-deep-charcoal">No, I need production</h3>
+            <p class="mt-1 font-body text-body-sm text-slate-muted">Includes shoot planning, crew, camera, and post-production.</p>
+          </button>
+          <button type="button" onclick="selectFootage(&#39;both&#39;, this)" class="footage-card rounded-sm border border-muted-grey bg-pure-white p-gutter-lg text-left hover:border-deep-charcoal">
+            <span class="material-symbols-outlined text-headline-md text-electric-blue-deep" aria-hidden="true">layers</span>
+            <h3 class="mt-2 font-headline text-headline-sm text-deep-charcoal">Both</h3>
+            <p class="mt-1 font-body text-body-sm text-slate-muted">Combine existing archival footage with new studio or location shoots.</p>
+          </button>
+        </div>
+        <label class="flex flex-col gap-1 rounded-sm border border-muted-grey bg-pure-white p-gutter-md">
+          <span class="font-label text-label-md text-deep-charcoal">Cloud Storage Link (Google Drive, Frame.io, Dropbox) — Optional</span>
+          <input id="wiz-cloud-url" type="url" placeholder="https://frame.io/presentations/..." class="mt-1 rounded-sm border border-muted-grey bg-off-white px-3 py-2 font-body text-body-sm">
+        </label>
+      </section>
+
+      <!-- STEP 4: PROJECT REQUIREMENTS -->
+      <section id="step-4" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 04 · Specifications</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Project Requirements</h1>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md rounded-sm border border-muted-grey bg-pure-white p-gutter-lg">
+          <label class="sm:col-span-2 flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Project Name *</span>
+            <input id="req-name" type="text" value="Autumn Brand Launch Film" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-body text-body-md">
+          </label>
+          <label class="sm:col-span-2 flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Description</span>
+            <textarea id="req-desc" rows="3" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-body text-body-md">60-second flagship launch film with 3 vertical cutdowns for Instagram Reels and YouTube.</textarea>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Expected Duration</span>
+            <select id="req-duration" onchange="updateEstimate()" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-body text-body-sm">
+              <option value="30">15–30 seconds</option>
+              <option value="60" selected>60 seconds</option>
+              <option value="180">2–3 minutes</option>
+              <option value="600">8–12 minutes (Documentary / Wedding)</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Platform &amp; Aspect Ratio</span>
+            <select id="req-aspect" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-body text-body-sm">
+              <option>16:9 + 9:16 Multi-Platform</option>
+              <option>9:16 Vertical (Reels / TikTok)</option>
+              <option>16:9 Widescreen (YouTube / Web)</option>
+              <option>2.39:1 Anamorphic Cinema</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Target Deadline</span>
+            <input id="req-deadline" type="date" value="2027-01-20" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Your Budget (INR) *</span>
+            <input id="req-budget" type="number" value="550000" oninput="updateEstimate()" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2.5 font-mono text-body-md">
+          </label>
+          <label class="sm:col-span-2 inline-flex items-center gap-2 font-label text-label-md text-deep-charcoal cursor-pointer">
+            <input id="req-rush" type="checkbox" onchange="updateEstimate()" class="rounded border-muted-grey text-electric-blue-deep">
+            <span>Rush delivery (&lt; 7 days turnaround)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- STEP 5: STYLE AND REFERENCES -->
+      <section id="step-5" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 05 · Visual Direction</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Style &amp; References</h1>
+        </div>
+        <div id="step5-styles" class="flex flex-wrap gap-2"></div>
+        <label for="wiz-reference-files" ondragover="event.preventDefault()" ondrop="event.preventDefault(); handleReferenceFiles(event.dataTransfer.files)" class="block cursor-pointer rounded-sm border border-dashed border-deep-charcoal bg-pure-white p-gutter-xl text-center">
+          <input id="wiz-reference-files" type="file" multiple accept=".jpg,.jpeg,.png,.mp4" class="sr-only" onchange="handleReferenceFiles(this.files)">
+          <span class="material-symbols-outlined text-headline-lg text-electric-blue-deep" aria-hidden="true">cloud_upload</span>
+          <p class="mt-2 font-headline text-headline-sm text-deep-charcoal">Attach reference images, moodboards, or video links</p>
+          <p class="font-body text-body-sm text-slate-muted">Drag &amp; drop JPG, PNG, MP4, or paste Vimeo/YouTube references</p>
+          <p id="reference-file-status" hidden role="status" class="mt-2 font-body text-body-sm text-slate-muted"></p>
+        </label>
+      </section>
+
+      <!-- STEP 6: PRODUCTION REQUIREMENTS (CONDITIONAL) -->
+      <section id="step-6" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 06 · On-Set Production</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Production Requirements</h1>
+          <p class="mt-1 font-body text-body-md text-slate-muted">Shown because your project includes live production shooting.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md rounded-sm border border-muted-grey bg-pure-white p-gutter-lg">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Shoot Location</span>
+            <input id="prod-loc" type="text" value="Berlin / Studio + Urban Exterior" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2 font-body text-body-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-deep-charcoal">Shoot Date &amp; Duration</span>
+            <input type="text" value="Jan 8–9 · 2 Shoot Days" class="rounded-sm border border-muted-grey bg-off-white px-3 py-2 font-body text-body-sm">
+          </label>
+          <div class="sm:col-span-2">
+            <span class="font-label text-label-md text-deep-charcoal">Required Crew &amp; Equipment</span>
+            <div id="prod-crew" class="mt-2 flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 7: REVIEW AND SUBMIT -->
+      <section id="step-7" hidden class="wiz-step flex flex-col gap-gutter-lg">
+        <div>
+          <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Step 07 · Final Review</span>
+          <h1 class="mt-1 font-display text-display-lg-mobile lg:text-headline-lg text-deep-charcoal">Review &amp; Submit Project</h1>
+        </div>
+
+        <div class="rounded-md border border-stone-border bg-pure-white p-gutter-xl shadow-card flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-stone-border pb-gutter-md">
+            <div>
+              <span class="font-label text-label-sm text-slate-muted uppercase">Estimated Market Price Range</span>
+              <p id="rev-estimate" class="font-mono text-headline-md text-deep-charcoal tabular-nums">₹4,40,000 – ₹7,90,000</p>
+            </div>
+            <div class="text-right">
+              <span class="font-label text-label-sm text-slate-muted uppercase">Your Entered Budget</span>
+              <p id="rev-budget" class="font-mono text-headline-md text-electric-blue-deep tabular-nums">₹5,50,000</p>
+            </div>
+          </div>
+
+          <div id="budget-warning" hidden class="rounded-md border border-warning bg-warm-stone p-gutter-md font-body text-body-sm text-deep-charcoal">
+            <strong>Budget Notice:</strong> Your budget is below this illustrative estimate. No creators will be contacted until matching is connected.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md font-body text-body-sm">
+            <div><span class="text-slate-muted">Project:</span> <strong id="rev-name" class="text-deep-charcoal"></strong></div>
+            <div><span class="text-slate-muted">Occasion:</span> <strong id="rev-occ" class="text-deep-charcoal"></strong></div>
+            <div><span class="text-slate-muted">Services:</span> <strong id="rev-svc" class="text-deep-charcoal"></strong></div>
+            <div><span class="text-slate-muted">Styles:</span> <strong id="rev-style" class="text-deep-charcoal"></strong></div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-2">
+            <button type="button" onclick="goToStep(1)" class="font-label text-label-md text-electric-blue-deep underline">Edit Occasion</button>
+            <button type="button" onclick="goToStep(4)" class="font-label text-label-md text-electric-blue-deep underline">Edit Budget &amp; Specs</button>
+            <button type="button" onclick="goToStep(5)" class="font-label text-label-md text-electric-blue-deep underline">Edit Style</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUBMISSION UNAVAILABLE STATE -->
+      <section id="step-success" hidden class="rounded-md border border-warning bg-pure-white p-gutter-xl shadow-card flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-2 text-warning">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">info</span>
+          <span class="font-mono text-mono-md uppercase">Submission unavailable</span>
+        </div>
+        <h1 class="font-display text-headline-lg text-deep-charcoal">Project submission isn&apos;t connected.</h1>
+        <p class="font-body text-body-md text-slate-muted">Your brief has not been submitted or saved. Connect the project service to enable submissions.</p>
+      </section>
+
+      <p id="wizard-status" hidden role="status" class="mb-gutter-md rounded-md border border-warning bg-pure-white p-gutter-md font-body text-body-sm text-warning">Project submission is not connected. Your brief was not sent or saved.</p>
+      <!-- WIZARD NAVIGATION FOOTER -->
+      <div id="wiz-nav" class="mt-gutter-xl flex items-center justify-between border-t border-stone-border pt-gutter-lg">
+        <button type="button" id="wiz-prev" onclick="prevStep()" hidden class="rounded-full border border-deep-charcoal px-gutter-lg py-3 font-label text-label-lg text-deep-charcoal">Previous</button>
+        <button type="button" id="wiz-next" onclick="nextStep()" class="ml-auto rounded-full bg-deep-charcoal px-gutter-xl py-3 font-label text-label-lg text-pure-white hover:bg-electric-blue-deep transition-colors">Continue</button>
+        <button type="button" id="wiz-submit" onclick="submitWizard()" hidden class="ml-auto rounded-full bg-electric-blue-deep px-gutter-xl py-3 font-label text-label-lg text-pure-white hover:bg-deep-charcoal transition-colors">Submit Project</button>
+      </div>
+        </div>
+
+        <!-- Right 4 Cols: Sticky Live Brief Summary & Price Estimator -->
+        <aside class="lg:col-span-4 rounded-lg border border-stone-border bg-pure-white p-gutter-lg shadow-card flex flex-col gap-gutter-md lg:sticky lg:top-24">
+          <div class="flex items-center justify-between border-b border-stone-border pb-3">
+            <span class="font-mono text-mono-sm text-electric-blue-deep uppercase">Brief Preview</span>
+            <span class="rounded-full bg-electric-blue-tint px-2.5 py-0.5 font-mono text-mono-sm text-electric-blue-deep">Preview Only</span>
+          </div>
+          <div>
+            <span class="font-label text-label-sm text-slate-muted uppercase">Indicative Market Range</span>
+            <p id="brief-estimate" class="mt-0.5 font-mono text-headline-md text-deep-charcoal tabular-nums">₹3,50,000 – ₹6,12,500</p>
+            <p class="mt-1 font-body text-body-sm text-slate-muted">Illustrative estimate; production pricing data is not connected.</p>
+          </div>
+          <div class="border-t border-stone-border pt-3 flex flex-col gap-2 font-body text-body-sm">
+            <div class="flex items-center justify-between"><span class="text-slate-muted">Matching Pool</span><strong class="text-deep-charcoal">Not connected</strong></div>
+            <div class="flex items-center justify-between"><span class="text-slate-muted">First Proposal</span><strong class="text-deep-charcoal">Not configured</strong></div>
+            <div class="flex items-center justify-between"><span class="text-slate-muted">Payment</span><strong class="text-warning">Not configured</strong></div>
+          </div>
+          <div class="flex items-center gap-3 rounded-lg bg-off-white p-3">
+            <div class="flex -space-x-2 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOOOybeBVsCaGzytfCabHyRxPKBz7DD1HJGQGzCvp9iD6R-rvNGv_WtRX51_-IS-TLM5l4tOlOqfgpAXfFIXn5oCbN9pQx8L5f5uq51shGq7dF5hYBQKj6nR1EAotwwX-Vx13UoS-q1ouRDQ32jkhL_LtOVBWk5Kwf628D-RX9zM-x42JKZzXRbhvV063jpBGIsE0JSr8L4czicPcgANTwCqnOTKnt4_VK3B-lzi0k3zR1p_vj" alt="Elena Rostova" class="h-8 w-8 rounded-full object-cover ring-2 ring-pure-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQwYMcXEIJ9tKfQBdOfTbC7MghfdzFyHZTXqcEMtuKHJzAhq155U9j3DIonUnaKvIVfHgM0jvnGva3OcsxjSde84gqmAHfxcM1E34hmH9QDb_coDs1ZYlKiiDeiDwE0rQq2U1xpHLl5KMfuGsWHkjhjK-auTOWhweX9mupSE63BJZv8V-xnsS6qcsfCGqAvushobLvNP0M69Kw0wxsJwS0v-mTCaTnwDqMZVMnFud1XAXhhg9LtA" alt="Kenji Sato" class="h-8 w-8 rounded-full object-cover ring-2 ring-pure-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHvWrR6RIWCQs45IU8Aj5AIQZKjyvEVlVKHDMsKOspzXrRkgjVm9-QC3ecdsg1hSzQrqCLOQ3q3tk_vb1F32eRwCR2XJg-A8R-r_Oka8E2xiglT9wee6OoratBxOxiK9WSm4V1qxZ81opx2KkQdGDc6zPUJmsGk9HfdYn1NU6mE73mxh9ok6AYuLe5umpNsylzGXFDN3hHMgWJlQlcx5azhcOS235F3wXzB8EOqGxapNQA16-f" alt="Amara Okafor" class="h-8 w-8 rounded-full object-cover ring-2 ring-pure-white">
+            </div>
+            <p class="font-body text-body-sm text-slate-muted">Creator previews only. No creators have been matched or contacted.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const groups = {
+      Personal: ['Wedding', 'Birthday', 'Anniversary', 'Baby Shower', 'Graduation', 'Travel', 'Family Event'],
+      Events: ['Party', 'Concert', 'Conference', 'College Event', 'Festival', 'Sports Event', 'Corporate Event'],
+      Business: ['Brand Launch', 'Product Launch', 'Advertisement', 'Corporate', 'Product Promotion', 'Social Campaign'],
+      Creator: ['YouTube', 'Instagram', 'Podcast', 'Vlog', 'Music Video', 'Short Film', 'Personal Content'],
+      Other: ['Custom Project']
+    };
+
+    const dynamicServicesMap = {
+      Wedding: ['Wedding Videography', 'Cinematic Wedding Film', 'Wedding Reels', 'Pre-wedding Shoot', 'Drone Coverage', 'Photography', 'Full Event Coverage'],
+      default: ['Brand Film Production', 'Commercial Video Edit', 'Reels & Short-Form Pack', 'Motion Graphics & 3D', 'Color Grading & Sound', 'Drone & Aerial', 'Commercial Photography']
+    };
+
+    const styleOptions = ['Cinematic', 'Luxury', 'Minimal', 'Storytelling', 'Raw/Natural', 'Documentary', 'Emotional', 'Fast-paced', 'Commercial', 'Custom'];
+    const crewOptions = ['Director', 'DOP', 'Camera', 'Lighting', 'Sound', 'Drone', 'Talent', 'Crew', 'Equipment'];
+
+    let state = {
+      step: 1,
+      group: 'Business',
+      occasion: 'Brand Launch',
+      services: ['Brand Film Production'],
+      footage: 'production',
+      styles: ['Cinematic', 'Minimal'],
+      crew: ['Director', 'DOP', 'Camera', 'Lighting']
+    };
+
+    // Read prefill if present
+    try {
+      const raw = sessionStorage.getItem('stories_wizard_prefill');
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p.group && groups[p.group]) state.group = p.group;
+        if (p.service) {
+          state.occasion = p.service.includes('Wedding') ? 'Wedding' : groups[state.group][0];
+          state.services = [p.service];
+        }
+        if (p.style) state.styles = [p.style];
+        if (p.refTitle) {
+          document.getElementById('prefill-text').textContent = `Prefilled from: ${p.refTitle}`;
+          document.getElementById('prefill-banner').hidden = false;
+        }
+      }
+    } catch (e) {}
+
+    function renderStep1() {
+      document.getElementById('step1-groups').innerHTML = Object.entries(groups).map(([g, items]) => `
+        <div>
+          <span class="font-mono text-mono-sm text-slate-muted uppercase">${g}</span>
+          <div class="mt-2 flex flex-wrap gap-2">
+            ${items.map(it => {
+              const sel = state.occasion === it;
+              return `<button type="button" onclick="pickOccasion('${g}','${it}')" class="rounded-full px-4 py-2 font-label text-label-md transition-colors ${sel ? 'bg-deep-charcoal text-pure-white' : 'border border-muted-grey bg-pure-white text-deep-charcoal hover:border-deep-charcoal'}">${it}</button>`;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+    function pickOccasion(g, it) {
+      state.group = g;
+      state.occasion = it;
+      renderStep1();
+      renderStep2();
+    }
+
+    function renderStep2() {
+      document.getElementById('s2-occasion').textContent = state.occasion;
+      const list = state.occasion.includes('Wedding') ? dynamicServicesMap.Wedding : dynamicServicesMap.default;
+      document.getElementById('step2-services').innerHTML = list.map(s => {
+        const sel = state.services.includes(s);
+        return `<button type="button" onclick="toggleService('${s}')" class="flex items-center justify-between rounded-sm border p-gutter-md text-left ${sel ? 'border-2 border-electric-blue bg-electric-blue-tint' : 'border-muted-grey bg-pure-white hover:border-deep-charcoal'}">
+          <span class="font-headline text-headline-sm text-deep-charcoal">${s}</span>
+          <span class="material-symbols-outlined text-electric-blue-deep" aria-hidden="true">${sel ? 'check_circle' : 'add_circle_outline'}</span>
+        </button>`;
+      }).join('');
+    }
+    function toggleService(s) {
+      if (state.services.includes(s)) state.services = state.services.filter(x => x !== s);
+      else state.services.push(s);
+      renderStep2();
+    }
+
+    function selectFootage(type, btn) {
+      state.footage = type;
+      document.querySelectorAll('.footage-card').forEach(c => {
+        c.classList.remove('border-2', 'border-electric-blue', 'bg-electric-blue-tint');
+        c.classList.add('border', 'border-muted-grey', 'bg-pure-white');
+      });
+      btn.classList.remove('border', 'border-muted-grey', 'bg-pure-white');
+      btn.classList.add('border-2', 'border-electric-blue', 'bg-electric-blue-tint');
+      updateEstimate();
+    }
+
+    function renderStep5() {
+      document.getElementById('step5-styles').innerHTML = styleOptions.map(st => {
+        const sel = state.styles.includes(st);
+        return `<button type="button" onclick="toggleStyle('${st}')" class="rounded-full px-4 py-2 font-label text-label-md ${sel ? 'bg-deep-charcoal text-pure-white' : 'border border-muted-grey bg-pure-white text-deep-charcoal'}">${st}</button>`;
+      }).join('');
+    }
+    function toggleStyle(st) {
+      if (state.styles.includes(st)) state.styles = state.styles.filter(x => x !== st);
+      else state.styles.push(st);
+      renderStep5();
+    }
+
+    function renderCrew() {
+      document.getElementById('prod-crew').innerHTML = crewOptions.map(cr => {
+        const sel = state.crew.includes(cr);
+        return `<button type="button" onclick="toggleCrew('${cr}')" class="rounded-full px-3.5 py-1.5 font-label text-label-md ${sel ? 'bg-electric-blue-deep text-pure-white' : 'border border-muted-grey bg-off-white text-deep-charcoal'}">${cr}</button>`;
+      }).join('');
+    }
+    function toggleCrew(cr) {
+      if (state.crew.includes(cr)) state.crew = state.crew.filter(x => x !== cr);
+      else state.crew.push(cr);
+      renderCrew();
+    }
+
+    function updateEstimate() {
+      const dur = parseInt(document.getElementById('req-duration').value || '60', 10);
+      const rush = document.getElementById('req-rush').checked;
+      const baseMin = state.footage === 'existing' ? 150000 : 350000;
+      const mult = dur > 60 ? 1.4 : 1;
+      const rushMult = rush ? 1.25 : 1;
+      const min = Math.round(baseMin * mult * rushMult);
+      const max = Math.round(min * 1.75);
+      const entered = parseInt(document.getElementById('req-budget').value || '0', 10);
+
+      document.getElementById('rev-estimate').textContent = `₹${min.toLocaleString('en-IN')} – ₹${max.toLocaleString('en-IN')}`;
+      document.getElementById('brief-estimate').textContent = `₹${min.toLocaleString('en-IN')} – ₹${max.toLocaleString('en-IN')}`;
+      document.getElementById('rev-budget').textContent = `₹${entered.toLocaleString('en-IN')}`;
+      document.getElementById('budget-warning').hidden = entered >= min * 0.85;
+      document.getElementById('rev-name').textContent = document.getElementById('req-name').value;
+      document.getElementById('rev-occ').textContent = `${state.group} · ${state.occasion}`;
+      document.getElementById('rev-svc').textContent = state.services.join(', ') || 'Standard Production';
+      document.getElementById('rev-style').textContent = state.styles.join(', ') || 'Cinematic';
+    }
+
+    function validateStep(step) {
+      const status = document.getElementById('wizard-status');
+      let message = '';
+
+      if (step === 1 && (!state.group || !state.occasion)) {
+        message = 'Choose a project category and occasion to continue.';
+      } else if (step === 2 && state.services.length === 0) {
+        message = 'Choose at least one service to continue.';
+      } else if (step === 4) {
+        const name = document.getElementById('req-name');
+        const budget = document.getElementById('req-budget');
+        if (!name.value.trim()) {
+          message = 'Enter a project name to continue.';
+          name.focus();
+        } else if (!Number.isFinite(Number(budget.value)) || Number(budget.value) <= 0) {
+          message = 'Enter a budget greater than zero to continue.';
+          budget.focus();
+        }
+      }
+
+      if (message) {
+        status.textContent = message;
+        status.hidden = false;
+        return false;
+      }
+      return true;
+    }
+
+    function goToStep(s) {
+      const target = s === 6 && state.footage === 'existing' ? 7 : s;
+      if (target > state.step) {
+        for (let step = state.step; step < target;) {
+          if (!validateStep(step)) return;
+          step = step === 5 && state.footage === 'existing' ? 7 : step + 1;
+        }
+      }
+      document.getElementById('wizard-status').hidden = true;
+      state.step = target;
+      document.querySelectorAll('.wiz-step').forEach(el => el.hidden = true);
+      document.getElementById(`step-${target}`).hidden = false;
+      document.getElementById('wiz-progress-text').textContent = `Step ${target} of 7`;
+      document.getElementById('wiz-progress-bar').style.width = `${(target / 7) * 100}%`;
+      document.getElementById('wiz-prev').hidden = target === 1;
+      document.getElementById('wiz-next').hidden = target === 7;
+      document.getElementById('wiz-submit').hidden = target !== 7;
+      if (target === 7) updateEstimate();
+    }
+
+    function nextStep() {
+      const next = state.step === 5 && state.footage === 'existing' ? 7 : Math.min(7, state.step + 1);
+      goToStep(next);
+    }
+    function prevStep() {
+      let prev = state.step - 1;
+      if (prev === 6 && state.footage === 'existing') prev = 5;
+      goToStep(Math.max(1, prev));
+    }
+    function submitWizard() {
+      const status = document.getElementById('wizard-status');
+      status.hidden = false;
+      status.textContent = 'Project submission is not connected. Your brief was not sent or saved.';
+    }
+    function saveProgressToast() {
+      const t = document.getElementById('save-toast');
+      t.textContent = 'Draft saving is not connected. Nothing was saved.';
+      t.hidden = false;
+      setTimeout(() => t.hidden = true, 3500);
+    }
+
+    function handleReferenceFiles(files) {
+      const status = document.getElementById('reference-file-status');
+      const selected = Array.from(files);
+      if (!selected.length) {
+        status.hidden = true;
+        return;
+      }
+      const accepted = selected.filter(file => ['image/jpeg', 'image/png', 'video/mp4'].includes(file.type));
+      status.hidden = false;
+      status.textContent = accepted.length === selected.length
+        ? `${accepted.length} file${accepted.length === 1 ? '' : 's'} selected. They have not been uploaded.`
+        : 'Only JPG, PNG, and MP4 files are supported. No files were uploaded.';
+    }
+
+    renderStep1();
+    renderStep2();
+    renderStep5();
+    renderCrew();
+    goToStep(1);
+    updateEstimate();
+  </script>
+
+
+</body></html>
