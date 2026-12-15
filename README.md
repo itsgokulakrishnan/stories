@@ -22,7 +22,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 At viewport widths below 1024px, each screen switches to its matching mobile export.
 The homepage redirects to the marketplace screen, and screen links route to the matching desktop or mobile version.
-Shared interaction polish keeps keyboard focus, motion, and compact desktop headers consistent across the exported screens.
+Shared interaction polish keeps keyboard focus, motion, compact headers, tactile button states, consistent SaaS card surfaces, and responsive mobile layouts across the exported screens.
+Numeric text uses Inter with tabular lining figures, including values rendered dynamically by filters and form interactions.
 
 ## Neon Postgres
 

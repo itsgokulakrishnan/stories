@@ -107,6 +107,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <link rel="stylesheet" href="/stories-saas-polish.css">
+  <script src="/stories-number-font.js" defer></script>
 </head>
 <body class="bg-off-white text-deep-charcoal font-body antialiased selection:bg-electric-blue-tint selection:text-electric-blue-deep">
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -236,7 +237,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-mono text-mono-sm text-electric-blue uppercase">Curated Proposals (4 of 10 Matched)</span>
                 <h2 class="font-display text-headline-lg text-deep-charcoal">Compare &amp; Select Creator</h2>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex flex-wrap items-center gap-2">
                 <select id="prop-sort" onchange="renderProposals()" aria-label="Sort proposals" class="rounded-sm border border-stone-border bg-pure-white pl-3 pr-8 py-1.5 font-label text-label-sm text-deep-charcoal focus:border-electric-blue focus:ring-0">
                   <option value="match">Sort: Best Match</option>
                   <option value="price-low">Price: Low to High</option>
